@@ -632,22 +632,20 @@ button:disabled,
   }
 }
 
-/* No-hover hero. The headline is a container, and "complex care systems."
-   is ~10.4em in Lora. The gutter keeps that phrase inside the box. */
+/* No-hover hero. Longest touch line is typically phrase 2 (~15em); complex phrase is three rows after “solutions for”. */
 .hero-touch-intro {
-  font-size: clamp(0.75rem, calc((100cqi - 0.75rem) / 10.6), 4rem);
+  font-size: clamp(0.75rem, calc((100cqi - 0.75rem) / 15), 4rem);
   line-height: 1.32;
   letter-spacing: -0.01em;
 }
 
-/* Hover hero under md: the five phrases each stay on one line.
-   Follow the h1 size until the longest phrase would overflow, then shrink.
-   10.6em leaves a gutter around "complex care systems." (~10.4em). Floor 12px. */
+/* Hover hero under md: stacked phrases stay on one line; complex phrase breaks before “systems.”
+   15em gutters the longest stacked line (~15em). Floor 12px. */
 @media (max-width: 47.999rem) {
   .hero-hover-stack {
     font-size: min(
       var(--text-h1),
-      max(0.75rem, calc((100cqi - 0.75rem) / 10.6))
+      max(0.75rem, calc((100cqi - 0.75rem) / 15))
     );
   }
 

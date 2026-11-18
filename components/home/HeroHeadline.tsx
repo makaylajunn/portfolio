@@ -55,7 +55,7 @@ function HeroEmotionIcon({
 }
 
 export const HERO_READ_STEP_MS = 520;
-/** Fired when touch hero tagline sequence finishes (incl. “complex care”). */
+/** Fired when touch hero tagline sequence finishes (incl. trust-driven close). */
 export const HERO_TOUCH_INTRO_COMPLETE = "portfolio:hero-touch-intro-complete";
 /** Touch-only headline intro pacing (20% faster than baseline). */
 const TOUCH_INTRO_SPEED = 0.8;
@@ -444,8 +444,70 @@ function PsychologyPhraseIntro({
   );
 }
 
-function ComplexCarePhraseHover({ index, reading }: { index: number; reading: boolean }) {
-  const text = "complex care systems.";
+const COMPLEX_CARE_TEXT = "complex, trust-driven systems.";
+const COMPLEX_CARE_LINE_A = "complex, trust-driven";
+const COMPLEX_CARE_LINE_B = "systems.";
+const COMPLEX_CARE_B_START = COMPLEX_CARE_TEXT.indexOf(COMPLEX_CARE_LINE_B);
+
+function ComplexCareJumpLetters({
+  text,
+  indexOffset = 0,
+}: {
+  text: string;
+  indexOffset?: number;
+}) {
+  return text.split("").map((char, i) => (
+    <span
+      key={`${char}-${indexOffset + i}`}
+      className="hero-jump-letter inline-block"
+      style={{ "--jump-i": indexOffset + i } as CSSProperties}
+    >
+      {char === " " ? "\u00a0" : char}
+    </span>
+  ));
+}
+
+function useComplexCareIntroPhase(playOnce: boolean, visible: boolean) {
+  const [phase, setPhase] = useState<"idle" | "engaged" | "receding">("idle");
+  const played = useRef(false);
+  const recedeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (!playOnce || !visible || played.current) return;
+    played.current = true;
+    setPhase("engaged");
+    recedeTimer.current = setTimeout(() => setPhase("receding"), COMPLEX_INTRO_MS);
+    const idleTimer = setTimeout(
+      () => setPhase("idle"),
+      COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS,
+    );
+    return () => {
+      clearTimeout(recedeTimer.current ?? undefined);
+      clearTimeout(idleTimer);
+    };
+  }, [playOnce, visible]);
+
+  useEffect(
+    () => () => {
+      if (recedeTimer.current) clearTimeout(recedeTimer.current);
+    },
+    [],
+  );
+
+  const strongClass = `hero-complex relative inline-block font-semibold ${phase === "engaged" ? "hero-complex--engaged" : ""} ${phase === "receding" ? "hero-complex--receding" : ""}`;
+
+  return { phase, strongClass };
+}
+
+function ComplexCarePhraseHover({
+  index,
+  reading,
+  multiline = false,
+}: {
+  index: number;
+  reading: boolean;
+  multiline?: boolean;
+}) {
   const [phase, setPhase] = useState<"idle" | "engaged" | "receding">("idle");
   const recedeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -468,31 +530,66 @@ function ComplexCarePhraseHover({ index, reading }: { index: number; reading: bo
     [],
   );
 
+  const strongClass = `hero-complex relative inline-block cursor-pointer font-semibold whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-slate-deep/35 ${phase === "engaged" ? "hero-complex--engaged" : ""} ${phase === "receding" ? "hero-complex--receding" : ""}`;
+
+  const shine = (
+    <span
+      aria-hidden
+      className="hero-complex__shine-wrap pointer-events-none absolute inset-0 -z-10 rounded-sm"
+    >
+      <span className="hero-shine absolute inset-0 rounded-sm" />
+    </span>
+  );
+
+  if (multiline) {
+    return (
+      <>
+        <HoverPhrase>
+          <ReadChunk index={index} reading={reading}>
+            <strong
+              tabIndex={0}
+              className={strongClass}
+              onMouseEnter={engage}
+              onMouseLeave={recede}
+              onFocus={engage}
+              onBlur={recede}
+            >
+              {shine}
+              <ComplexCareJumpLetters text={COMPLEX_CARE_LINE_A} indexOffset={0} />
+            </strong>
+          </ReadChunk>
+        </HoverPhrase>
+        <HoverPhrase trailing={false}>
+          <ReadChunk index={index} reading={reading}>
+            <strong
+              tabIndex={-1}
+              className={strongClass}
+              onMouseEnter={engage}
+              onMouseLeave={recede}
+            >
+              <ComplexCareJumpLetters
+                text={COMPLEX_CARE_LINE_B}
+                indexOffset={COMPLEX_CARE_B_START}
+              />
+            </strong>
+          </ReadChunk>
+        </HoverPhrase>
+      </>
+    );
+  }
+
   return (
     <ReadChunk index={index} reading={reading}>
       <strong
         tabIndex={0}
-        className={`hero-complex relative inline-block cursor-pointer font-semibold outline-none focus-visible:ring-2 focus-visible:ring-slate-deep/35 ${phase === "engaged" ? "hero-complex--engaged" : ""} ${phase === "receding" ? "hero-complex--receding" : ""}`}
+        className={strongClass}
         onMouseEnter={engage}
         onMouseLeave={recede}
         onFocus={engage}
         onBlur={recede}
       >
-        <span
-          aria-hidden
-          className="hero-complex__shine-wrap pointer-events-none absolute inset-0 -z-10 rounded-sm"
-        >
-          <span className="hero-shine absolute inset-0 rounded-sm" />
-        </span>
-        {text.split("").map((char, i) => (
-          <span
-            key={`${char}-${i}`}
-            className="hero-jump-letter inline-block"
-            style={{ "--jump-i": i } as CSSProperties}
-          >
-            {char === " " ? "\u00a0" : char}
-          </span>
-        ))}
+        {shine}
+        <ComplexCareJumpLetters text={COMPLEX_CARE_TEXT} indexOffset={0} />
       </strong>
     </ReadChunk>
   );
@@ -505,48 +602,38 @@ function ComplexCarePhraseIntro({
   visible: boolean;
   playOnce: boolean;
 }) {
-  const text = "complex care systems.";
-  const [phase, setPhase] = useState<"idle" | "engaged" | "receding">("idle");
-  const played = useRef(false);
-  const recedeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { strongClass } = useComplexCareIntroPhase(playOnce, visible);
 
-  useEffect(() => {
-    if (!playOnce || !visible || played.current) return;
-    played.current = true;
-    setPhase("engaged");
-    recedeTimer.current = setTimeout(() => setPhase("receding"), COMPLEX_INTRO_MS);
-    const idleTimer = setTimeout(
-      () => setPhase("idle"),
-      COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS,
-    );
-    return () => {
-      clearTimeout(recedeTimer.current ?? undefined);
-      clearTimeout(idleTimer);
-    };
-  }, [playOnce, visible]);
+  const shine = (
+    <span
+      aria-hidden
+      className="hero-complex__shine-wrap pointer-events-none absolute inset-0 -z-10 rounded-sm"
+    >
+      <span className="hero-shine absolute inset-0 rounded-sm" />
+    </span>
+  );
 
   return (
-    <ReadChunk visible={visible}>
-      <strong
-        className={`hero-complex relative inline-block font-semibold ${phase === "engaged" ? "hero-complex--engaged" : ""} ${phase === "receding" ? "hero-complex--receding" : ""}`}
-      >
-        <span
-          aria-hidden
-          className="hero-complex__shine-wrap pointer-events-none absolute inset-0 -z-10 rounded-sm"
-        >
-          <span className="hero-shine absolute inset-0 rounded-sm" />
-        </span>
-        {text.split("").map((char, i) => (
-          <span
-            key={`${char}-${i}`}
-            className="hero-jump-letter inline-block"
-            style={{ "--jump-i": i } as CSSProperties}
-          >
-            {char === " " ? "\u00a0" : char}
-          </span>
-        ))}
-      </strong>
-    </ReadChunk>
+    <>
+      <TouchPhraseLine>
+        <ReadChunk visible={visible}>
+          <strong className={strongClass}>
+            {shine}
+            <ComplexCareJumpLetters text={COMPLEX_CARE_LINE_A} indexOffset={0} />
+          </strong>
+        </ReadChunk>
+      </TouchPhraseLine>
+      <TouchPhraseLine>
+        <ReadChunk visible={visible}>
+          <strong className={strongClass}>
+            <ComplexCareJumpLetters
+              text={COMPLEX_CARE_LINE_B}
+              indexOffset={COMPLEX_CARE_B_START}
+            />
+          </strong>
+        </ReadChunk>
+      </TouchPhraseLine>
+    </>
   );
 }
 
@@ -610,14 +697,23 @@ function HeroHeadlineHover({ pending = false }: { pending?: boolean }) {
       <HoverPhrase>
         <PsychologyPhraseHover index={2} reading={false} />
       </HoverPhrase>
-      <HoverPhrase>
-        <ReadChunk index={3} reading={false}>
-          solutions for
-        </ReadChunk>
-      </HoverPhrase>
-      <HoverPhrase trailing={false}>
-        <ComplexCarePhraseHover index={4} reading={false} />
-      </HoverPhrase>
+      {stacked ? (
+        <>
+          <HoverPhrase>
+            <ReadChunk index={3} reading={false}>
+              solutions for
+            </ReadChunk>
+          </HoverPhrase>
+          <ComplexCarePhraseHover index={4} reading={false} multiline />
+        </>
+      ) : (
+        <HoverPhrase trailing={false}>
+          <ReadChunk index={3} reading={false}>
+            solutions for
+          </ReadChunk>{" "}
+          <ComplexCarePhraseHover index={4} reading={false} />
+        </HoverPhrase>
+      )}
     </h1>
   );
 }
@@ -724,9 +820,7 @@ function HeroHeadlineTouchIntro() {
           <span aria-hidden> </span>
           <ReadChunk visible={show(5)}>for</ReadChunk>
         </TouchPhraseLine>
-        <TouchPhraseLine>
-          <ComplexCarePhraseIntro visible={show(6)} playOnce={playComplex} />
-        </TouchPhraseLine>
+        <ComplexCarePhraseIntro visible={show(6)} playOnce={playComplex} />
       </h1>
     </div>
   );
