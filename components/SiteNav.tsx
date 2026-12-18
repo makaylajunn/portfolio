@@ -108,7 +108,7 @@ export function SiteNav() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 w-full max-w-full overflow-x-clip px-4 pt-4 sm:px-6 md:px-10">
       <nav
         aria-label="Primary"
-        className="@container pointer-events-auto mx-auto flex h-14 w-full min-w-0 max-w-[1120px] items-center justify-between gap-2 rounded-full border border-white/70 bg-white/40 pr-5 pl-3 shadow-glass backdrop-blur-xl backdrop-saturate-150 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent] @min-[36rem]:pr-3 @min-[36rem]:pl-5"
+        className={`@container pointer-events-auto mx-auto flex h-14 w-full min-w-0 items-center justify-between gap-2 rounded-full border border-white/70 bg-white/40 pr-5 pl-3 shadow-glass backdrop-blur-xl backdrop-saturate-150 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent] @min-[36rem]:pr-3 @min-[36rem]:pl-5 ${onHome ? "max-w-layout-landing" : "max-w-[1120px]"}`}
       >
         {onHome ? (
           <a

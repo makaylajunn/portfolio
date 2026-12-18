@@ -1,4 +1,4 @@
-import { CONTAINER } from "@/components/case-study/shared";
+import { LANDING_CONTAINER } from "@/components/case-study/shared";
 import { SectionLabel } from "@/components/SectionLabel";
 import { WorkProjectCard } from "@/components/home/WorkProjectCard";
 import { CursorIcon } from "@/components/icons/UiIcons";
@@ -10,7 +10,7 @@ export function LandingWorkSection() {
       id="work"
       className="home-work-snap bg-oatmeal"
     >
-      <div className={`${CONTAINER} home-work-handoff pt-14 pb-48 md:pt-8`}>
+      <div className={`${LANDING_CONTAINER} home-work-handoff pt-14 pb-48 md:pt-8`}>
         <div
           className="home-landing-work-divider"
           role="presentation"

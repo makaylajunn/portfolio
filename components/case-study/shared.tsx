@@ -4,6 +4,9 @@ import type { ImageSpec, Ratio } from "@/lib/case-studies/types";
 
 /* Same tokens as the home page, so the two feel like one site. */
 export const CONTAINER = "mx-auto w-full max-w-[1200px] px-6 md:px-10";
+/** Hero + work on `/`; capped at `--max-width-layout-landing` (1000px) in globals.css. */
+export const LANDING_CONTAINER =
+  "mx-auto w-full max-w-layout-landing px-6 md:px-10";
 export const MONO_LABEL =
   "font-mono text-label uppercase text-ink-muted";
 

@@ -59,6 +59,9 @@
   --spacing-icon-section: 1.375rem; /* 22px section titles (project choice) */
   --spacing-icon-lg: 1.5rem; /* 24px logo sparkle, icon buttons */
 
+  /* Home landing column cap (hero + work divider/card rail); 1000px at lg+. */
+  --max-width-layout-landing: 62.5rem;
+
   /* Radius scale */
   --radius-control: 0.75rem; /* 12px small controls */
   --radius-image: 1.375rem; /* 22px image inside a card */

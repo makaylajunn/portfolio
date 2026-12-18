@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
-import { CONTAINER } from "@/components/case-study/shared";
+import { LANDING_CONTAINER } from "@/components/case-study/shared";
 import { HeroHeadline, usePrefersNoHover } from "@/components/home/HeroHeadline";
 import { MediaPlaceholder } from "@/components/home/MediaPlaceholder";
 import { LANDING_HERO } from "@/lib/home/landing";
@@ -55,7 +55,7 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
   return (
     <section
       aria-label="Introduction"
-      className={`${CONTAINER} landing-hero landing-hero-grid @container flex min-h-0 w-full flex-1 flex-col justify-center py-4 lg:py-8`}
+      className={`${LANDING_CONTAINER} landing-hero landing-hero-grid @container flex min-h-0 w-full flex-1 flex-col justify-center py-4 lg:py-8`}
     >
       <div className="landing-hero-headline-slot w-full min-w-0">
         <HeroHeadline landingLayout={desktopPointer} />
