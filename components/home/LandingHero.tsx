@@ -40,7 +40,7 @@ function HeroBioSubtext({ touchClass }: { touchClass: string }) {
 
   return (
     <p
-      className={`${className} text-base leading-7 md:text-body-lg md:leading-8`}
+      className={`${className} landing-hero-bio text-base leading-7 md:text-body-lg md:leading-8`}
       style={style}
     >
       {LANDING_HERO.bio}

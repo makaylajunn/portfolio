@@ -712,8 +712,9 @@ function HeroHeadlineHover({
   pending?: boolean;
   landingLayout?: boolean;
 }) {
-  const stacked = useHeroPhraseStacked();
-  const phraseStack = stacked || landingLayout;
+  const narrowStacked = useHeroPhraseStacked();
+  /** Phrase line breaks (Figma rows); emoji hover stays above “attuned” on desktop landing. */
+  const phraseBreakStack = narrowStacked || landingLayout;
   const [attunedFaces, setAttunedFaces] = useState(false);
 
   return (
@@ -725,21 +726,21 @@ function HeroHeadlineHover({
           <ReadChunk index={0} reading={false}>
             I design
           </ReadChunk>
-          {phraseStack ? <TouchTaglineFaces pinned={attunedFaces} /> : null}
+          {narrowStacked ? <TouchTaglineFaces pinned={attunedFaces} /> : null}
         </span>
       </HoverPhrase>
       <HoverPhrase>
         <AttunedPhraseHover
           index={1}
           reading={false}
-          stacked={phraseStack}
+          stacked={narrowStacked}
           onStackedFaces={setAttunedFaces}
         />
       </HoverPhrase>
       <HoverPhrase>
         <PsychologyPhraseHover index={2} reading={false} />
       </HoverPhrase>
-      {phraseStack ? (
+      {phraseBreakStack ? (
         <>
           <HoverPhrase>
             <ReadChunk index={3} reading={false}>

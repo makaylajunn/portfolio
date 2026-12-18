@@ -41,6 +41,12 @@
   --text-h1: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
   --text-h1--line-height: 1.12;
   --text-h1--letter-spacing: -0.01em;
+  /* Figma landing hero tagline (node 2618:17566) — 52px Lora / 1.4 within 1000px rail */
+  --text-landing-tagline: 3.25rem;
+  --text-landing-tagline--line-height: 1.4;
+  --text-landing-tagline--letter-spacing: 0;
+  /** Figma bio subtext (2624:72) — 18px Jakarta; use ink-muted when contrast is enough */
+  --color-landing-bio: #737373;
   --text-h2: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem);
   --text-h2--line-height: 1.2;
   --text-h2--letter-spacing: -0.01em;
@@ -1385,6 +1391,18 @@ body:has(dialog[open]) {
 
   main.home-landing .home-work-label {
     margin-top: 1rem;
+  }
+
+  .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
+    font-size: var(--text-landing-tagline);
+    line-height: var(--text-landing-tagline--line-height);
+    letter-spacing: var(--text-landing-tagline--letter-spacing);
+  }
+
+  .landing-hero-bio-slot :is(.hero-subtext-hover, .hero-subtext-touch, .landing-hero-bio--pointer) {
+    font-size: var(--text-body-lg);
+    line-height: normal;
+    color: var(--color-landing-bio);
   }
 }
 
