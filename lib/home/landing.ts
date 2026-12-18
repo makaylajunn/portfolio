@@ -43,10 +43,6 @@ export const LANDING_HERO = {
     label: "Hero portrait · 1200 × 1500",
     ratio: "3/4",
   } satisfies ImageSpec,
-  mascot: {
-    src: "/images/home/hero-mascot.png",
-    alt: "",
-  },
 };
 
 const CAREPORTAL_MEMORIES: MemorySlide[] = [

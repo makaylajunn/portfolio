@@ -1,17 +1,32 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { CONTAINER } from "@/components/case-study/shared";
 import { HeroHeadline, usePrefersNoHover } from "@/components/home/HeroHeadline";
 import { MediaPlaceholder } from "@/components/home/MediaPlaceholder";
 import { LANDING_HERO } from "@/lib/home/landing";
 
+/** Matches `.landing-hero-grid` pointer layout in globals.css */
+function useLandingHeroDesktopPointer() {
+  const [desktopPointer, setDesktopPointer] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (min-width: 64rem)");
+    const apply = () => setDesktopPointer(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  return desktopPointer;
+}
+
 function HeroBioSubtext({ touchClass }: { touchClass: string }) {
   const noHover = usePrefersNoHover();
 
   const shared =
-    "relative max-w-[52ch] text-pretty font-secondary text-ink-muted lg:max-w-none";
+    "relative min-w-0 text-pretty font-secondary text-ink-muted";
 
   let className = shared;
   let style: CSSProperties | undefined;
@@ -19,7 +34,7 @@ function HeroBioSubtext({ touchClass }: { touchClass: string }) {
   if (noHover === null || noHover) {
     className += ` hero-subtext-touch ${touchClass}`;
   } else {
-    className += " hero-subtext-hover rise";
+    className += " hero-subtext-hover rise landing-hero-bio--pointer";
     style = { "--d": "150ms" } as CSSProperties;
   }
 
@@ -34,52 +49,41 @@ function HeroBioSubtext({ touchClass }: { touchClass: string }) {
 }
 
 export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) {
-  const { portrait, mascot } = LANDING_HERO;
+  const { portrait } = LANDING_HERO;
+  const desktopPointer = useLandingHeroDesktopPointer();
 
   return (
     <section
       aria-label="Introduction"
-      className={`${CONTAINER} landing-hero @container flex min-h-0 w-full flex-1 flex-col justify-center gap-10 py-6 md:gap-14 lg:gap-16 lg:py-8`}
+      className={`${CONTAINER} landing-hero landing-hero-grid @container flex min-h-0 w-full flex-1 flex-col justify-center py-4 lg:py-8`}
     >
-      <div className="grid w-full grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,13.75rem)_minmax(0,1fr)] lg:gap-10">
-        <div className="home-hero-portrait mx-auto w-full max-w-56 shrink-0 lg:mx-0 lg:max-w-[13.75rem]">
-          {portrait.src ? (
-            <div className="relative aspect-[220/291] w-full overflow-hidden">
-              <Image
-                src={portrait.src}
-                alt={portrait.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 220px, 56vw"
-                className="object-cover object-top"
-              />
-            </div>
-          ) : (
-            <MediaPlaceholder
-              image={portrait}
-              sizes="(min-width: 1024px) 220px, 56vw"
-              priority
-            />
-          )}
-        </div>
-
-        <div className="landing-hero-headline w-full min-w-0 overflow-x-clip lg:overflow-visible">
-          <HeroHeadline landingLayout />
-        </div>
+      <div className="landing-hero-headline-slot w-full min-w-0">
+        <HeroHeadline landingLayout={desktopPointer} />
       </div>
 
-      <div className="grid w-full grid-cols-1 items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,9.8125rem)] lg:gap-10">
-        <HeroBioSubtext touchClass={bioTouchClass} />
-        <div className="relative mx-auto hidden h-[5.1875rem] w-[9.8125rem] shrink-0 lg:mx-0 lg:block">
-          <Image
-            src={mascot.src}
-            alt=""
-            fill
-            sizes="157px"
-            className="object-contain object-bottom"
-            aria-hidden
+      <div className="home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 sm:max-w-[6.5rem]">
+        {portrait.src ? (
+          <div className="relative aspect-[220/291] w-full overflow-hidden">
+            <Image
+              src={portrait.src}
+              alt={portrait.alt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 220px, 88px"
+              className="object-cover object-top"
+            />
+          </div>
+        ) : (
+          <MediaPlaceholder
+            image={portrait}
+            sizes="(min-width: 1024px) 220px, 88px"
+            priority
           />
-        </div>
+        )}
+      </div>
+
+      <div className="landing-hero-bio-slot min-w-0">
+        <HeroBioSubtext touchClass={bioTouchClass} />
       </div>
     </section>
   );

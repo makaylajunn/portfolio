@@ -718,7 +718,7 @@ function HeroHeadlineHover({
 
   return (
     <h1
-      className={`${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""} ${landingLayout ? "mx-0 max-w-none" : ""}`}
+      className={`landing-hero-headline ${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""} ${landingLayout ? "mx-0 max-w-none" : ""}`}
     >
       <HoverPhrase>
         <span className="relative inline-block">
@@ -841,7 +841,7 @@ function HeroHeadlineTouchIntro({
 
   return (
     <div
-      className={`@container w-full ${landingLayout ? "max-w-none pl-[2.5rem] sm:pl-10 lg:pl-0" : "mx-auto max-w-[920px]"}`}
+      className={`landing-hero-headline @container w-full ${landingLayout ? "max-w-none pl-[2.5rem] sm:pl-10 lg:pl-0" : "mx-auto max-w-[920px]"}`}
     >
       <h1
         className={`${h1TouchClass} hero-touch-intro ${introStarted ? "" : "rise"}`}

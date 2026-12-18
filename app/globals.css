@@ -1051,6 +1051,110 @@ body:has(dialog[open]) {
 
 /* ---------- Home landing: Florian-style hero snap + tight work handoff ---------- */
 
+/*
+ * Hero grid: touch / (hover: none) → headline full width, portrait left of bio.
+ * Pointer lg+ → portrait left of headline, bio full width below.
+ */
+.landing-hero-grid {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+  grid-template-areas:
+    "headline headline"
+    "portrait bio";
+}
+
+@media (min-width: 24rem) {
+  .landing-hero-grid {
+    gap: 1rem 1rem;
+    grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+  }
+}
+
+.landing-hero-headline-slot {
+  grid-area: headline;
+}
+
+.landing-hero-portrait-slot {
+  grid-area: portrait;
+  align-self: start;
+}
+
+.landing-hero-bio-slot {
+  grid-area: bio;
+  align-self: start;
+}
+
+.landing-hero-headline-slot .landing-hero-headline,
+.landing-hero-headline-slot:has(.hero-touch-intro) {
+  max-width: 100%;
+}
+
+/* Touch hero: scale headline + bio to fit one viewport with bio row */
+@media (hover: none) {
+  .landing-hero-grid {
+    gap: 0.875rem;
+    padding-block: 0.25rem;
+  }
+
+  .landing-hero-headline-slot {
+    padding-inline-start: 2.5rem;
+  }
+
+  .landing-hero-headline-slot .hero-touch-intro {
+    font-size: clamp(0.625rem, calc((100cqi - 0.5rem) / 17.5), 2rem);
+    line-height: 1.24;
+  }
+
+  .landing-hero-bio-slot .hero-subtext-touch {
+    font-size: clamp(0.6875rem, calc((100cqi - 0.5rem) / 11.5), 1rem);
+    line-height: 1.5;
+  }
+
+  /* Desktop-width but coarse / no-hover (e.g. large touch): still touch grid, not Figma row */
+  .landing-hero-headline-slot .hero-hover-stack {
+    font-size: min(
+      var(--text-h1),
+      max(0.6875rem, calc((100cqi - 0.5rem) / 17.5))
+    );
+  }
+}
+
+@media (hover: none) and (max-height: 40rem) {
+  .landing-hero-grid {
+    gap: 0.625rem;
+  }
+
+  .landing-hero-headline-slot .hero-touch-intro {
+    font-size: clamp(0.5625rem, calc((100cqi - 0.375rem) / 19), 1.625rem);
+    line-height: 1.2;
+  }
+
+  .landing-hero-bio-slot .hero-subtext-touch {
+    font-size: clamp(0.625rem, calc((100cqi - 0.375rem) / 12.5), 0.9375rem);
+  }
+}
+
+@media (hover: hover) and (min-width: 64rem) {
+  .landing-hero-grid {
+    grid-template-columns: minmax(0, 13.75rem) minmax(0, 1fr);
+    grid-template-areas:
+      "portrait headline"
+      "bio bio";
+    gap: 2.5rem 2.5rem;
+    row-gap: 3.5rem;
+  }
+
+  .landing-hero-portrait-slot {
+    max-width: 13.75rem;
+  }
+
+  .landing-hero-bio--pointer {
+    max-width: 52ch;
+  }
+}
+
 .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
   text-align: left;
   margin-inline: auto;
@@ -1094,9 +1198,9 @@ body:has(dialog[open]) {
 }
 
 /* Short viewports: shrink portrait so bio stays inside one screen (hero QA @ 900px). */
-@media (max-height: 56.25rem) {
-  main.home-landing .home-hero-portrait {
-    max-width: 14rem;
+@media (max-height: 56.25rem) and (hover: hover) and (min-width: 64rem) {
+  main.home-landing .landing-hero-portrait-slot {
+    max-width: 11rem;
   }
 }
 
