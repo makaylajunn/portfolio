@@ -10,8 +10,13 @@ export function LandingWorkSection() {
       id="work"
       className="home-work-snap bg-oatmeal"
     >
-      <div className={`${CONTAINER} pt-14 pb-48 md:pt-8`}>
-        <SectionLabel icon={<CursorIcon />} className="reveal">
+      <div className={`${CONTAINER} home-work-handoff pt-14 pb-48 md:pt-8`}>
+        <div
+          className="home-landing-work-divider"
+          role="presentation"
+          aria-hidden
+        />
+        <SectionLabel icon={<CursorIcon />} className="home-work-label reveal">
           Work
         </SectionLabel>
 

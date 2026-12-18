@@ -1330,11 +1330,63 @@ body:has(dialog[open]) {
   main.home-landing .home-hero-viewport {
     height: 100dvh;
     max-height: 100dvh;
+    min-height: 100dvh;
     scroll-snap-align: start;
     scroll-snap-stop: normal;
     box-sizing: border-box;
   }
 
+}
+
+/* Desktop: Florian-style — hero only on first screen, content cluster centered in viewport. */
+@media (hover: hover) and (min-width: 48rem) {
+  main.home-landing .home-hero-viewport {
+    overflow: clip;
+    justify-content: center;
+    align-items: stretch;
+    border-bottom-width: 0;
+  }
+
+  main.home-landing .home-hero-viewport > .landing-hero {
+    flex: 0 1 auto;
+    width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    padding-block: clamp(3.25rem, 10dvh, 5rem) clamp(1.5rem, 6dvh, 3rem);
+  }
+
+  main.home-landing .home-hero-viewport .landing-hero-grid {
+    align-content: center;
+    margin-block: auto;
+  }
+
+  main.home-landing .home-work-snap {
+    /* Snap with nav clearance so divider + WORK label aren't under the pill bar. */
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    padding-top: 5rem;
+  }
+
+  main.home-landing .home-work-handoff {
+    padding-top: 0;
+  }
+
+  main.home-landing .home-landing-work-divider {
+    display: block;
+    width: 100%;
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+
+  main.home-landing .home-work-label {
+    margin-top: 1rem;
+  }
+}
+
+.home-landing-work-divider {
+  display: none;
 }
 
 /* Short viewports: shrink portrait so bio stays inside one screen (hero QA @ 900px). */
