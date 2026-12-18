@@ -98,7 +98,7 @@ export function SiteNav() {
   const [logoSparklePlay, setLogoSparklePlay] = useState(0);
 
   const logoClass =
-    "group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-logo text-[clamp(1.25rem,6.71cqi,1.875rem)] leading-none lowercase";
+    "group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-logo text-[clamp(1.25rem,6.71cqi,1.875rem)] leading-none lowercase [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:focus-visible:outline-offset-0";
 
   function playLogoSparkle() {
     setLogoSparklePlay((n) => n + 1);
@@ -108,7 +108,7 @@ export function SiteNav() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 w-full max-w-full overflow-x-clip px-4 pt-4 sm:px-6 md:px-10">
       <nav
         aria-label="Primary"
-        className="@container pointer-events-auto mx-auto flex h-14 w-full min-w-0 max-w-[1120px] items-center justify-between gap-2 rounded-full border border-white/70 bg-white/40 pr-5 pl-3 shadow-glass backdrop-blur-xl backdrop-saturate-150 @min-[36rem]:pr-3 @min-[36rem]:pl-5"
+        className="@container pointer-events-auto mx-auto flex h-14 w-full min-w-0 max-w-[1120px] items-center justify-between gap-2 rounded-full border border-white/70 bg-white/40 pr-5 pl-3 shadow-glass backdrop-blur-xl backdrop-saturate-150 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent] @min-[36rem]:pr-3 @min-[36rem]:pl-5"
       >
         {onHome ? (
           <a

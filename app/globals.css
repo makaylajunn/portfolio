@@ -865,6 +865,8 @@ body:has(dialog[open]) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
 }
 
 .nav-pill-scene::before {
@@ -902,14 +904,12 @@ body:has(dialog[open]) {
 }
 
 .nav-pill-scene:hover::before,
-.nav-pill-scene:focus-visible::before,
 .nav-pill-scene--active::before {
   opacity: 1;
   transform: scale(1);
 }
 
 .nav-pill-scene:hover::after,
-.nav-pill-scene:focus-visible::after,
 .nav-pill-scene--active::after {
   opacity: 0.28;
 }
@@ -933,10 +933,31 @@ body:has(dialog[open]) {
 }
 
 .nav-pill-scene:hover .nav-pill-scene__inner,
-.nav-pill-scene:focus-visible .nav-pill-scene__inner,
 .nav-pill-scene--active .nav-pill-scene__inner {
   gap: 0.375rem;
   color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .nav-pill-scene:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .nav-pill-scene:focus-visible::after {
+    opacity: 0.28;
+  }
+
+  .nav-pill-scene:focus-visible .nav-pill-scene__inner {
+    gap: 0.375rem;
+    color: var(--color-ink);
+  }
+}
+
+@media (hover: none) {
+  .nav-pill-scene:focus-visible {
+    outline-offset: 0;
+  }
 }
 
 /* Nav mesh: fun palette (#ffb8d4 · #ffe878 · #88ddb0 · #a8c8ff · #fff · #d8a8f0), rotated per pill */
