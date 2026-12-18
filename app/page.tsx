@@ -582,7 +582,9 @@ export default function Home() {
     <>
       <GridOverlay />
       <main ref={mainRef} id="top" className="home-landing page-enter">
-        <LandingHero bioTouchClass={touchBlock(1)} />
+        <div className="home-hero-viewport flex min-h-dvh flex-col">
+          <LandingHero bioTouchClass={touchBlock(1)} />
+        </div>
         <div className={touchBlock(2)}>
           <LandingWorkSection />
         </div>

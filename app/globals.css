@@ -1025,3 +1025,20 @@ body:has(dialog[open]) {
     animation: none;
   }
 }
+
+/* ---------- Home landing: full-viewport hero + scroll snap ---------- */
+
+@supports (scroll-snap-type: y) {
+  html:has(main.home-landing) {
+    scroll-snap-type: y proximity;
+  }
+
+  main.home-landing .home-hero-viewport {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  main.home-landing .home-work-snap {
+    scroll-snap-align: start;
+  }
+}
