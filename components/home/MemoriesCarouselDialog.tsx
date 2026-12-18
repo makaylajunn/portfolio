@@ -120,7 +120,7 @@ export function MemoriesCarouselDialog({
                   aria-label={`Show memory ${i + 1}`}
                   onClick={() => onIndexChange(i)}
                   className={`size-3 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
-                    i === index ? "bg-slate-deep" : "bg-sand hover:bg-ink-muted/30"
+                    i === index ? "bg-slate-deep" : "bg-ink-muted-soft hover:bg-ink-muted"
                   }`}
                 />
               ))}
