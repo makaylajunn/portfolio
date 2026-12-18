@@ -1361,10 +1361,10 @@ body:has(dialog[open]) {
   }
 
   main.home-landing .home-work-snap {
-    /* Snap with nav clearance so divider + WORK label aren't under the pill bar. */
+    /* Snap inset so divider + WORK label sit below the floating nav bar. */
     scroll-snap-align: start;
     scroll-snap-stop: normal;
-    padding-top: 5rem;
+    scroll-margin-top: 5rem;
   }
 
   main.home-landing .home-work-handoff {
