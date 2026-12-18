@@ -98,7 +98,7 @@ export function SiteNav() {
   const [logoSparklePlay, setLogoSparklePlay] = useState(0);
 
   const logoClass =
-    "group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-logo text-[clamp(1.25rem,6.71cqi,1.875rem)] leading-none lowercase [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:focus-visible:outline-offset-0";
+    "site-nav-logo group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-logo text-[clamp(1.25rem,6.71cqi,1.875rem)] leading-none lowercase [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent]";
 
   function playLogoSparkle() {
     setLogoSparklePlay((n) => n + 1);
@@ -118,6 +118,11 @@ export function SiteNav() {
             onClick={goToTop}
             onMouseEnter={playLogoSparkle}
             onFocus={playLogoSparkle}
+            onPointerUp={(e) => {
+              if (e.pointerType === "touch") {
+                requestAnimationFrame(() => e.currentTarget.blur());
+              }
+            }}
           >
             <LogoWordmark />
             <LogoSparkle
@@ -132,6 +137,11 @@ export function SiteNav() {
             aria-label="Makayla Jun, home"
             onMouseEnter={playLogoSparkle}
             onFocus={playLogoSparkle}
+            onPointerUp={(e) => {
+              if (e.pointerType === "touch") {
+                requestAnimationFrame(() => e.currentTarget.blur());
+              }
+            }}
           >
             <LogoWordmark />
             <LogoSparkle

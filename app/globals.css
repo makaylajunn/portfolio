@@ -867,6 +867,8 @@ body:has(dialog[open]) {
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
 }
 
 .nav-pill-scene::before {
@@ -954,9 +956,70 @@ body:has(dialog[open]) {
   }
 }
 
-@media (hover: none) {
+/* Pointer hover devices: keyboard focus ring on pills only (not Tailwind on touch). */
+@media (hover: hover) {
   .nav-pill-scene:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
+    outline-offset: 2px;
+  }
+}
+
+@media (hover: none) {
+  /* Touch taps must not show UA or focus ring outside the circular pill. */
+  .nav-pill-scene:focus,
+  .nav-pill-scene:focus-visible {
+    outline: none;
+  }
+
+  /* Mesh bleed: oversized ::before escapes overflow on some WebKit builds. */
+  .nav-pill-scene::before {
+    inset: 0;
+    transform: none;
+    background-position: 50% 50%;
+  }
+
+  .nav-pill-scene:hover::before,
+  .nav-pill-scene--active::before {
+    transform: none;
+  }
+
+  /*
+   * shadow-pill includes a dark outer drop (30 40 50 / 0.35) — reads as a black
+   * rectangle outside the pill on mobile when a section becomes active.
+   */
+  .nav-pill-scene--active {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+
+  .nav-pill-scene:active {
+    background-color: rgb(255 255 255 / 0.72);
+  }
+
+  header nav > a.site-nav-logo:focus,
+  header nav > a.site-nav-logo:focus-visible {
+    outline: none;
+  }
+}
+
+/* iPad / keyboard on touch-first UAs: fine pointer still gets a focus ring. */
+@media (hover: none) and (pointer: fine) {
+  .nav-pill-scene:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
     outline-offset: 0;
+  }
+
+  header nav > a.site-nav-logo:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
+    outline-offset: 2px;
+    border-radius: 0.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .site-nav-logo:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
+    outline-offset: 2px;
+    border-radius: 0.75rem;
   }
 }
 

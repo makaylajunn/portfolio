@@ -6,7 +6,7 @@ import type { MouseEvent, PointerEvent, ReactNode } from "react";
 export type NavPillScene = "work" | "fun" | "about" | "contact";
 
 const pillShared =
-  "nav-pill-scene group/pill inline-flex items-center justify-center rounded-full font-secondary text-[clamp(0.75rem,3.4cqi,0.875rem)] font-medium leading-none whitespace-nowrap transition-[border-color,box-shadow,gap] duration-300 @min-[36rem]:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep @min-[36rem]:focus-visible:gap-1.5 touch:focus-visible:outline-offset-0";
+  "nav-pill-scene group/pill inline-flex items-center justify-center rounded-full font-secondary text-[clamp(0.75rem,3.4cqi,0.875rem)] font-medium leading-none whitespace-nowrap transition-[border-color,box-shadow,gap] duration-300 @min-[36rem]:text-sm @min-[36rem]:focus-visible:gap-1.5 touch:outline-none";
 
 /** Circles until the bar itself is wide enough for labels (`@container` on the nav). */
 const pillDefault = `${pillShared} size-[clamp(1.75rem,9.21cqi,2.75rem)] max-w-full shrink p-0 @min-[36rem]:h-auto @min-[36rem]:w-auto @min-[36rem]:shrink-0 @min-[36rem]:px-3.5 @min-[36rem]:py-2 border border-ink/15 bg-white/50 text-ink hover:border-white/50 hover:shadow-pill @min-[36rem]:hover:gap-1.5`;
@@ -46,6 +46,14 @@ function pillPointerHandlers() {
     onPointerLeave: (e: PointerEvent<HTMLElement>) => {
       e.currentTarget.style.setProperty("--pill-x", "50");
       e.currentTarget.style.setProperty("--pill-y", "50");
+    },
+    /** iOS keeps :focus-visible on taps — drop focus so no outer ring persists. */
+    onPointerUp: (e: PointerEvent<HTMLElement>) => {
+      if (e.pointerType !== "touch") return;
+      const el = e.currentTarget;
+      requestAnimationFrame(() => {
+        el.blur();
+      });
     },
   };
 }
