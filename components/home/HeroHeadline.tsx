@@ -302,7 +302,7 @@ function AttunedPhraseHover({
           <span
             key={burst}
             aria-hidden
-            className="pointer-events-none absolute bottom-[calc(100%-0.1rem)] left-1/2 z-10 flex -translate-x-1/2 items-end gap-2"
+            className="hero-attuned-emoji-cluster pointer-events-none absolute bottom-[calc(100%-0.1rem)] left-1/2 z-10 flex -translate-x-1/2 items-end gap-2"
           >
             <span
               className={popWrap("")}
@@ -717,10 +717,12 @@ function HeroHeadlineHover({
   const phraseBreakStack = narrowStacked || landingLayout;
   const [attunedFaces, setAttunedFaces] = useState(false);
 
+  const headlineClass = landingLayout
+    ? `landing-hero-headline mx-0 max-w-none font-primary text-landing-tagline text-pretty leading-[1.4] tracking-normal md:text-balance hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`
+    : `landing-hero-headline ${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`;
+
   return (
-    <h1
-      className={`landing-hero-headline ${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""} ${landingLayout ? "mx-0 max-w-none" : ""}`}
-    >
+    <h1 className={headlineClass}>
       <HoverPhrase>
         <span className="relative inline-block">
           <ReadChunk index={0} reading={false}>

@@ -1377,6 +1377,24 @@ body:has(dialog[open]) {
 
 /* Desktop: Florian-style — hero only on first screen, content cluster centered in viewport. */
 @media (hover: hover) and (min-width: 48rem) {
+  @supports (scroll-snap-type: y) {
+    html:has(main.home-landing) {
+      scroll-snap-type: y mandatory;
+    }
+
+    main.home-landing .home-hero-viewport {
+      scroll-snap-stop: always;
+    }
+
+    main.home-landing .home-work-viewport {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      scroll-margin-top: 5rem;
+      min-height: 100dvh;
+      box-sizing: border-box;
+    }
+  }
+
   main.home-landing .home-hero-viewport {
     overflow: clip;
     justify-content: center;
@@ -1395,13 +1413,6 @@ body:has(dialog[open]) {
   main.home-landing .home-hero-viewport .landing-hero-grid {
     align-content: center;
     margin-block: auto;
-  }
-
-  main.home-landing .home-work-snap {
-    /* Snap inset so divider + WORK label sit below the floating nav bar. */
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
-    scroll-margin-top: 5rem;
   }
 
   main.home-landing .home-work-handoff {
@@ -1431,6 +1442,11 @@ body:has(dialog[open]) {
     font-size: var(--text-body-lg);
     line-height: normal;
     color: var(--color-landing-bio);
+  }
+
+  /* Stacked headline rows: float emojis above the phrase without covering “I design”. */
+  .landing-hero-headline .hero-attuned-emoji-cluster {
+    bottom: calc(100% + 0.85rem);
   }
 }
 

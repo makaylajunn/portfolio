@@ -586,7 +586,7 @@ export default function Home() {
           <div className="home-hero-viewport flex flex-col border-b border-ink/10">
             <LandingHero bioTouchClass={touchBlock(1)} />
           </div>
-          <div className={touchBlock(2)}>
+          <div className={`home-work-viewport ${touchBlock(2)}`}>
             <LandingWorkSection />
           </div>
         </div>
