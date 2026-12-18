@@ -1054,6 +1054,11 @@ body:has(dialog[open]) {
 .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
   text-align: left;
   margin-inline: auto;
+  max-width: 100%;
+}
+
+.landing-hero-headline .hero-complex {
+  white-space: normal;
 }
 
 @media (min-width: 64rem) {
@@ -1082,7 +1087,7 @@ body:has(dialog[open]) {
     height: 100dvh;
     max-height: 100dvh;
     scroll-snap-align: start;
-    scroll-snap-stop: always;
+    scroll-snap-stop: normal;
     box-sizing: border-box;
   }
 

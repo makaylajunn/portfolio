@@ -117,7 +117,7 @@ export function usePrefersReducedMotion() {
   return reduced;
 }
 
-function HeroHeadlineStatic() {
+function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean }) {
   const {
     headlineLead,
     headlineItalic,
@@ -126,7 +126,9 @@ function HeroHeadlineStatic() {
   } = LANDING_HERO;
 
   return (
-    <h1 className="mx-auto max-w-[22ch] font-primary text-h1 text-balance text-center">
+    <h1
+      className={`mx-auto font-primary text-h1 text-balance ${landingLayout ? "max-w-none text-left" : "max-w-[22ch] text-center"}`}
+    >
       {headlineLead}{" "}
       <em className="italic">{headlineItalic[0]}</em>{" "}
       <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
@@ -703,34 +705,41 @@ function TouchPhraseLine({ children }: { children: ReactNode }) {
   return <span className="block whitespace-nowrap">{children}</span>;
 }
 
-function HeroHeadlineHover({ pending = false }: { pending?: boolean }) {
+function HeroHeadlineHover({
+  pending = false,
+  landingLayout = false,
+}: {
+  pending?: boolean;
+  landingLayout?: boolean;
+}) {
   const stacked = useHeroPhraseStacked();
+  const phraseStack = stacked || landingLayout;
   const [attunedFaces, setAttunedFaces] = useState(false);
 
   return (
     <h1
-      className={`${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`}
+      className={`${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""} ${landingLayout ? "mx-0 max-w-none" : ""}`}
     >
       <HoverPhrase>
         <span className="relative inline-block">
           <ReadChunk index={0} reading={false}>
             I design
           </ReadChunk>
-          {stacked ? <TouchTaglineFaces pinned={attunedFaces} /> : null}
+          {phraseStack ? <TouchTaglineFaces pinned={attunedFaces} /> : null}
         </span>
       </HoverPhrase>
       <HoverPhrase>
         <AttunedPhraseHover
           index={1}
           reading={false}
-          stacked={stacked}
+          stacked={phraseStack}
           onStackedFaces={setAttunedFaces}
         />
       </HoverPhrase>
       <HoverPhrase>
         <PsychologyPhraseHover index={2} reading={false} />
       </HoverPhrase>
-      {stacked ? (
+      {phraseStack ? (
         <>
           <HoverPhrase>
             <ReadChunk index={3} reading={false}>
@@ -751,7 +760,11 @@ function HeroHeadlineHover({ pending = false }: { pending?: boolean }) {
   );
 }
 
-function HeroHeadlineTouchIntro() {
+function HeroHeadlineTouchIntro({
+  landingLayout = false,
+}: {
+  landingLayout?: boolean;
+}) {
   const [stage, setStage] = useState(-1);
   const [emojiPinned, setEmojiPinned] = useState(false);
   const [highlightPinned, setHighlightPinned] = useState(false);
@@ -827,7 +840,9 @@ function HeroHeadlineTouchIntro() {
   const show = (min: number) => stage >= min;
 
   return (
-    <div className="@container mx-auto w-full max-w-[920px]">
+    <div
+      className={`@container w-full ${landingLayout ? "max-w-none pl-[2.5rem] sm:pl-10 lg:pl-0" : "mx-auto max-w-[920px]"}`}
+    >
       <h1
         className={`${h1TouchClass} hero-touch-intro ${introStarted ? "" : "rise"}`}
       >
@@ -859,18 +874,23 @@ function HeroHeadlineTouchIntro() {
   );
 }
 
-export function HeroHeadline() {
+export function HeroHeadline({
+  landingLayout = false,
+}: {
+  /** Two-column landing hero: stack phrases so the complex line wraps in the narrow column. */
+  landingLayout?: boolean;
+} = {}) {
   const noHover = usePrefersNoHover();
   const reducedMotion = usePrefersReducedMotion();
 
   if (reducedMotion === true) {
-    return <HeroHeadlineStatic />;
+    return <HeroHeadlineStatic landingLayout={landingLayout} />;
   }
 
   if (noHover === null || reducedMotion === null) {
-    return <HeroHeadlineHover pending />;
+    return <HeroHeadlineHover pending landingLayout={landingLayout} />;
   }
 
-  if (noHover) return <HeroHeadlineTouchIntro />;
-  return <HeroHeadlineHover />;
+  if (noHover) return <HeroHeadlineTouchIntro landingLayout={landingLayout} />;
+  return <HeroHeadlineHover landingLayout={landingLayout} />;
 }

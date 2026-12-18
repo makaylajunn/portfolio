@@ -63,8 +63,8 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
           )}
         </div>
 
-        <div className="landing-hero-headline w-full min-w-0">
-          <HeroHeadline />
+        <div className="landing-hero-headline w-full min-w-0 overflow-x-clip lg:overflow-visible">
+          <HeroHeadline landingLayout />
         </div>
       </div>
 
