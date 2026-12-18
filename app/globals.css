@@ -862,13 +862,16 @@ body:has(dialog[open]) {
 .nav-pill-scene {
   --pill-x: 50;
   --pill-y: 50;
+  --nav-pill-size: clamp(1.75rem, 9.21cqi, 2.75rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  border-radius: 9999px;
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
   touch-action: manipulation;
   -webkit-touch-callout: none;
+  contain: paint;
 }
 
 .nav-pill-scene::before {
@@ -964,31 +967,53 @@ body:has(dialog[open]) {
   }
 }
 
-@media (hover: none) {
+/* Touch + narrow nav row: active state stays circular (real devices + mobile width). */
+@media (hover: none), (max-width: 47.999rem) {
   /* Touch taps must not show UA or focus ring outside the circular pill. */
   .nav-pill-scene:focus,
   .nav-pill-scene:focus-visible {
     outline: none;
   }
 
-  /* Mesh bleed: oversized ::before escapes overflow on some WebKit builds. */
-  .nav-pill-scene::before {
-    inset: 0;
-    transform: none;
-    background-position: 50% 50%;
-  }
-
-  .nav-pill-scene:hover::before,
-  .nav-pill-scene--active::before {
-    transform: none;
-  }
-
   /*
-   * shadow-pill includes a dark outer drop (30 40 50 / 0.35) — reads as a black
-   * rectangle outside the pill on mobile when a section becomes active.
+   * Active pills must not grow into a labeled capsule — iOS paints the mesh
+   * ::before as a lavender rounded-rect outside the icon circle (work item).
    */
-  .nav-pill-scene--active {
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  .nav-pill-scene.nav-pill-scene--active {
+    width: var(--nav-pill-size) !important;
+    height: var(--nav-pill-size) !important;
+    max-width: var(--nav-pill-size);
+    min-width: var(--nav-pill-size);
+    padding: 0 !important;
+    aspect-ratio: 1;
+    clip-path: inset(0 round 9999px);
+    -webkit-clip-path: inset(0 round 9999px);
+    background-color: var(--color-sand) !important;
+    border-color: rgb(255 255 255 / 0.75);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  }
+
+  .nav-pill-scene--active .nav-pill-scene__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .nav-pill-scene--active .nav-pill-scene__inner {
+    gap: 0;
+  }
+
+  /* No mesh layers on touch — gradients bleed past clipped radii on WebKit. */
+  .nav-pill-scene::before,
+  .nav-pill-scene::after {
+    content: none;
+    display: none;
   }
 
   .nav-pill-scene:active {
