@@ -9,7 +9,8 @@ const pillShared =
   "nav-pill-scene group/pill inline-flex items-center justify-center rounded-full font-secondary text-[clamp(0.75rem,3.4cqi,0.875rem)] font-medium leading-none whitespace-nowrap transition-[border-color,box-shadow,gap] duration-300 @min-[36rem]:text-sm @min-[36rem]:focus-visible:gap-1.5 touch:outline-none";
 
 /** Circles until the bar itself is wide enough for labels (`@container` on the nav). */
-const pillDefault = `${pillShared} size-[clamp(1.75rem,9.21cqi,2.75rem)] max-w-full shrink p-0 @min-[36rem]:h-auto @min-[36rem]:w-auto @min-[36rem]:shrink-0 @min-[36rem]:px-3.5 @min-[36rem]:py-2 border border-ink/15 bg-white/50 text-ink hover:border-white/50 hover:shadow-pill @min-[36rem]:hover:gap-1.5`;
+/** Labeled capsules when nav @container >= 36rem; touch/narrow circles in globals.css */
+const pillDefault = `${pillShared} size-[clamp(1.75rem,9.21cqi,2.75rem)] max-w-full shrink p-0 @min-[36rem]:h-auto @min-[36rem]:w-auto @min-[36rem]:shrink-0 @min-[36rem]:px-3.5 @min-[36rem]:py-2 border border-ink/15 bg-white/50 text-ink hover:border-white/50 @min-[36rem]:hover:shadow-pill @min-[36rem]:hover:gap-1.5`;
 
 const pillActive = `${pillShared} nav-pill-scene--active h-[clamp(1.75rem,9.21cqi,2.75rem)] w-auto px-2.5 py-0 @min-[36rem]:h-auto @min-[36rem]:w-auto @min-[36rem]:px-3.5 @min-[36rem]:py-2 border border-white/40 text-ink @min-[36rem]:shadow-pill`;
 

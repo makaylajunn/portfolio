@@ -151,7 +151,7 @@ export function SiteNav() {
           </a>
         )}
 
-        <div className="flex min-w-0 shrink items-center gap-1 @min-[36rem]:shrink-0 @min-[36rem]:gap-2">
+        <div className="site-nav-pills flex min-w-0 shrink items-center gap-1 @min-[36rem]:shrink-0 @min-[36rem]:gap-2 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent]">
           <NavPill
             href={workHref}
             scene="work"
