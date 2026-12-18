@@ -1038,10 +1038,21 @@ body:has(dialog[open]) {
   main.home-landing .home-hero-viewport {
     scroll-snap-align: start;
     scroll-snap-stop: always;
+    /* Fixed nav overlays the hero; keep headline/bio inside the snap frame. */
+    box-sizing: border-box;
+    padding-top: 5rem;
   }
 
   main.home-landing .home-work-snap {
     scroll-snap-align: start;
+    scroll-margin-top: 0;
+  }
+}
+
+/* Short viewports: shrink portrait so bio stays inside one screen (hero QA @ 900px). */
+@media (max-height: 56.25rem) {
+  main.home-landing .home-hero-portrait {
+    max-width: 14rem;
   }
 }
 

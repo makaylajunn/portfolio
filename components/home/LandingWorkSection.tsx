@@ -8,7 +8,7 @@ export function LandingWorkSection() {
   return (
     <section
       id="work"
-      className="home-work-snap border-t border-ink/10 bg-oatmeal scroll-mt-24"
+      className="home-work-snap bg-oatmeal"
     >
       <div className={`${CONTAINER} pt-10 pb-48 md:pt-14`}>
         <SectionLabel icon={<CursorIcon />} className="reveal">
