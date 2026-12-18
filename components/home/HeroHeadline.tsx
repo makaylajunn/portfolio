@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { LANDING_HERO } from "@/lib/home/landing";
 import happySvg from "./happy.svg";
 import nervousSvg from "./nervous.svg";
 import sadSvg from "./sad.svg";
@@ -100,6 +101,38 @@ export function usePrefersNoHover() {
   }, []);
 
   return noHover;
+}
+
+export function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduced(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  return reduced;
+}
+
+function HeroHeadlineStatic() {
+  const {
+    headlineLead,
+    headlineItalic,
+    headlineBridge,
+    headlineBold,
+  } = LANDING_HERO;
+
+  return (
+    <h1 className="mx-auto max-w-[22ch] font-primary text-h1 text-balance text-center">
+      {headlineLead}{" "}
+      <em className="italic">{headlineItalic[0]}</em>{" "}
+      <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
+      <strong className="font-semibold">{headlineBold}</strong>
+    </h1>
+  );
 }
 
 /** Matches `md:hidden` phrase breaks in the hover headline (one phrase per line). */
@@ -828,8 +861,13 @@ function HeroHeadlineTouchIntro() {
 
 export function HeroHeadline() {
   const noHover = usePrefersNoHover();
+  const reducedMotion = usePrefersReducedMotion();
 
-  if (noHover === null) {
+  if (reducedMotion === true) {
+    return <HeroHeadlineStatic />;
+  }
+
+  if (noHover === null || reducedMotion === null) {
     return <HeroHeadlineHover pending />;
   }
 
