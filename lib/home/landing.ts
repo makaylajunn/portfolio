@@ -12,20 +12,23 @@ export type MemorySlide = {
 export type LandingWorkProject = {
   slug: string;
   company: string;
-  title: string;
+  headline: string;
   period: string;
-  description: string;
-  outcome: string;
+  descriptionParagraphs: readonly string[];
+  descriptionMetrics?: string;
+  outcomeHeadline: string;
+  outcomeLead: string;
   media: ImageSpec;
   specs: {
-    description: string;
     years: string;
     role: string;
-    scope: readonly string[];
+    scope: string;
   };
   memoriesLabel: string;
   memories: readonly MemorySlide[];
-  pressLinks: readonly { label: string; href: string }[];
+  headerPressLinks: readonly { label: string; href: string }[];
+  footerLinks: readonly { label: string; href: string }[];
+  logoSrc?: string;
 };
 
 export const LANDING_HERO = {
@@ -33,12 +36,17 @@ export const LANDING_HERO = {
   headlineItalic: ["emotionally attuned,", "psychology-driven"],
   headlineBridge: "solutions for",
   headlineBold: "complex, trust-driven systems.",
-  bio: "Systems and player-coach designer with an M.A. in Psychology. 4+ years specializing in 0→1 SaaS solutions, design systems, and accessibility.",
+  bio: "I’m a Senior Product Designer with an M.A. in Psychology and 4+ years of experience shipping 0→1 products, legacy redesigns, and accessible design systems for multi-role platforms. As a player-coach designer, I invest in the future of design through mentoring: 6 designers and counting.",
   portrait: {
-    alt: "Hero portrait of Makayla Jun",
+    src: "/images/home/hero-portrait.png",
+    alt: "Line illustration portrait of Makayla Jun",
     label: "Hero portrait · 1200 × 1500",
     ratio: "3/4",
   } satisfies ImageSpec,
+  mascot: {
+    src: "/images/home/hero-mascot.png",
+    alt: "",
+  },
 };
 
 const CAREPORTAL_MEMORIES: MemorySlide[] = [
@@ -86,38 +94,65 @@ const CAREPORTAL_MEMORIES: MemorySlide[] = [
 
 export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
   {
-    slug: "carepotal-core-experience",
+    slug: "careportal-core-experience",
     company: "CarePortal",
-    title: "CarePortal",
-    period: "Jun ’22 – Mar ’25",
-    description:
-      "I led the largest UX overhaul in CarePortal’s history: 22 features, including 0→1 initiatives. I replaced the legacy UI and rebuilt responder flows so leaders get more capacity and responders more confidence.",
-    outcome:
-      "Rebuilt CarePortal’s core experience and lifted responder conversion 10%",
-  media: {
-    alt: "The redesigned CarePortal experience",
-    label: "Hero UI · 2400 × 1030",
-    ratio: "21/9",
-  },
-    specs: {
-      description:
-        "End-to-end product design across responder flows, leader tooling, and the shell that holds 22 shipped features together.",
-      years: "Jun ’22 – Mar ’25",
-      role: "Lead Product Designer",
-      scope: [
-        "22 features, including 0→1 initiatives",
-        "Legacy UI replacement and responder flow rebuild",
-        "Beta (Dec ’24) and GA (Mar ’25) launches",
-      ],
+    logoSrc: "/images/home/careportal-logo.png",
+    headline:
+      "Design modernization of a high-trust, nationwide platform tackling the foster care crisis",
+    period: "June 2022 – November 2025",
+    descriptionParagraphs: [
+      "I led product design for CarePortal, a care-sharing platform connecting child welfare agencies and communities with vetted churches and responders to meet vulnerable families' real-time needs and prevent foster care entry.",
+      "Grounded in continuous discovery and research, I operated as a player-coach to lead our design team and ship end-to-end legacy modernizations, 0→1 features, and our first WCAG-accessible design system. I partnered closely with PMs, devs, marketing, data, training, and support from discovery through launch.",
+    ],
+    descriptionMetrics:
+      "Together, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
+    outcomeHeadline:
+      "Redesigning the core product experience, nearly doubling response completion (30%→58%)",
+    outcomeLead:
+      "A 22-feature initiative for CarePortal’s core experience meeting real needs in local communities.",
+    media: {
+      alt: "CarePortal product UI",
+      label: "Hero UI · 2400 × 1030",
+      ratio: "21/9",
     },
-    memoriesLabel: "View memories",
+    specs: {
+      years: "July 2022–March 2025 (2 years 9 months)",
+      role: "Founding Product Designer → Product Design Manager",
+      scope:
+        "Legacy Modernization · 0-1 · Search & Discovery · Checkout & Payments · Social & Community · Multi-Role Workflows · Trust & Safety · Design Systems & WCAG Accessibility",
+    },
+    memoriesLabel: "view memories",
     memories: CAREPORTAL_MEMORIES,
-    pressLinks: [
-      { label: "Mar ’25 GA launch", href: "#" },
-      { label: "Dec ’24 beta launch", href: "#" },
+    headerPressLinks: [
+      {
+        label: "white house convening",
+        href: "https://blog.careportal.org/article/careportal-at-white-house/",
+      },
+      {
+        label: "Wall Street journal feature",
+        href: "https://www.wsj.com/opinion/the-uber-of-foster-care-593866cd",
+      },
+      {
+        label: "fox news feature",
+        href: "https://www.foxnews.com/video/6347390733112",
+      },
+    ],
+    footerLinks: [
+      {
+        label: "Browse requests near you",
+        href: "https://system.careportal.org/request-engagement/requests?search=",
+      },
+      {
+        label: "Beast philanthropy meeting a request",
+        href: "https://system.careportal.org/request-engagement/requests/253524",
+      },
+      {
+        label: "2025 Post-launch impact",
+        href: "https://blog.careportal.org/article/2025-impact-report/",
+      },
     ],
   },
 ];
 
-/** @deprecated Use LANDING_WORK_PROJECTS[0] — kept for imports during migration. */
+/** @deprecated Use LANDING_WORK_PROJECTS[0] */
 export const FEATURED_WORK = LANDING_WORK_PROJECTS[0];

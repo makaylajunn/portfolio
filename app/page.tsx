@@ -582,11 +582,13 @@ export default function Home() {
     <>
       <GridOverlay />
       <main ref={mainRef} id="top" className="home-landing page-enter">
-        <div className="home-hero-viewport flex h-dvh max-h-dvh flex-col border-b border-ink/10">
-          <LandingHero bioTouchClass={touchBlock(1)} />
-        </div>
-        <div className={touchBlock(2)}>
-          <LandingWorkSection />
+        <div className="home-landing-snaps">
+          <div className="home-hero-viewport flex flex-col border-b border-ink/10">
+            <LandingHero bioTouchClass={touchBlock(1)} />
+          </div>
+          <div className={touchBlock(2)}>
+            <LandingWorkSection />
+          </div>
         </div>
         <div className={touchBlock(2)}>
           <SideQuests />

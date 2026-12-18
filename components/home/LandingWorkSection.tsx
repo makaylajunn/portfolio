@@ -10,12 +10,12 @@ export function LandingWorkSection() {
       id="work"
       className="home-work-snap bg-oatmeal"
     >
-      <div className={`${CONTAINER} pt-10 pb-48 md:pt-14`}>
+      <div className={`${CONTAINER} pt-6 pb-48 md:pt-8`}>
         <SectionLabel icon={<CursorIcon />} className="reveal">
           Work
         </SectionLabel>
 
-        <div className="reveal mt-10 md:mt-12">
+        <div className="reveal mt-8 md:mt-10">
           {LANDING_WORK_PROJECTS.map((project) => (
             <WorkProjectCard key={project.slug} project={project} />
           ))}

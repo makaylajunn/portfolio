@@ -19,8 +19,8 @@
   --color-ink-muted-soft: #6b6565;
   --color-slate-deep: #1f2a33;
   --color-sand: #f1ece4;
-  /** CarePortal monogram on the landing work card (client brand mark). */
-  --color-careportal-brand: #e85d04;
+  /** CarePortal brand mark (Figma CP logo). */
+  --color-careportal-brand: #ff6129;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -1028,25 +1028,43 @@ body:has(dialog[open]) {
   }
 }
 
-/* ---------- Home landing: full-viewport hero + scroll snap ---------- */
+/* ---------- Home landing: Florian-style hero snap + tight work handoff ---------- */
+
+.landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
+  text-align: left;
+  margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro, h1) {
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  .landing-hero-headline .hero-touch-intro {
+    margin-inline: 0;
+  }
+}
 
 @supports (scroll-snap-type: y) {
   html:has(main.home-landing) {
     scroll-snap-type: y proximity;
+    /* Hero snap is full-viewport; avoid global nav offset pulling snap past the fold. */
+    scroll-padding-top: 0;
+  }
+
+  main.home-landing .home-landing-snaps {
+    scroll-snap-type: none;
   }
 
   main.home-landing .home-hero-viewport {
+    height: 100dvh;
+    max-height: 100dvh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
-    /* Fixed nav overlays the hero; keep headline/bio inside the snap frame. */
     box-sizing: border-box;
-    padding-top: 5rem;
   }
 
-  main.home-landing .home-work-snap {
-    scroll-snap-align: start;
-    scroll-margin-top: 0;
-  }
 }
 
 /* Short viewports: shrink portrait so bio stays inside one screen (hero QA @ 900px). */
