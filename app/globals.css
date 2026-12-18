@@ -968,8 +968,8 @@ body:has(dialog[open]) {
 }
 
 /*
- * Touch + narrow nav: every CTA is a fixed icon circle — no mesh, no label
- * expansion, no outer tap/focus bleed (all scenes: work, fun, about, contact).
+ * Touch + narrow nav: inactive = icon circle; active = labeled capsule with mesh
+ * clipped inside the pill (no inset -20% bleed or outer drop shadow).
  */
 @media (hover: none), (max-width: 47.999rem) {
   header nav[aria-label="Primary"] {
@@ -992,24 +992,22 @@ body:has(dialog[open]) {
     background-color: rgb(255 255 255 / 0.45);
   }
 
-  .nav-pill-scene {
-    width: var(--nav-pill-size) !important;
-    height: var(--nav-pill-size) !important;
-    max-width: var(--nav-pill-size);
-    min-width: var(--nav-pill-size);
-    padding: 0 !important;
-    aspect-ratio: 1;
-    flex-shrink: 0;
-    clip-path: inset(0 round 9999px);
-    -webkit-clip-path: inset(0 round 9999px);
-  }
-
   .nav-pill-scene:focus,
   .nav-pill-scene:focus-visible {
     outline: none;
   }
 
-  .nav-pill-scene .nav-pill-scene__label {
+  /* Inactive: fixed circle, icon only */
+  .nav-pill-scene:not(.nav-pill-scene--active) {
+    width: var(--nav-pill-size) !important;
+    height: var(--nav-pill-size) !important;
+    max-width: var(--nav-pill-size);
+    min-width: var(--nav-pill-size);
+    padding: 0 !important;
+    flex-shrink: 0;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1021,34 +1019,62 @@ body:has(dialog[open]) {
     border: 0;
   }
 
-  .nav-pill-scene .nav-pill-scene__inner {
+  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__inner {
     gap: 0;
   }
 
-  .nav-pill-scene .nav-pill-scene__icon {
+  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__icon {
     width: clamp(1rem, 4.47cqi, 1.25rem) !important;
     opacity: 1 !important;
   }
 
-  .nav-pill-scene.nav-pill-scene--active {
-    background-color: var(--color-sand) !important;
-    border-color: rgb(255 255 255 / 0.75);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  .nav-pill-scene:not(.nav-pill-scene--active)::before,
+  .nav-pill-scene:not(.nav-pill-scene--active)::after {
+    opacity: 0 !important;
+    pointer-events: none;
   }
 
-  .nav-pill-scene:active:not(.nav-pill-scene--active) {
+  .nav-pill-scene:not(.nav-pill-scene--active):active {
     background-color: rgb(255 255 255 / 0.72);
   }
 
-  .nav-pill-scene--active:active {
-    background-color: var(--color-sand) !important;
+  /* Active: capsule + label + scene mesh (contained) */
+  .nav-pill-scene.nav-pill-scene--active {
+    width: auto !important;
+    min-width: var(--nav-pill-size);
+    height: var(--nav-pill-size) !important;
+    max-width: min(100%, 9.5rem);
+    padding: 0 0.625rem !important;
+    background-color: transparent !important;
+    border-color: rgb(255 255 255 / 0.4);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35) !important;
+    clip-path: inset(0 round 9999px);
+    -webkit-clip-path: inset(0 round 9999px);
   }
 
-  /* No mesh on any pill state — WebKit bleeds scene gradients outside bounds. */
-  .nav-pill-scene::before,
-  .nav-pill-scene::after {
-    content: none !important;
-    display: none !important;
+  .nav-pill-scene--active .nav-pill-scene__label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .nav-pill-scene--active .nav-pill-scene__inner {
+    gap: 0.375rem;
+  }
+
+  .nav-pill-scene--active::before {
+    inset: 0;
+    transform: none;
+    opacity: 1;
+    background-position: 50% 50%;
+    background-size: 150% 150%;
+  }
+
+  .nav-pill-scene--active::after {
+    opacity: 0.28;
   }
 }
 

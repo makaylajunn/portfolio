@@ -38,7 +38,7 @@ export const LANDING_HERO = {
   headlineBold: "complex, trust-driven systems.",
   bio: "I’m a Senior Product Designer with an M.A. in Psychology and 4+ years of experience shipping 0→1 products, legacy redesigns, and accessible design systems for multi-role platforms. As a player-coach designer, I invest in the future of design through mentoring: 6 designers and counting.",
   portrait: {
-    src: "/images/home/hero-portrait.png",
+    src: "/images/landing/hero-portrait.svg",
     alt: "Line illustration portrait of Makayla Jun",
     label: "Hero portrait · 1200 × 1500",
     ratio: "3/4",
@@ -92,7 +92,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
   {
     slug: "careportal-core-experience",
     company: "CarePortal",
-    logoSrc: "/images/home/careportal-logo.png",
+    logoSrc: "/images/landing/careportal-logo.svg",
     headline:
       "Design modernization of a high-trust, nationwide platform tackling the foster care crisis",
     period: "June 2022 – November 2025",

@@ -63,14 +63,14 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
 
       <div className="home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 sm:max-w-[6.5rem]">
         {portrait.src ? (
-          <div className="relative aspect-[220/291] w-full overflow-hidden">
+          <div className="relative aspect-[194/272] w-full overflow-hidden">
             <Image
               src={portrait.src}
               alt={portrait.alt}
               fill
               priority
               sizes="(min-width: 1024px) 220px, 88px"
-              className="object-cover object-top"
+              className="object-contain object-top"
             />
           </div>
         ) : (
