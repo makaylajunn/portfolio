@@ -3,11 +3,10 @@
 import { useState } from "react";
 import {
   ArrowUpRight,
+  Media,
   MONO_LABEL,
-  ratioClass,
 } from "@/components/case-study/shared";
 import { CarePortalMark } from "@/components/home/CarePortalMark";
-import { MediaPlaceholder } from "@/components/home/MediaPlaceholder";
 import { MemoriesCarouselDialog } from "@/components/home/MemoriesCarouselDialog";
 import type { LandingWorkProject } from "@/lib/home/landing";
 
@@ -96,17 +95,15 @@ export function WorkProjectCard({ project, className = "" }: WorkProjectCardProp
       </p>
 
       <div className="md:col-span-12">
-        <div className="rounded-card bg-white p-3 shadow-card">
-          <div
-            className={`relative overflow-hidden rounded-image ${ratioClass("21/9")}`}
-          >
-            <MediaPlaceholder
-              alt={project.media.alt}
-              label={project.media.label}
-              aspectClassName="absolute inset-0 h-full w-full"
-            />
-          </div>
-        </div>
+        <Media
+          framed
+          image={{
+            alt: project.media.alt,
+            label: project.media.label,
+            ratio: "21/9",
+          }}
+          sizes="(min-width: 1200px) 1120px, 100vw"
+        />
       </div>
 
       <p className="font-primary text-quote text-balance md:col-span-10 lg:col-span-8">

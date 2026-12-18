@@ -35,6 +35,7 @@ export const LANDING_HERO = {
   portrait: {
     alt: "Hero portrait of Makayla Jun",
     label: "Hero portrait · 1200 × 1500",
+    ratio: "3/4" as const,
   },
 };
 
@@ -91,10 +92,11 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       "I led the largest UX overhaul in CarePortal’s history: 22 features, including 0→1 initiatives. I replaced the legacy UI and rebuilt responder flows so leaders get more capacity and responders more confidence.",
     outcome:
       "Rebuilt CarePortal’s core experience and lifted responder conversion 10%",
-    media: {
-      alt: "The redesigned CarePortal experience",
-      label: "Hero UI · 2400 × 1030",
-    },
+  media: {
+    alt: "The redesigned CarePortal experience",
+    label: "Hero UI · 2400 × 1030",
+    ratio: "21/9" as const,
+  },
     specs: {
       description:
         "End-to-end product design across responder flows, leader tooling, and the shell that holds 22 shipped features together.",

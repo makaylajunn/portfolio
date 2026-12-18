@@ -14,18 +14,19 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
       className={`${CONTAINER} flex flex-1 flex-col items-center justify-center pb-10 pt-24 text-center md:pb-12 md:pt-28`}
     >
       <div
-        className="rise w-full max-w-[min(100%,320px)]"
+        className="rise w-full max-w-80"
         style={{ "--d": "0ms" } as CSSProperties}
       >
         <MediaPlaceholder
-          alt={portrait.alt}
-          label={portrait.label}
-          aspectClassName="aspect-[4/5] w-full rounded-card shadow-card"
+          image={portrait}
+          className="rounded-card shadow-card"
+          sizes="(min-width: 768px) 20rem, min(100vw, 20rem)"
+          priority
         />
       </div>
 
       <h1
-        className="rise mx-auto mt-10 max-w-[22ch] font-primary text-h1 text-balance md:mt-12 md:max-w-[24ch]"
+        className="rise mx-auto mt-10 max-w-[22ch] font-primary text-h1 text-balance md:mt-12"
         style={{ "--d": "80ms" } as CSSProperties}
       >
         {headlineLead}{" "}
@@ -41,7 +42,7 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
         <p className="text-center font-secondary text-base leading-7 text-ink-muted text-pretty md:text-body-lg md:leading-8">
           {bio}
         </p>
-        <HeroDoodle className="pointer-events-none absolute -right-2 -bottom-6 size-12 opacity-90 md:-right-8 md:size-14" />
+        <HeroDoodle className="pointer-events-none absolute -right-2 -bottom-6 size-10 opacity-90 motion-safe:md:size-12" />
       </div>
     </section>
   );

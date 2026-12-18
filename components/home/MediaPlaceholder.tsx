@@ -1,31 +1,29 @@
-import { ImageIcon } from "@/components/case-study/shared";
+import type { ImageSpec } from "@/lib/case-studies/types";
+import { ImageSlot, ratioClass } from "@/components/case-study/shared";
 
 type MediaPlaceholderProps = {
-  label: string;
-  /** Accessible name when the label is decorative metadata. */
-  alt: string;
+  image: ImageSpec;
   className?: string;
-  aspectClassName?: string;
+  sizes?: string;
+  priority?: boolean;
 };
 
-/** Token-based media stand-in until real assets ship. */
+/**
+ * Labeled image slot using the site-wide placeholder gradient (see design-system §9).
+ * Parent supplies aspect ratio via `image.ratio` unless `className` sets layout.
+ */
 export function MediaPlaceholder({
-  label,
-  alt,
+  image,
   className = "",
-  aspectClassName = "min-h-[12rem]",
+  sizes,
+  priority,
 }: MediaPlaceholderProps) {
+  const ratio = image.ratio ?? "16/10";
   return (
     <div
-      role="img"
-      aria-label={alt}
-      className={`relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-sand text-center ${aspectClassName} ${className}`.trim()}
+      className={`relative overflow-hidden bg-[#e6e3de] ${ratioClass(ratio)} ${className}`.trim()}
     >
-      <div aria-hidden className="dots absolute inset-0" />
-      <ImageIcon className="relative size-8 text-ink-muted-soft" />
-      <span className="relative px-4 font-mono text-label uppercase text-ink-muted-soft">
-        {label}
-      </span>
+      <ImageSlot image={image} sizes={sizes} priority={priority} />
     </div>
   );
 }

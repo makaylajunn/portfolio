@@ -19,6 +19,8 @@
   --color-ink-muted-soft: #6b6565;
   --color-slate-deep: #1f2a33;
   --color-sand: #f1ece4;
+  /** CarePortal monogram on the landing work card (client brand mark). */
+  --color-careportal-brand: #e85d04;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -1040,5 +1042,15 @@ body:has(dialog[open]) {
 
   main.home-landing .home-work-snap {
     scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(main.home-landing) {
+    scroll-snap-type: none;
+  }
+
+  main.home-landing .home-hero-viewport {
+    scroll-snap-stop: normal;
   }
 }

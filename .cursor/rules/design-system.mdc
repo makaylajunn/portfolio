@@ -174,6 +174,7 @@ Rules:
 - Compact nav (bar under 36rem): wordmark, sparkle, pill icons, pill labels (`clamp(0.75rem, 3.4cqi, 0.875rem)`), and circles use `clamp()` with `cqi` so a 412px screen is about 15% smaller than the full sizes.
 - Section label icons (Work, Fun, About): `size-[1.2lh]`, so the mark sits a little taller than the label’s line height.
 - `max-w-[…ch]` and `max-w-[…px]` content-width caps, and `bg-[#e6e3de]` image placeholder color.
+- CarePortal client mark: `bg-careportal-brand` on the landing work monogram only (`--color-careportal-brand` in `globals.css`).
 
 Any new arbitrary value needs a reason or a new token.
 

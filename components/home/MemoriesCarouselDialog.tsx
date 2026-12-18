@@ -61,7 +61,7 @@ export function MemoriesCarouselDialog({
       onKeyDown={onKeyDown}
       aria-labelledby="memories-dialog-title"
       aria-describedby="memories-dialog-caption"
-      className="m-auto w-[min(920px,calc(100vw-32px))] overflow-hidden rounded-card bg-oatmeal p-0 text-ink shadow-dialog backdrop:bg-ink/30 backdrop:backdrop-blur-md"
+      className="m-auto w-[min(1040px,calc(100vw-32px))] overflow-hidden rounded-card bg-oatmeal p-0 text-ink shadow-dialog backdrop:bg-ink/30 backdrop:backdrop-blur-md"
     >
       <div className="relative p-3 md:p-4">
         <button
@@ -87,13 +87,15 @@ export function MemoriesCarouselDialog({
           {title} — memory {index + 1} of {count}
         </p>
 
-        <div className="overflow-hidden rounded-image">
-          <MediaPlaceholder
-            alt={slide.alt}
-            label={slide.placeholderLabel}
-            aspectClassName="aspect-[4/3] w-full md:aspect-[16/10]"
-          />
-        </div>
+        <MediaPlaceholder
+          image={{
+            alt: slide.alt,
+            label: slide.placeholderLabel,
+            ratio: "16/10",
+          }}
+          className="rounded-image"
+          sizes="1040px"
+        />
 
         <div className="mt-6 flex flex-col gap-6 px-2 pb-2 md:px-4 md:pb-4">
           <p
@@ -117,8 +119,8 @@ export function MemoriesCarouselDialog({
                   aria-selected={i === index}
                   aria-label={`Show memory ${i + 1}`}
                   onClick={() => onIndexChange(i)}
-                  className={`size-2.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
-                    i === index ? "bg-slate-deep" : "bg-ink/20 hover:bg-ink/35"
+                  className={`size-3 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+                    i === index ? "bg-slate-deep" : "bg-sand hover:bg-ink-muted/30"
                   }`}
                 />
               ))}
