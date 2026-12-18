@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { LANDING_CONTAINER } from "@/components/case-study/shared";
 import { HeroHeadline, usePrefersNoHover } from "@/components/home/HeroHeadline";
+import { HeroSubtextIllustration } from "@/components/home/HeroSubtextIllustration";
 import { MediaPlaceholder } from "@/components/home/MediaPlaceholder";
 import { LANDING_HERO } from "@/lib/home/landing";
 
@@ -83,7 +84,10 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
       </div>
 
       <div className="landing-hero-bio-slot min-w-0">
-        <HeroBioSubtext touchClass={bioTouchClass} />
+        <div className="landing-hero-bio-row">
+          <HeroBioSubtext touchClass={bioTouchClass} />
+          <HeroSubtextIllustration touchClass={bioTouchClass} />
+        </div>
       </div>
     </section>
   );

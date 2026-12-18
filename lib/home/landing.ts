@@ -43,6 +43,12 @@ export const LANDING_HERO = {
     label: "Hero portrait · 1200 × 1500",
     ratio: "3/4",
   } satisfies ImageSpec,
+  subtextIllustration: {
+    src: "/images/landing/hero-subtext-illustration.svg",
+    alt: "",
+    label: "Hero subtext · here's my work doodle",
+    ratio: "16/10",
+  } satisfies ImageSpec,
 };
 
 const CAREPORTAL_MEMORIES: MemorySlide[] = [

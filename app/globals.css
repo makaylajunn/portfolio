@@ -588,6 +588,15 @@ button:disabled,
     transition: opacity 1.15s cubic-bezier(0.25, 0.8, 0.25, 1);
   }
 
+  .hero-subtext-illustration.home-touch-fade--wait {
+    opacity: 0;
+  }
+
+  .hero-subtext-illustration.home-touch-fade--in {
+    opacity: 1;
+    transition: opacity 1.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
   .hero-subtext-touch.home-touch-fade--in {
     opacity: 1;
     visibility: visible;
@@ -1299,9 +1308,28 @@ body:has(dialog[open]) {
     max-width: 13.75rem;
   }
 
-  .landing-hero-bio--pointer {
-    max-width: 52ch;
+  .landing-hero-bio-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
   }
+
+  .landing-hero-bio-row .landing-hero-bio--pointer,
+  .landing-hero-bio-row .hero-subtext-hover {
+    max-width: none;
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  .hero-subtext-illustration {
+    display: block;
+    width: 9.64375rem;
+  }
+}
+
+.hero-subtext-illustration {
+  display: none;
 }
 
 .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
