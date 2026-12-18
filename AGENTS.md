@@ -11,3 +11,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Design system
 
 Before creating or editing UI, read `.cursor/rules/design-system.mdc` (typography, hierarchy, icon sizes, color, spacing, motion, responsive and accessibility standards). Tokens live in `app/globals.css`.
+
+## Cursor Cloud specific instructions
+
+Cloud agents use `.cursor/environment.json`: `npm ci` on build and a shared dev server on port 3000 (`npm run dev -- --hostname 0.0.0.0 --port 3000`).
+
+- After UI changes, run `npm run lint` and spot-check in the forwarded dev server when possible.
+- `npm run build` may stop on a Next.js security advisory nudge; run it once more if that happens, or run lint + dev preview instead for small changes.
+- No `.env` secrets are required for local/cloud dev (Google Analytics ID is in code).
+- Commit paths for case studies live under `public/work/` and components under `components/case-study/`.
