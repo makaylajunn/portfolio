@@ -1,5 +1,7 @@
 /** Copy and metadata for the landing hero + featured work blocks. */
 
+import type { ImageSpec } from "@/lib/case-studies/types";
+
 export type MemorySlide = {
   id: string;
   alt: string;
@@ -14,7 +16,7 @@ export type LandingWorkProject = {
   period: string;
   description: string;
   outcome: string;
-  media: { alt: string; label: string };
+  media: ImageSpec;
   specs: {
     description: string;
     years: string;
@@ -35,8 +37,8 @@ export const LANDING_HERO = {
   portrait: {
     alt: "Hero portrait of Makayla Jun",
     label: "Hero portrait · 1200 × 1500",
-    ratio: "3/4" as const,
-  },
+    ratio: "3/4",
+  } satisfies ImageSpec,
 };
 
 const CAREPORTAL_MEMORIES: MemorySlide[] = [
@@ -95,7 +97,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
   media: {
     alt: "The redesigned CarePortal experience",
     label: "Hero UI · 2400 × 1030",
-    ratio: "21/9" as const,
+    ratio: "21/9",
   },
     specs: {
       description:

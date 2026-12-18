@@ -95,15 +95,7 @@ export function WorkProjectCard({ project, className = "" }: WorkProjectCardProp
       </p>
 
       <div className="md:col-span-12">
-        <Media
-          framed
-          image={{
-            alt: project.media.alt,
-            label: project.media.label,
-            ratio: "21/9",
-          }}
-          sizes="(min-width: 1200px) 1120px, 100vw"
-        />
+        <Media framed image={project.media} sizes="(min-width: 1200px) 1120px, 100vw" />
       </div>
 
       <p className="font-primary text-quote text-balance md:col-span-10 lg:col-span-8">
