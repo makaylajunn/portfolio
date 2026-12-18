@@ -1466,7 +1466,8 @@ body:has(dialog[open]) {
     scroll-snap-type: none;
   }
 
-  main.home-landing .home-hero-viewport {
+  main.home-landing .home-hero-viewport,
+  main.home-landing .home-work-viewport {
     scroll-snap-stop: normal;
   }
 }
