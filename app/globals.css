@@ -1285,7 +1285,11 @@ body:has(dialog[open]) {
 
   main.home-landing .home-work-viewport {
     scroll-snap-align: none;
-    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+  }
+
+  main.home-landing #work {
+    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
   }
 
   main.home-landing .home-work-handoff {
@@ -1505,6 +1509,13 @@ body:has(dialog[open]) {
     flex: 0 0 9.64375rem;
     width: 9.64375rem;
     align-self: center;
+    cursor: zoom-in;
+  }
+
+  .hero-subtext-illustration__trigger:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
   }
 
   .landing-hero-headline .hero-hover-stack {
@@ -1548,19 +1559,21 @@ body:has(dialog[open]) {
     scroll-snap-type: none;
   }
 
-  main.home-landing .home-hero-viewport {
-    height: 100dvh;
-    max-height: 100dvh;
-    min-height: 100dvh;
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
-    box-sizing: border-box;
-  }
+  @media (hover: hover) {
+    main.home-landing .home-hero-viewport {
+      height: 100dvh;
+      max-height: 100dvh;
+      min-height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      box-sizing: border-box;
+    }
 
-  main.home-landing .home-work-viewport {
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
-    box-sizing: border-box;
+    main.home-landing .home-work-viewport {
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      box-sizing: border-box;
+    }
   }
 }
 
