@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Media,
@@ -39,20 +39,26 @@ function PressLink({
   label,
   href,
   className = "",
+  footer = false,
 }: {
   label: string;
   href: string;
   className?: string;
+  footer?: boolean;
 }) {
+  const footerClass = footer
+    ? "font-mono text-base font-medium uppercase text-ink-muted decoration-ink-muted/40"
+    : "font-mono text-label uppercase text-ink decoration-ink/30";
+
   return (
     <a
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noreferrer" : undefined}
-      className={`inline-flex items-center gap-1.5 font-mono text-label uppercase text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-slate-deep hover:decoration-ink ${className}`.trim()}
+      className={`inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors hover:text-slate-deep hover:decoration-ink ${footerClass} ${className}`.trim()}
     >
       {label}
-      <ArrowUpRight className="size-icon-sm shrink-0" />
+      {!footer ? <ArrowUpRight className="size-icon-sm shrink-0" /> : null}
     </a>
   );
 }
@@ -77,12 +83,28 @@ function CompanyMark({
   );
 }
 
-function SpecRow({ label, value }: { label: string; value: string }) {
+function SpecRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="min-w-0 border-t border-ink/10 py-6 first:border-t-0 first:pt-0 md:py-8">
-      <p className={MONO_LABEL}>{label}</p>
-      <p className="mt-3 font-secondary text-base leading-7 text-pretty">{value}</p>
+    <div className="work-project-card__spec-row border-t border-ink/10">
+      <div className="grid grid-cols-1 gap-3 py-6 md:py-8 lg:grid-cols-[5.125rem_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <p className={`${MONO_LABEL} lg:pt-0.5`}>{label}</p>
+        <div className="min-w-0 font-secondary text-base leading-7 text-ink">{children}</div>
+      </div>
     </div>
+  );
+}
+
+function ScopeChips({ tags }: { tags: readonly string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <li key={tag}>
+          <span className="work-project-card__scope-chip inline-flex items-center rounded-full bg-sand px-2.5 py-1 font-secondary text-sm leading-normal text-ink">
+            {tag}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -94,6 +116,7 @@ type WorkProjectCardProps = {
 /**
  * Mobile / touch stack: logo → title → dates → description → memories → press.
  * Desktop (lg+): Figma two-column — meta + CTA in col 1, description in col 2.
+ * Impact block (Figma 2645:130): media → quote → specs rows → footer links bottom-right.
  */
 export function WorkProjectCard({ project, className = "" }: WorkProjectCardProps) {
   const [memoriesOpen, setMemoriesOpen] = useState(false);
@@ -146,27 +169,49 @@ export function WorkProjectCard({ project, className = "" }: WorkProjectCardProp
         ))}
       </div>
 
-      <div className="work-project-card__media lg:col-span-2">
-        <Media framed image={project.media} sizes="(min-width: 62.5rem) 62.5rem, 100vw" />
-      </div>
+      <div className="work-project-card__impact lg:col-span-2">
+        <div className="work-project-card__media">
+          <Media framed image={project.media} sizes="(min-width: 62.5rem) 62.5rem, 100vw" />
+        </div>
 
-      <div className="work-project-card__outcome space-y-3 lg:col-span-2">
-        <p className="font-primary text-quote text-balance">{project.outcomeHeadline}</p>
-        <p className="max-w-[52ch] font-secondary text-base leading-7 text-ink-muted text-pretty">
-          {project.outcomeLead}
-        </p>
-      </div>
+        <div className="work-project-card__outcome mt-6 space-y-4 md:mt-8">
+          <p className="work-project-card__outcome-headline font-primary text-xl leading-snug text-balance md:text-2xl md:leading-normal">
+            {project.outcomeHeadline}
+          </p>
+          <p className="max-w-[52ch] font-secondary text-base leading-7 text-ink-muted text-pretty lg:text-body-lg lg:leading-normal">
+            {project.outcomeLead}
+          </p>
+        </div>
 
-      <div className="work-project-card__specs lg:col-span-2">
-        <SpecRow label="Years" value={project.specs.years} />
-        <SpecRow label="Role" value={project.specs.role} />
-        <SpecRow label="Scope" value={project.specs.scope} />
-      </div>
+        <div className="mt-6 flex flex-col gap-8 md:mt-9 lg:items-end lg:gap-9">
+          <div className="work-project-card__specs w-full">
+            <SpecRow label="Duration">
+              {project.specs.durationDetail ? (
+                <>
+                  {project.specs.duration}{" "}
+                  <span className="text-ink-muted">{project.specs.durationDetail}</span>
+                </>
+              ) : (
+                project.specs.duration
+              )}
+            </SpecRow>
+            <SpecRow label="Role">{project.specs.role}</SpecRow>
+            <SpecRow label="Scope">
+              <ScopeChips tags={project.specs.scopeTags} />
+            </SpecRow>
+          </div>
 
-      <div className="work-project-card__footer-links flex flex-col items-start gap-2 border-t border-ink/10 pt-8 lg:col-span-2">
-        {project.footerLinks.map((link) => (
-          <PressLink key={`footer-${link.label}`} label={link.label} href={link.href} />
-        ))}
+          <div className="work-project-card__footer-links flex w-full flex-col items-start gap-2 lg:w-auto lg:items-end lg:text-right">
+            {project.footerLinks.map((link) => (
+              <PressLink
+                key={`footer-${link.label}`}
+                label={`${link.label} →`}
+                href={link.href}
+                footer
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
       <MemoriesCarouselDialog

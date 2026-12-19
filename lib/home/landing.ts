@@ -20,9 +20,10 @@ export type LandingWorkProject = {
   outcomeLead: string;
   media: ImageSpec;
   specs: {
-    years: string;
+    duration: string;
+    durationDetail?: string;
     role: string;
-    scope: string;
+    scopeTags: readonly string[];
   };
   memoriesLabel: string;
   memories: readonly MemorySlide[];
@@ -109,7 +110,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
     descriptionMetrics:
       "Together, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
     outcomeHeadline:
-      "Redesigning the core product experience, nearly doubling response completion (30%→58%)",
+      "Redesigning the core product experience, nearly doubling response completion for families in need (30%→58%)",
     outcomeLead:
       "A 22-feature initiative for CarePortal’s core experience meeting real needs in local communities.",
     media: {
@@ -118,10 +119,20 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       ratio: "21/9",
     },
     specs: {
-      years: "July 2022–March 2025 (2 years 9 months)",
+      duration: "July 2022–March 2025",
+      durationDetail: "(2 years 9 months)",
       role: "Founding Product Designer → Product Design Manager",
-      scope:
-        "Legacy Modernization · 0-1 · Search & Discovery · Checkout & Payments · Social & Community · Multi-Role Workflows · Trust & Safety · Design Systems & WCAG Accessibility",
+      scopeTags: [
+        "Legacy Modernization",
+        "0→1",
+        "Trust & Safety",
+        "Checkout & Payments",
+        "Social & Community",
+        "Search & Discovery",
+        "Multi-Role Workflows",
+        "Design Systems",
+        "WCAG Accessibility",
+      ],
     },
     memoriesLabel: "view memories",
     memories: CAREPORTAL_MEMORIES,
