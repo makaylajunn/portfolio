@@ -7,6 +7,7 @@ import { CONTAINER } from "@/components/case-study/shared";
 import { LandingHero } from "@/components/home/LandingHero";
 import { LandingWorkSection } from "@/components/home/LandingWorkSection";
 import { usePageEnterReplay } from "@/lib/pageEnterReplay";
+import { DesktopHeroLock } from "@/components/home/DesktopHeroLock";
 import { useTouchLandingSequence } from "@/lib/touchLandingSequence";
 import { FrogIcon } from "@/components/icons/UiIcons";
 import {
@@ -543,7 +544,12 @@ export default function Home() {
   return (
     <>
       <GridOverlay />
-      <main ref={mainRef} id="top" className="home-landing page-enter">
+      <DesktopHeroLock />
+      <main
+        ref={mainRef}
+        id="top"
+        className="home-landing home-landing--hero-lock page-enter"
+      >
         <div className="home-landing-snaps">
           <div className="home-hero-viewport flex flex-col border-b border-ink/10">
             <LandingHero bioTouchClass={touchBlock(1)} />

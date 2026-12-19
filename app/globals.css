@@ -1595,7 +1595,7 @@ body:has(dialog[open]) {
 @media (hover: hover) and (min-width: 48rem) {
   html:has(main.home-landing) {
     scroll-snap-type: none;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 5rem;
   }
 
@@ -1646,9 +1646,17 @@ body:has(dialog[open]) {
     margin-block: auto;
   }
 
-  /* Figma 2645:159 — 96px between hero block and page divider after scroll. */
+  /* Scrolled spacing (Figma 2645:159): 96px after first wheel unlocks hero-lock. */
   main.home-landing .home-work-handoff {
     padding-top: 6rem;
+  }
+
+  main.home-landing.home-landing--hero-lock .home-work-handoff {
+    padding-top: 2rem;
+  }
+
+  main.home-landing.home-landing--hero-lock .home-hero-viewport {
+    min-height: 100svh;
   }
 
   main.home-landing .home-landing-work-divider {

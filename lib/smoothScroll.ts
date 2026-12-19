@@ -1,3 +1,5 @@
+import { afterDesktopHeroLockLayout } from "@/lib/home/desktopHeroLock";
+
 /** In-page nav scroll — ~15% slower and softer than a typical ~1s smooth scroll. */
 export const NAV_SCROLL_DURATION_MS = 1150;
 
@@ -40,15 +42,20 @@ export function smoothScrollTo(
   requestAnimationFrame(frame);
 }
 
-export function scrollToSectionId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-
+function scrollElementToNavTarget(el: HTMLElement, onComplete?: () => void) {
   const pad =
     Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
     96;
   const top = el.getBoundingClientRect().top + window.scrollY - pad;
-  smoothScrollTo(top);
+  smoothScrollTo(top, NAV_SCROLL_DURATION_MS, onComplete);
+}
+
+export function scrollToSectionId(id: string) {
+  afterDesktopHeroLockLayout(() => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    scrollElementToNavTarget(el);
+  });
 }
 
 /** Fired when a programmatic scroll to #contact begins (headline read-in runs in sync). */
@@ -57,31 +64,38 @@ export const CONTACT_SECTION_ENTER = "portfolio:contact-enter";
 /** While set, footer IO should not re-trigger read-in during the contact scroll. */
 export const CONTACT_SCROLL_LOCK_CLASS = "contact-scroll-lock";
 
-/** Scroll to #contact (respects `scroll-margin` on the footer for the floating nav). */
+/** Center #contact in the viewport (panel is sized to fit below the fixed nav). */
 export function scrollContactIntoView(onComplete?: () => void) {
-  const el = document.getElementById("contact");
-  if (!el) return;
+  afterDesktopHeroLockLayout(() => {
+    const el = document.getElementById("contact");
+    if (!el) return;
 
-  document.documentElement.classList.add(CONTACT_SCROLL_LOCK_CLASS);
-  window.dispatchEvent(new Event(CONTACT_SECTION_ENTER));
+    const elTop = el.getBoundingClientRect().top + window.scrollY;
+    const elHeight = el.offsetHeight;
+    const viewport = window.innerHeight;
+    let target = elTop - (viewport - elHeight) / 2;
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - viewport,
+    );
+    target = Math.max(0, Math.min(target, maxScroll));
 
-  const done = () => {
-    document.documentElement.classList.remove(CONTACT_SCROLL_LOCK_CLASS);
-    onComplete?.();
-  };
+    document.documentElement.classList.add(CONTACT_SCROLL_LOCK_CLASS);
+    window.dispatchEvent(new Event(CONTACT_SECTION_ENTER));
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    el.scrollIntoView({ block: "start" });
-    done();
-    return;
-  }
+    const done = () => {
+      document.documentElement.classList.remove(CONTACT_SCROLL_LOCK_CLASS);
+      onComplete?.();
+    };
 
-  const pad =
-    Number.parseFloat(getComputedStyle(el).scrollMarginTop) ||
-    Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
-    96;
-  const top = el.getBoundingClientRect().top + window.scrollY - pad;
-  smoothScrollTo(top, NAV_SCROLL_DURATION_MS, done);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo(0, target);
+      done();
+      return;
+    }
+
+    smoothScrollTo(target, NAV_SCROLL_DURATION_MS, done);
+  });
 }
 
 export function scrollToPageTop(event?: { preventDefault: () => void }) {
