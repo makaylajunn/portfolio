@@ -170,7 +170,7 @@ Rules:
 - No-hover hero headline (`.hero-touch-intro`): `font-size: clamp(0.75rem, calc((100cqi - 0.75rem) / 10.6), 4rem)`. The longest phrase is about 10.4em in Lora, so this keeps each phrase on one line.
 - Narrow hover hero (`.hero-hover-stack`, under 48rem): `font-size: min(var(--text-h1), max(0.75rem, calc((100cqi - 0.75rem) / 10.6)))`. Same 10.4em phrase, capped by the h1 token so it only shrinks once a line would overflow. Floor is 12px.
 - No-hover hero subtext (`.hero-subtext-touch`): `font-size: clamp(0.75rem, calc((100cqi - 0.75rem) / 10.6 * 1.25 / 4), 1.25rem)`. Same column as the tagline, scaled by the desktop ratio of text-xl (1.25rem) to the text-h1 cap (4rem). Floor is 0.75rem so it stays at least 12px.
-- Hover hero subtext (`.hero-subtext-hover`): under 48rem, same `cqi` formula as touch (pairs with `.hero-hover-stack`). From 48rem up, `clamp(0.75rem, calc(0.4375rem + 1.125vw), 1.25rem)` — the `text-h1` vw curve scaled by 1.25/4.
+- Pointer landing hero bio (`.hero-subtext-hover` on `.landing-hero-bio--pointer`): **`--text-body-lg` (1.125rem / 18px)** and **`--text-body-lg--line-height` (1.7)** — Figma 2624:72. Touch subtext (`.hero-subtext-touch`) keeps the `cqi` clamp + `text-base` on mobile.
 - Compact nav (bar under 36rem): wordmark, sparkle, pill icons, pill labels (`clamp(0.75rem, 3.4cqi, 0.875rem)`), and circles use `clamp()` with `cqi` so a 412px screen is about 15% smaller than the full sizes.
 - Section label icons (Work, Fun, About): `size-[1.2lh]`, so the mark sits a little taller than the label’s line height.
 - `max-w-[…ch]` and `max-w-[…px]` content-width caps, and `bg-[#e6e3de]` image placeholder color.

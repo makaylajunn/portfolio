@@ -556,16 +556,17 @@ button:disabled,
   line-height: 1.65;
 }
 
-/* Hover hero subtext: text-xl (1.25rem) from the nav/tablet band up — same as md+ desktop.
-   Does not shrink with the tagline cqi column under md. Touch subtext still tracks cqi. */
+/* Pointer landing hero bio (`HeroBioSubtext` / `.landing-hero-bio--pointer`).
+   Figma 2624:72 — 18px (`--text-body-lg`), not the old 1.25rem pair to tagline scale. */
 .hero-subtext-hover {
-  font-size: clamp(0.875rem, calc(0.4375rem + 1.125vw), 1.25rem);
-  line-height: 1.65;
+  font-size: clamp(0.875rem, calc(0.4375rem + 1.125vw), var(--text-body-lg));
+  line-height: var(--text-body-lg--line-height);
 }
 
 @media (min-width: 36rem) {
   .hero-subtext-hover {
-    font-size: 1.25rem;
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
   }
 }
 
@@ -1500,7 +1501,7 @@ body:has(dialog[open]) {
     min-width: 0;
     max-width: 51.75rem;
     font-size: var(--text-body-lg);
-    line-height: normal;
+    line-height: var(--text-body-lg--line-height);
     color: var(--color-landing-bio);
   }
 
@@ -1665,9 +1666,9 @@ body:has(dialog[open]) {
     margin-top: 1rem;
   }
 
-  .landing-hero-bio-slot :is(.hero-subtext-hover, .hero-subtext-touch, .landing-hero-bio--pointer) {
+  .landing-hero-bio-slot .landing-hero-bio--pointer {
     font-size: var(--text-body-lg);
-    line-height: normal;
+    line-height: var(--text-body-lg--line-height);
     color: var(--color-landing-bio);
   }
 
