@@ -56,14 +56,14 @@ export function HeroSubtextIllustration({
           if (e.target === e.currentTarget) setOpen(false);
         }}
         aria-labelledby="hero-subtext-illustration-dialog-title"
-        className="m-auto w-auto max-w-[calc(100vw-32px)] overflow-visible rounded-card border-0 bg-oatmeal p-0 text-ink shadow-dialog backdrop:bg-ink/30 backdrop:backdrop-blur-md"
+        className="hero-subtext-illustration-dialog m-auto w-fit max-w-[calc(100vw-3rem)] overflow-visible rounded-card border-0 bg-oatmeal p-0 text-ink shadow-dialog backdrop:bg-ink/30 backdrop:backdrop-blur-md"
       >
-        <div className="relative p-4 md:p-5">
+        <div className="hero-subtext-illustration-dialog__panel relative box-border w-fit p-6">
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close illustration"
-            className="absolute top-3 right-3 z-20 grid size-10 place-items-center rounded-full border border-ink/10 bg-white/80 backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
+            className="absolute top-6 right-6 z-10 grid size-10 place-items-center rounded-full border border-ink/10 bg-white/80 backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
           >
             <svg
               viewBox="0 0 24 24"
@@ -80,15 +80,18 @@ export function HeroSubtextIllustration({
           <p id="hero-subtext-illustration-dialog-title" className="sr-only">
             {enlargedLabel}
           </p>
-          <Image
-            src={subtextIllustration.src}
-            alt={enlargedLabel}
-            width={THUMB_WIDTH}
-            height={THUMB_HEIGHT}
-            className="mx-auto h-auto max-w-full object-contain"
-            style={{ width: MODAL_IMAGE_WIDTH }}
-            sizes={`${MODAL_IMAGE_WIDTH}px`}
-          />
+          <div
+            className="hero-subtext-illustration-dialog__media relative z-0 w-[min(31.25rem,calc(100vw-6rem))]"
+          >
+            <Image
+              src={subtextIllustration.src}
+              alt={enlargedLabel}
+              width={THUMB_WIDTH}
+              height={THUMB_HEIGHT}
+              className="block h-auto w-full object-contain"
+              sizes={`${MODAL_IMAGE_WIDTH}px`}
+            />
+          </div>
         </div>
       </dialog>
     </>

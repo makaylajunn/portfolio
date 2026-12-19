@@ -588,13 +588,13 @@ export default function Home() {
           </div>
           <div className={`home-work-viewport ${touchBlock(2)}`}>
             <LandingWorkSection />
+            <div className={`home-landing-section-gap ${touchBlock(2)}`}>
+              <SideQuests />
+            </div>
           </div>
         </div>
-        <div className={touchBlock(2)}>
-          <SideQuests />
-        </div>
       </main>
-      <div className={touchBlock(2)}>
+      <div className={`home-landing-after-snaps ${touchBlock(2)}`}>
         <ContactFooter />
       </div>
     </>

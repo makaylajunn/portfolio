@@ -1518,6 +1518,17 @@ body:has(dialog[open]) {
     border-radius: 0.25rem;
   }
 
+  /* Bunny lightbox: panel hugs image + 1.5rem padding on all sides (500px art). */
+  .hero-subtext-illustration-dialog {
+    width: fit-content;
+    max-width: calc(100vw - 3rem);
+  }
+
+  .hero-subtext-illustration-dialog__panel {
+    width: fit-content;
+    max-width: 100%;
+  }
+
   .landing-hero-headline .hero-hover-stack {
     font-size: var(--text-landing-tagline);
     line-height: var(--text-landing-tagline--line-height);
@@ -1549,31 +1560,8 @@ body:has(dialog[open]) {
 }
 
 @supports (scroll-snap-type: y) {
-  html:has(main.home-landing) {
-    scroll-snap-type: y proximity;
-    /* Hero snap is full-viewport; avoid global nav offset pulling snap past the fold. */
-    scroll-padding-top: 0;
-  }
-
   main.home-landing .home-landing-snaps {
     scroll-snap-type: none;
-  }
-
-  @media (hover: hover) {
-    main.home-landing .home-hero-viewport {
-      height: 100dvh;
-      max-height: 100dvh;
-      min-height: 100dvh;
-      scroll-snap-align: start;
-      scroll-snap-stop: normal;
-      box-sizing: border-box;
-    }
-
-    main.home-landing .home-work-viewport {
-      scroll-snap-align: start;
-      scroll-snap-stop: normal;
-      box-sizing: border-box;
-    }
   }
 }
 
@@ -1622,6 +1610,17 @@ body:has(dialog[open]) {
       scroll-margin-top: 5rem;
       min-height: 100svh;
     }
+  }
+
+  main.home-landing .home-landing-snaps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Figma 2645:159 — 96px between major landing blocks (work → fun → contact). */
+  main.home-landing .home-work-viewport > .home-landing-section-gap,
+  main.home-landing .home-landing-after-snaps {
+    margin-top: 6rem;
   }
 
   main.home-landing .home-hero-viewport {
