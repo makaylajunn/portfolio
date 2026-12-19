@@ -1211,8 +1211,7 @@ body:has(dialog[open]) {
 /* ---------- Home landing: Florian-style hero snap + tight work handoff ---------- */
 
 /*
- * Hero grid: touch / (hover: none) → headline full width, portrait left of bio.
- * Pointer lg+ → portrait left of headline, bio full width below.
+ * Default grid (fallback). Touch row + desktop row overridden in media queries.
  */
 .landing-hero-grid {
   display: grid;
@@ -1250,45 +1249,100 @@ body:has(dialog[open]) {
   max-width: 100%;
 }
 
-/* Touch / no-hover: tagline first, portrait + bio row beneath (Florian mobile). */
+/* Touch / no-hover: centered cluster; tagline intro → portrait+tagline row + bio. */
 @media (hover: none) {
   main.home-landing .home-hero-viewport {
-    justify-content: flex-start;
+    justify-content: center;
+    align-items: center;
     min-height: 100dvh;
     max-height: none;
     box-sizing: border-box;
     padding-top: 4.25rem;
+    padding-bottom: 1.5rem;
   }
 
   main.home-landing .home-hero-viewport > .landing-hero {
     flex: 0 1 auto;
-    justify-content: flex-start;
-    padding-block: 0.5rem 1.25rem;
+    justify-content: center;
+    width: 100%;
+    padding-block: 0.5rem 0;
   }
 
   .landing-hero-grid {
-    align-content: start;
-    gap: 0.75rem 0.875rem;
+    align-content: center;
+    justify-items: stretch;
+    gap: 0.75rem 0.625rem;
     padding-block: 0;
-    grid-template-columns: minmax(0, 3.75rem) minmax(0, 1fr);
+    width: min(100%, 21.5rem);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 2.625rem) minmax(0, 1fr);
+    grid-template-areas:
+      "portrait headline"
+      "bio bio";
+  }
+
+  /* Tagline-only intro: full-width centered headline */
+  .landing-hero-grid:has(.landing-hero-portrait-slot.home-touch-fade--wait) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "headline"
+      "bio";
+    width: min(100%, 20rem);
+  }
+
+  .landing-hero-grid:has(.landing-hero-portrait-slot.home-touch-fade--wait)
+    .landing-hero-portrait-slot {
+    display: none;
+  }
+
+  .landing-hero-headline-slot,
+  .landing-hero-headline-slot .landing-hero-headline,
+  .landing-hero-headline :is(.hero-touch-intro, .hero-hover-stack),
+  .landing-hero-headline h1 {
+    text-align: center;
+    margin-inline: auto;
   }
 
   .landing-hero-headline-slot {
-    padding-inline-start: 0;
+    padding-inline: 0;
+    align-self: center;
+  }
+
+  .landing-hero-headline {
+    padding-inline: 0 !important;
+  }
+
+  .landing-hero-headline .hero-touch-intro .block {
+    text-align: center;
+    text-wrap: balance;
   }
 
   .landing-hero-portrait-slot {
-    max-width: 3.75rem;
+    max-width: 2.625rem;
+    width: 2.625rem;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .landing-hero-portrait-slot > div {
+    max-height: 4.25rem;
+    width: 100%;
+    aspect-ratio: 194 / 272;
+    height: auto;
+  }
+
+  .landing-hero-portrait-slot img {
+    object-fit: contain;
+    object-position: center top;
   }
 
   .landing-hero-headline-slot .hero-touch-intro {
-    /* vw floor: narrow @container cqi must not shrink tagline below hero dominance */
     font-size: clamp(
-      1.125rem,
-      max(5.15vw, calc((100cqi - 0.5rem) / 12.5)),
-      2.5rem
+      1.375rem,
+      max(6.75vw, calc((100cqi - 0.25rem) / 9.25)),
+      2.75rem
     );
-    line-height: 1.28;
+    line-height: 1.22;
     letter-spacing: -0.01em;
   }
 
@@ -1296,14 +1350,22 @@ body:has(dialog[open]) {
     display: none;
   }
 
+  .landing-hero-bio-slot {
+    justify-self: center;
+    width: min(100%, 18.5rem);
+    text-align: center;
+  }
+
   .landing-hero-bio-slot .hero-subtext-touch {
     font-size: clamp(
-      0.625rem,
-      calc((100cqi - 0.5rem) / 15.5),
-      0.875rem
+      0.5625rem,
+      calc((100cqi - 0.5rem) / 19),
+      0.75rem
     );
-    line-height: 1.45;
+    line-height: 1.4;
     color: var(--color-landing-bio);
+    text-align: center;
+    text-wrap: pretty;
   }
 
   .landing-hero-portrait-slot.home-touch-fade--wait {
@@ -1318,12 +1380,12 @@ body:has(dialog[open]) {
     transition: opacity 1.15s cubic-bezier(0.25, 0.8, 0.25, 1);
   }
 
-  /* Large touch UAs at tablet width still use this stack, not desktop row */
   .landing-hero-headline-slot .hero-hover-stack {
     font-size: min(
       var(--text-h1),
-      max(0.875rem, calc((100cqi - 0.5rem) / 12.5))
+      max(1rem, calc((100cqi - 0.25rem) / 9.25))
     );
+    text-align: center;
   }
 }
 
@@ -1333,7 +1395,12 @@ body:has(dialog[open]) {
   }
 
   .landing-hero-portrait-slot {
-    max-width: 3.25rem;
+    max-width: 2.5rem;
+    width: 2.5rem;
+  }
+
+  .landing-hero-portrait-slot > div {
+    max-height: 3.75rem;
   }
 
   .landing-hero-headline-slot .hero-touch-intro {
@@ -1392,10 +1459,12 @@ body:has(dialog[open]) {
   display: none;
 }
 
-.landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
-  text-align: left;
-  margin-inline: auto;
-  max-width: 100%;
+@media not ((hover: none)) {
+  .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
+    text-align: left;
+    margin-inline: auto;
+    max-width: 100%;
+  }
 }
 
 .landing-hero-headline .hero-complex {
@@ -1524,6 +1593,21 @@ body:has(dialog[open]) {
 
 .home-landing-work-divider {
   display: none;
+}
+
+/* Work card: DOM matches mobile stack; lg grid places description in col 2 (Figma). */
+@media (hover: none) {
+  .work-project-card__logo {
+    margin-bottom: -0.25rem;
+  }
+
+  .work-project-card__title {
+    margin-top: 0;
+  }
+
+  .work-project-card__press-links {
+    padding-bottom: 0.25rem;
+  }
 }
 
 /* Short viewports: shrink portrait so bio stays inside one screen (hero QA @ 900px). */

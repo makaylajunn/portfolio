@@ -127,7 +127,7 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
 
   return (
     <h1
-      className={`mx-auto font-primary text-h1 text-balance ${landingLayout ? "max-w-none text-left" : "max-w-[22ch] text-center"}`}
+      className={`mx-auto font-primary text-h1 text-balance max-md:text-center ${landingLayout ? "max-w-none md:text-left" : "max-w-[22ch] text-center"}`}
     >
       {headlineLead}{" "}
       <em className="italic">{headlineItalic[0]}</em>{" "}

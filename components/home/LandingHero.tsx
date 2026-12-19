@@ -64,7 +64,7 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
       </div>
 
       <div
-        className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 sm:max-w-[6.5rem] ${bioTouchClass}`.trim()}
+        className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 touch:max-w-[2.625rem] touch:w-[2.625rem] sm:max-w-[6.5rem] lg:max-w-[13.75rem] ${bioTouchClass}`.trim()}
       >
         {portrait.src ? (
           <div className="relative aspect-[194/272] w-full overflow-hidden">
