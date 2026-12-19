@@ -7,7 +7,7 @@ import { CONTAINER } from "@/components/case-study/shared";
 import { LandingHero } from "@/components/home/LandingHero";
 import { LandingWorkSection } from "@/components/home/LandingWorkSection";
 import { usePageEnterReplay } from "@/lib/pageEnterReplay";
-import { DesktopHeroLock } from "@/components/home/DesktopHeroLock";
+import { DesktopLandingSplit } from "@/components/home/DesktopLandingSplit";
 import { useTouchLandingSequence } from "@/lib/touchLandingSequence";
 import { FrogIcon } from "@/components/icons/UiIcons";
 import {
@@ -544,7 +544,7 @@ export default function Home() {
   return (
     <>
       <GridOverlay />
-      <DesktopHeroLock />
+      <DesktopLandingSplit />
       <main
         ref={mainRef}
         id="top"
@@ -554,15 +554,17 @@ export default function Home() {
           <div className="home-hero-viewport flex flex-col border-b border-ink/10">
             <LandingHero bioTouchClass={touchBlock(1)} />
           </div>
-          <div className={`home-work-viewport ${touchBlock(2)}`}>
-            <LandingWorkSection />
-            <div className={`home-landing-section-gap ${touchBlock(2)}`}>
-              <SideQuests />
+          <div className="home-landing-body">
+            <div className={`home-work-viewport ${touchBlock(2)}`}>
+              <LandingWorkSection />
+              <div className={`home-landing-section-gap ${touchBlock(2)}`}>
+                <SideQuests />
+              </div>
+            </div>
+            <div className={`home-landing-after-snaps ${touchBlock(2)}`}>
+              <ContactFooter />
             </div>
           </div>
-        </div>
-        <div className={`home-landing-after-snaps ${touchBlock(2)}`}>
-          <ContactFooter />
         </div>
       </main>
     </>

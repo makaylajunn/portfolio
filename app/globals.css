@@ -1659,14 +1659,22 @@ body:has(dialog[open]) {
   }
 
   main.home-landing .home-hero-viewport {
-    /* Min-height locks first paint to hero-only; height:auto lets the column scroll up together. */
-    min-height: 100svh;
+    min-height: auto;
     height: auto;
     max-height: none;
     overflow: visible;
     justify-content: center;
     align-items: stretch;
     border-bottom-width: 0;
+  }
+
+  main.home-landing.home-landing--split-animating .home-hero-viewport,
+  main.home-landing.home-landing--split-animating .home-landing-body {
+    will-change: transform;
+  }
+
+  html:has(main.home-landing.home-landing--split-animating) {
+    overflow: hidden;
   }
 
   main.home-landing .home-hero-viewport > .landing-hero {
@@ -1732,6 +1740,13 @@ body:has(dialog[open]) {
 
 .home-landing-work-divider {
   display: none;
+}
+
+/* Work card impact block — Figma 2645:130 (desktop pointer). */
+@media (hover: hover) and (min-width: 64rem) {
+  .work-project-card__scope-chip {
+    background-color: color-mix(in srgb, var(--color-ink) 18%, var(--color-sand));
+  }
 }
 
 /* Work card: DOM matches mobile stack; lg grid places description in col 2 (Figma). */

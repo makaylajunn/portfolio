@@ -1,4 +1,8 @@
-import { afterDesktopHeroLockLayout } from "@/lib/home/desktopHeroLock";
+import {
+  ensureDesktopLandingCollapsed,
+  expandLandingSplit,
+  isDesktopLandingSplitContext,
+} from "@/lib/home/desktopLandingSplit";
 
 /** In-page nav scroll — ~15% slower and softer than a typical ~1s smooth scroll. */
 export const NAV_SCROLL_DURATION_MS = 1150;
@@ -51,7 +55,7 @@ function scrollElementToNavTarget(el: HTMLElement, onComplete?: () => void) {
 }
 
 export function scrollToSectionId(id: string) {
-  afterDesktopHeroLockLayout(() => {
+  ensureDesktopLandingCollapsed(() => {
     const el = document.getElementById(id);
     if (!el) return;
     scrollElementToNavTarget(el);
@@ -66,7 +70,7 @@ export const CONTACT_SCROLL_LOCK_CLASS = "contact-scroll-lock";
 
 /** Center #contact in the viewport (panel is sized to fit below the fixed nav). */
 export function scrollContactIntoView(onComplete?: () => void) {
-  afterDesktopHeroLockLayout(() => {
+  ensureDesktopLandingCollapsed(() => {
     const el = document.getElementById("contact");
     if (!el) return;
 
@@ -100,5 +104,17 @@ export function scrollContactIntoView(onComplete?: () => void) {
 
 export function scrollToPageTop(event?: { preventDefault: () => void }) {
   event?.preventDefault();
+  if (
+    typeof window !== "undefined" &&
+    window.location.pathname === "/" &&
+    isDesktopLandingSplitContext()
+  ) {
+    const afterScroll = () => {
+      if (window.scrollY <= 2) expandLandingSplit();
+    };
+    if (window.scrollY <= 2) afterScroll();
+    else smoothScrollTo(0, 600, afterScroll);
+    return;
+  }
   smoothScrollTo(0);
 }
