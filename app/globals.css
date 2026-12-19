@@ -992,6 +992,11 @@ body:has(dialog[open]) {
  * clipped inside the pill (no inset -20% bleed or outer drop shadow).
  */
 @media (hover: none), (max-width: 47.999rem) {
+  /* Design system: 44×44 nav pills; 20px icons (--spacing-icon-md). */
+  .nav-pill-scene {
+    --nav-pill-size: 2.75rem;
+  }
+
   header nav[aria-label="Primary"] {
     -webkit-tap-highlight-color: transparent;
     tap-highlight-color: transparent;
@@ -1043,8 +1048,11 @@ body:has(dialog[open]) {
     gap: 0;
   }
 
-  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__icon {
-    width: clamp(1rem, 4.47cqi, 1.25rem) !important;
+  .nav-pill-scene .nav-pill-scene__icon {
+    width: var(--spacing-icon-md) !important;
+    height: var(--spacing-icon-md) !important;
+    min-width: var(--spacing-icon-md);
+    min-height: var(--spacing-icon-md);
     opacity: 1 !important;
   }
 
@@ -1082,7 +1090,7 @@ body:has(dialog[open]) {
     min-width: var(--nav-pill-size);
     height: var(--nav-pill-size) !important;
     max-width: min(100%, 9.5rem);
-    padding: 0 0.625rem !important;
+    padding: 0 0.75rem !important;
     background-color: transparent !important;
     border-color: rgb(255 255 255 / 0.4);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35) !important;

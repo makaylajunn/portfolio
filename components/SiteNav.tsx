@@ -159,9 +159,7 @@ export function SiteNav() {
             active={activeScene === "work"}
             onSelect={(event) => goToSection(event, "work", "work")}
             aria-current={activeScene === "work" ? "true" : undefined}
-            icon={
-              <CursorIcon className="size-[clamp(1rem,4.47cqi,1.25rem)] pl-px" />
-            }
+            icon={<CursorIcon className="size-icon-md pl-px" />}
           >
             work
           </NavPill>
@@ -172,7 +170,7 @@ export function SiteNav() {
             active={activeScene === "fun"}
             onSelect={(event) => goToSection(event, "fun", "play")}
             aria-current={activeScene === "fun" ? "true" : undefined}
-            icon={<FrogIcon className="size-[clamp(1rem,4.47cqi,1.25rem)]" />}
+            icon={<FrogIcon className="size-icon-md" />}
           >
             fun
           </NavPill>
@@ -190,7 +188,7 @@ export function SiteNav() {
                 : () => selectScene("about")
             }
             aria-current={activeScene === "about" ? "page" : undefined}
-            icon={<SmileyIcon className="size-[clamp(1rem,4.47cqi,1.25rem)]" />}
+            icon={<SmileyIcon className="size-icon-md" />}
           >
             about
           </NavPill>
@@ -201,7 +199,7 @@ export function SiteNav() {
             active={activeScene === "contact"}
             onSelect={(event) => goToSection(event, "contact", "contact")}
             aria-current={activeScene === "contact" ? "true" : undefined}
-            icon={<EmailIcon className="size-[clamp(1rem,4.47cqi,1.25rem)]" />}
+            icon={<EmailIcon className="size-icon-md" />}
           >
             contact
           </NavPill>
