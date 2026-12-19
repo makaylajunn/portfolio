@@ -1411,10 +1411,11 @@ body:has(dialog[open]) {
   .landing-hero-headline-slot .hero-touch-intro {
     width: 100%;
     max-width: 100%;
+    /* ~10% larger than prior clamp; divisor tuned for “emotionally-attuned,” @ 375px. */
     font-size: clamp(
-      1.1875rem,
-      max(5.85vw, calc((100cqi - 0.5rem) / 11.75)),
-      2.875rem
+      1.3125rem,
+      max(6.4vw, calc((100cqi - 0.5rem) / 10.65)),
+      3.125rem
     );
     line-height: 1.22;
     letter-spacing: -0.01em;
@@ -1433,12 +1434,8 @@ body:has(dialog[open]) {
   }
 
   .landing-hero-bio-slot .landing-hero-bio.hero-subtext-touch {
-    font-size: clamp(
-      0.5rem,
-      calc((100cqi - 0.5rem) / 22),
-      0.6875rem
-    );
-    line-height: 1.35;
+    font-size: var(--text-base);
+    line-height: 1.6;
     color: var(--color-landing-bio);
     text-align: left;
     text-wrap: pretty;
@@ -1481,19 +1478,16 @@ body:has(dialog[open]) {
 
   .landing-hero-headline-slot .hero-touch-intro {
     font-size: clamp(
-      0.9375rem,
-      calc((100cqi - 0.375rem) / 13.5),
-      2rem
+      1.03125rem,
+      calc((100cqi - 0.375rem) / 12.25),
+      2.2rem
     );
     line-height: 1.22;
   }
 
   .landing-hero-bio-slot .hero-subtext-touch {
-    font-size: clamp(
-      0.5625rem,
-      calc((100cqi - 0.375rem) / 16),
-      0.8125rem
-    );
+    font-size: var(--text-base);
+    line-height: 1.6;
   }
 }
 

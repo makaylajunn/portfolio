@@ -31,7 +31,7 @@ function HeroBioSubtext({ touchClass }: { touchClass: string }) {
   let style: CSSProperties | undefined;
 
   if (noHover === null || noHover) {
-    className += ` text-ink-muted hero-subtext-touch text-base leading-7 md:text-body-lg md:leading-8 ${touchClass}`;
+    className += ` text-ink-muted hero-subtext-touch text-base leading-[1.6] md:text-body-lg md:leading-8 ${touchClass}`;
   } else {
     className +=
       " hero-subtext-hover rise landing-hero-bio--pointer text-body-lg leading-[var(--text-body-lg--line-height)]";

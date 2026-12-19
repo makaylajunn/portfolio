@@ -539,7 +539,6 @@ const COMPLEX_CARE_TEXT = "complex, trust-driven systems.";
 const COMPLEX_CARE_LINE_A = "complex, trust-driven";
 const COMPLEX_CARE_LINE_B = "systems.";
 const COMPLEX_CARE_B_START = COMPLEX_CARE_TEXT.indexOf(COMPLEX_CARE_LINE_B);
-const TOUCH_SYSTEMS_JUMP_OFFSET = COMPLEX_CARE_B_START;
 
 function ComplexCareJumpLetters({
   text,
@@ -687,26 +686,19 @@ function ComplexCarePhraseHover({
   );
 }
 
-function TouchComplexTrustIntro({ visible }: { visible: boolean }) {
-  return (
-    <TouchPhraseLine>
-      <ReadChunk visible={visible}>
-        <strong className="hero-complex relative inline-block font-semibold">
-          {TOUCH_COMPLEX_TRUST_LINE}
-        </strong>
-      </ReadChunk>
-    </TouchPhraseLine>
-  );
-}
-
-function ComplexCarePhraseIntro({
-  visible,
+/** Touch lines 5–6: separate reveal steps; jump/shine runs across full phrase at line 6. */
+function TouchComplexSystemsIntro({
+  line5Visible,
+  line6Visible,
   playOnce,
 }: {
-  visible: boolean;
+  line5Visible: boolean;
+  line6Visible: boolean;
   playOnce: boolean;
 }) {
-  const { strongClass } = useComplexCareIntroPhase(playOnce, visible);
+  const { strongClass } = useComplexCareIntroPhase(playOnce, line6Visible);
+  const animating = playOnce && line6Visible;
+  const strongIdle = "hero-complex relative inline-block font-semibold";
 
   const shine = (
     <span
@@ -718,17 +710,36 @@ function ComplexCarePhraseIntro({
   );
 
   return (
-    <TouchPhraseLine>
-      <ReadChunk visible={visible}>
-        <strong className={strongClass}>
-          {shine}
-          <ComplexCareJumpLetters
-            text={TOUCH_SYSTEMS_LINE}
-            indexOffset={TOUCH_SYSTEMS_JUMP_OFFSET}
-          />
-        </strong>
-      </ReadChunk>
-    </TouchPhraseLine>
+    <>
+      <TouchPhraseLine>
+        <ReadChunk visible={line5Visible}>
+          <strong className={animating ? strongClass : strongIdle}>
+            {animating ? (
+              <>
+                {shine}
+                <ComplexCareJumpLetters text={COMPLEX_CARE_LINE_A} indexOffset={0} />
+              </>
+            ) : (
+              TOUCH_COMPLEX_TRUST_LINE
+            )}
+          </strong>
+        </ReadChunk>
+      </TouchPhraseLine>
+      <TouchPhraseLine>
+        <ReadChunk visible={line6Visible}>
+          <strong className={animating ? strongClass : strongIdle}>
+            {animating ? (
+              <ComplexCareJumpLetters
+                text={COMPLEX_CARE_LINE_B}
+                indexOffset={COMPLEX_CARE_B_START}
+              />
+            ) : (
+              TOUCH_SYSTEMS_LINE
+            )}
+          </strong>
+        </ReadChunk>
+      </TouchPhraseLine>
+    </>
   );
 }
 
@@ -957,8 +968,11 @@ function HeroHeadlineTouchIntro({
         <TouchPhraseLine>
           <ReadChunk visible={showLine(4)}>{TOUCH_SOLUTIONS_LINE}</ReadChunk>
         </TouchPhraseLine>
-        <TouchComplexTrustIntro visible={showLine(5)} />
-        <ComplexCarePhraseIntro visible={showLine(6)} playOnce={playComplex} />
+        <TouchComplexSystemsIntro
+          line5Visible={showLine(5)}
+          line6Visible={showLine(6)}
+          playOnce={playComplex}
+        />
       </h1>
     </div>
   );
