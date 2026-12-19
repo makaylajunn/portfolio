@@ -1433,16 +1433,25 @@ body:has(dialog[open]) {
     box-sizing: border-box;
   }
 
+  main.home-landing .home-work-viewport {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    box-sizing: border-box;
+  }
 }
 
-/* Desktop: Florian-style — hero only on first screen, content cluster centered in viewport. */
+/* Desktop: Florian-style — hero only on first screen, one-step snap to work handoff. */
 @media (hover: hover) and (min-width: 48rem) {
   @supports (scroll-snap-type: y) {
     html:has(main.home-landing) {
       scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scroll-padding-top: 0;
+      overscroll-behavior-y: none;
     }
 
     main.home-landing .home-hero-viewport {
+      scroll-snap-align: start;
       scroll-snap-stop: always;
     }
 
@@ -1450,12 +1459,15 @@ body:has(dialog[open]) {
       scroll-snap-align: start;
       scroll-snap-stop: always;
       scroll-margin-top: 5rem;
-      min-height: 100dvh;
-      box-sizing: border-box;
+      min-height: 100svh;
     }
   }
 
   main.home-landing .home-hero-viewport {
+    /* 100dvh includes chrome; can peek work below fold — svh matches visible viewport. */
+    height: 100svh;
+    max-height: 100svh;
+    min-height: 100svh;
     overflow: clip;
     justify-content: center;
     align-items: stretch;
@@ -1524,6 +1536,7 @@ body:has(dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   html:has(main.home-landing) {
     scroll-snap-type: none;
+    scroll-behavior: auto;
   }
 
   main.home-landing .home-hero-viewport,
