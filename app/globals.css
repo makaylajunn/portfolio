@@ -995,6 +995,33 @@ body:has(dialog[open]) {
   /* Design system: 44×44 nav pills; 20px icons (--spacing-icon-md). */
   .nav-pill-scene {
     --nav-pill-size: 2.75rem;
+    contain: none;
+    clip-path: inset(0 round 9999px);
+    -webkit-clip-path: inset(0 round 9999px);
+    transition:
+      width 0.32s var(--ease-enter),
+      padding 0.32s var(--ease-enter),
+      border-color 0.25s ease,
+      background-color 0.2s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .nav-pill-scene::before,
+  .nav-pill-scene::after {
+    inset: 0 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active)::before,
+  .nav-pill-scene:not(.nav-pill-scene--active)::after {
+    opacity: 0 !important;
+    visibility: hidden;
+  }
+
+  .nav-pill-scene--active::before,
+  .nav-pill-scene--active::after {
+    visibility: visible;
   }
 
   header nav[aria-label="Primary"] {
@@ -1032,16 +1059,23 @@ body:has(dialog[open]) {
     flex-shrink: 0;
   }
 
-  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
+  .nav-pill-scene__inner {
+    transition: gap 0.28s var(--ease-enter);
+  }
+
+  .nav-pill-scene__label {
     overflow: hidden;
-    clip: rect(0, 0, 0, 0);
     white-space: nowrap;
-    border: 0;
+    transition:
+      max-width 0.32s var(--ease-enter),
+      opacity 0.24s ease;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__label {
+    max-width: 0;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
   }
 
   .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__inner {
@@ -1054,12 +1088,7 @@ body:has(dialog[open]) {
     min-width: var(--spacing-icon-md);
     min-height: var(--spacing-icon-md);
     opacity: 1 !important;
-  }
-
-  .nav-pill-scene:not(.nav-pill-scene--active)::before,
-  .nav-pill-scene:not(.nav-pill-scene--active)::after {
-    opacity: 0 !important;
-    pointer-events: none;
+    transition: none !important;
   }
 
   /*
@@ -1069,8 +1098,6 @@ body:has(dialog[open]) {
   .nav-pill-scene:not(.nav-pill-scene--active) {
     background-color: rgb(255 255 255 / 0.5) !important;
     box-shadow: none !important;
-    clip-path: none;
-    -webkit-clip-path: none;
   }
 
   .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible, :focus-within) {
@@ -1079,12 +1106,7 @@ body:has(dialog[open]) {
     box-shadow: none !important;
   }
 
-  .nav-pill-scene:not(.nav-pill-scene--active)::before,
-  .nav-pill-scene:not(.nav-pill-scene--active)::after {
-    transform: scale(1.05);
-  }
-
-  /* Active: capsule + label + scene mesh (contained) */
+  /* Active: capsule + label + scene mesh (clipped inside pill) */
   .nav-pill-scene.nav-pill-scene--active {
     width: auto !important;
     min-width: var(--nav-pill-size);
@@ -1094,17 +1116,11 @@ body:has(dialog[open]) {
     background-color: transparent !important;
     border-color: rgb(255 255 255 / 0.4);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35) !important;
-    clip-path: inset(0 round 9999px);
-    -webkit-clip-path: inset(0 round 9999px);
   }
 
   .nav-pill-scene--active .nav-pill-scene__label {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
+    max-width: 5.5rem;
+    opacity: 1;
   }
 
   .nav-pill-scene--active .nav-pill-scene__inner {
@@ -1112,8 +1128,6 @@ body:has(dialog[open]) {
   }
 
   .nav-pill-scene--active::before {
-    inset: 0;
-    transform: none;
     opacity: 1;
     background-position: 50% 50%;
     background-size: 150% 150%;
@@ -1121,6 +1135,12 @@ body:has(dialog[open]) {
 
   .nav-pill-scene--active::after {
     opacity: 0.28;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible)::before,
+  .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible)::after {
+    opacity: 0 !important;
+    visibility: hidden !important;
   }
 }
 
@@ -1195,6 +1215,14 @@ body:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @media (hover: none), (max-width: 47.999rem) {
+    .nav-pill-scene,
+    .nav-pill-scene__inner,
+    .nav-pill-scene__label {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   .nav-pill-scene::before {
     transform: none;
   }

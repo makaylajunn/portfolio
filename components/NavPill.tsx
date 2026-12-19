@@ -99,7 +99,7 @@ export function NavPill({
         className={
           active
             ? "nav-pill-scene__label inline-flex items-center leading-none"
-            : "nav-pill-scene__label hidden items-center leading-none @min-[36rem]:inline-flex"
+            : "nav-pill-scene__label hidden items-center leading-none touch:inline-flex @min-[36rem]:inline-flex"
         }
       >
         {children}
