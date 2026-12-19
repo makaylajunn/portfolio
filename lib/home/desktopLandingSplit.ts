@@ -1,11 +1,12 @@
-/** Desktop landing: hero viewport split on load, animated collapse on first intent. */
+/** Desktop landing: hero viewport split on load, FLIP collapse on first intent. */
 export const DESKTOP_HERO_LOCK_CLASS = "home-landing--hero-lock";
 export const DESKTOP_SPLIT_ANIMATING_CLASS = "home-landing--split-animating";
 
-export const LANDING_SPLIT_DURATION_MS = 600;
-export const LANDING_SPLIT_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+export const LANDING_SPLIT_DURATION_MS = 450;
+export const LANDING_SPLIT_EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 
 const DESKTOP_SPLIT_MQ = "(hover: hover) and (min-width: 48rem)";
+const GESTURE_TAIL_MS = 140;
 
 type Phase = "split" | "animating" | "collapsed";
 
@@ -13,6 +14,7 @@ let phase: Phase = "split";
 let animating = false;
 let pendingAfterCollapse: Array<() => void> = [];
 let gestureBlocking = false;
+let activeAnimations: Animation[] = [];
 
 export function isDesktopLandingSplitContext(): boolean {
   if (typeof window === "undefined") return false;
@@ -34,51 +36,36 @@ export function isLandingAnimating(): boolean {
 function getMotionNodes(main: HTMLElement) {
   const hero = main.querySelector<HTMLElement>(".home-hero-viewport");
   const body = main.querySelector<HTMLElement>(".home-landing-body");
-  const heroInner = main.querySelector<HTMLElement>(".home-hero-viewport > .landing-hero");
-  return { hero, body, heroInner };
+  return { hero, body };
 }
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Distance body moves up when switching split → collapsed layout (sync measure). */
-export function measureCollapseDelta(main: HTMLElement): number {
-  const { body } = getMotionNodes(main);
-  if (!body) return 0;
-
-  const restoreSplit = main.classList.contains(DESKTOP_HERO_LOCK_CLASS);
-  if (!restoreSplit) main.classList.add(DESKTOP_HERO_LOCK_CLASS);
-  void main.offsetHeight;
-  const splitTop = body.getBoundingClientRect().top;
-
-  main.classList.remove(DESKTOP_HERO_LOCK_CLASS);
-  void main.offsetHeight;
-  const collapsedTop = body.getBoundingClientRect().top;
-
-  if (restoreSplit) main.classList.add(DESKTOP_HERO_LOCK_CLASS);
-  else main.classList.remove(DESKTOP_HERO_LOCK_CLASS);
-
-  return Math.max(0, splitTop - collapsedTop);
-}
-
-function measureHeroLift(main: HTMLElement, collapseDelta: number): number {
-  const { hero, heroInner } = getMotionNodes(main);
-  if (!hero || !heroInner) return collapseDelta * 0.35;
-  const excess = Math.max(0, hero.offsetHeight - heroInner.offsetHeight);
-  return Math.min(excess * 0.5, collapseDelta * 0.45);
+function cancelActiveAnimations() {
+  for (const anim of activeAnimations) anim.cancel();
+  activeAnimations = [];
 }
 
 function clearMotionTransforms(main: HTMLElement) {
-  const { hero, body, heroInner } = getMotionNodes(main);
-  for (const el of [hero, body, heroInner]) {
-    if (el) el.style.transform = "";
+  const { hero, body } = getMotionNodes(main);
+  for (const el of [hero, body]) {
+    if (el) {
+      el.style.transform = "";
+      el.style.willChange = "";
+    }
   }
   main.classList.remove(DESKTOP_SPLIT_ANIMATING_CLASS);
 }
 
+function setAnimating(main: HTMLElement, on: boolean) {
+  if (on) main.classList.add(DESKTOP_SPLIT_ANIMATING_CLASS);
+  else main.classList.remove(DESKTOP_SPLIT_ANIMATING_CLASS);
+}
+
 function commitCollapsed(main: HTMLElement) {
-  main.classList.remove(DESKTOP_HERO_LOCK_CLASS, DESKTOP_SPLIT_ANIMATING_CLASS);
+  main.classList.remove(DESKTOP_HERO_LOCK_CLASS);
   clearMotionTransforms(main);
   phase = "collapsed";
 }
@@ -89,56 +76,247 @@ function commitSplit(main: HTMLElement) {
   phase = "split";
 }
 
-function easeOut(t: number) {
-  return 1 - (1 - t) ** 3;
+function easedProgress(t: number): number {
+  const x = Math.max(0, Math.min(1, t));
+  // Match cubic-bezier(0.32, 0.72, 0, 1) closely for scroll+split sync (WAAPI handles element anims).
+  return 1 - (1 - x) ** 2.1;
 }
 
-function runTransformAnimation(
+/** FLIP: layout already committed; animate transforms from inverted → 0. */
+function playFlip(
   main: HTMLElement,
-  from: { body: number; hero: number },
-  to: { body: number; hero: number },
-  onComplete: () => void,
-) {
-  const { hero, body, heroInner } = getMotionNodes(main);
+  targets: { body: HTMLElement; hero: HTMLElement },
+  invert: { body: number; hero: number },
+): Promise<void> {
+  const { body, hero } = targets;
+  const animOpts: KeyframeAnimationOptions = {
+    duration: LANDING_SPLIT_DURATION_MS,
+    easing: LANDING_SPLIT_EASE,
+    fill: "forwards",
+  };
+
+  body.style.willChange = "transform";
+  hero.style.willChange = "transform";
+
+  const bodyAnim = body.animate(
+    [
+      { transform: `translate3d(0, ${invert.body}px, 0)` },
+      { transform: "translate3d(0, 0, 0)" },
+    ],
+    animOpts,
+  );
+  const heroAnim = hero.animate(
+    [
+      { transform: `translate3d(0, ${invert.hero}px, 0)` },
+      { transform: "translate3d(0, 0, 0)" },
+    ],
+    animOpts,
+  );
+
+  activeAnimations = [bodyAnim, heroAnim];
+
+  return Promise.all([bodyAnim.finished, heroAnim.finished])
+    .then(() => undefined)
+    .finally(() => {
+      activeAnimations = [];
+      body.style.transform = "";
+      hero.style.transform = "";
+      body.style.willChange = "";
+      hero.style.willChange = "";
+    });
+}
+
+function measureFlipInvert(
+  main: HTMLElement,
+  applyLayout: () => void,
+): { body: number; hero: number } | null {
+  const { body, hero } = getMotionNodes(main);
+  if (!body || !hero) return null;
+
+  const firstBody = body.getBoundingClientRect().top;
+  const firstHero = hero.getBoundingClientRect().top;
+
+  applyLayout();
+  void main.offsetHeight;
+
+  const bodyDy = firstBody - body.getBoundingClientRect().top;
+  const heroDy = firstHero - hero.getBoundingClientRect().top;
+
+  return { body: bodyDy, hero: heroDy };
+}
+
+function beginGestureLock() {
+  animating = true;
+  gestureBlocking = true;
+}
+
+function endGestureLock() {
+  animating = false;
+  window.setTimeout(() => {
+    gestureBlocking = false;
+  }, GESTURE_TAIL_MS);
+}
+
+async function flipCollapse(main: HTMLElement): Promise<void> {
+  if (prefersReducedMotion()) {
+    commitCollapsed(main);
+    return;
+  }
+
+  cancelActiveAnimations();
+  beginGestureLock();
+  setAnimating(main, true);
+
+  const invert = measureFlipInvert(main, () => {
+    main.classList.remove(DESKTOP_HERO_LOCK_CLASS);
+    phase = "collapsed";
+  });
+
+  if (!invert) {
+    commitCollapsed(main);
+    setAnimating(main, false);
+    endGestureLock();
+    return;
+  }
+
+  const { body, hero } = getMotionNodes(main);
   if (!body || !hero) {
-    onComplete();
+    commitCollapsed(main);
+    setAnimating(main, false);
+    endGestureLock();
+    return;
+  }
+
+  try {
+    await playFlip(main, { body, hero }, invert);
+  } finally {
+    setAnimating(main, false);
+    endGestureLock();
+  }
+}
+
+async function flipExpand(main: HTMLElement): Promise<void> {
+  if (prefersReducedMotion()) {
+    commitSplit(main);
+    return;
+  }
+
+  cancelActiveAnimations();
+  beginGestureLock();
+  setAnimating(main, true);
+
+  const invert = measureFlipInvert(main, () => {
+    main.classList.add(DESKTOP_HERO_LOCK_CLASS);
+    phase = "split";
+  });
+
+  if (!invert) {
+    commitSplit(main);
+    setAnimating(main, false);
+    endGestureLock();
+    return;
+  }
+
+  const { body, hero } = getMotionNodes(main);
+  if (!body || !hero) {
+    commitSplit(main);
+    setAnimating(main, false);
+    endGestureLock();
+    return;
+  }
+
+  try {
+    await playFlip(main, { body, hero }, invert);
+  } finally {
+    setAnimating(main, false);
+    endGestureLock();
+  }
+}
+
+/** Scroll to top and expand split in one eased timeline (logo / return home). */
+async function scrollToTopWithExpand(main: HTMLElement): Promise<void> {
+  const startY = window.scrollY;
+  if (startY <= 2) {
+    await flipExpand(main);
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  if (prefersReducedMotion()) {
+    window.scrollTo(0, 0);
+    commitSplit(main);
+    return;
+  }
+
+  if (phase === "split") {
+    const start = performance.now();
+    const beginY = startY;
+    await new Promise<void>((resolve) => {
+      function frame(now: number) {
+        const t = Math.min(1, (now - start) / LANDING_SPLIT_DURATION_MS);
+        const p = easedProgress(t);
+        window.scrollTo(0, beginY * (1 - p));
+        if (t < 1) requestAnimationFrame(frame);
+        else resolve();
+      }
+      requestAnimationFrame(frame);
+    });
+    return;
+  }
+
+  cancelActiveAnimations();
+  beginGestureLock();
+  setAnimating(main, true);
+
+  const { body, hero } = getMotionNodes(main);
+  if (!body || !hero) {
+    window.scrollTo(0, 0);
+    commitSplit(main);
+    setAnimating(main, false);
+    endGestureLock();
     return;
   }
   const bodyEl = body;
   const heroEl = hero;
 
-  if (prefersReducedMotion()) {
-    onComplete();
-    return;
-  }
+  const firstBody = bodyEl.getBoundingClientRect().top;
+  const firstHero = heroEl.getBoundingClientRect().top;
+  main.classList.add(DESKTOP_HERO_LOCK_CLASS);
+  phase = "split";
+  void main.offsetHeight;
+  const invertBody = firstBody - bodyEl.getBoundingClientRect().top;
+  const invertHero = firstHero - heroEl.getBoundingClientRect().top;
 
-  animating = true;
-  gestureBlocking = true;
-  main.classList.add(DESKTOP_SPLIT_ANIMATING_CLASS);
+  bodyEl.style.willChange = "transform";
+  heroEl.style.willChange = "transform";
 
   const start = performance.now();
 
-  function frame(now: number) {
-    const t = Math.min(1, (now - start) / LANDING_SPLIT_DURATION_MS);
-    const p = easeOut(t);
-    const bodyY = from.body + (to.body - from.body) * p;
-    const heroY = from.hero + (to.hero - from.hero) * p;
-    bodyEl.style.transform = `translate3d(0, ${bodyY}px, 0)`;
-    heroEl.style.transform = `translate3d(0, ${heroY}px, 0)`;
-    if (heroInner) heroInner.style.transform = `translate3d(0, ${heroY * 0.15}px, 0)`;
+  return new Promise((resolve) => {
+    function frame(now: number) {
+      const t = Math.min(1, (now - start) / LANDING_SPLIT_DURATION_MS);
+      const p = easedProgress(t);
+      window.scrollTo(0, startY * (1 - p));
+      const yBody = invertBody * (1 - p);
+      const yHero = invertHero * (1 - p);
+      bodyEl.style.transform = `translate3d(0, ${yBody}px, 0)`;
+      heroEl.style.transform = `translate3d(0, ${yHero}px, 0)`;
 
-    if (t < 1) {
-      requestAnimationFrame(frame);
-    } else {
-      animating = false;
-      onComplete();
-      window.setTimeout(() => {
-        gestureBlocking = false;
-      }, 160);
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        window.scrollTo(0, 0);
+        bodyEl.style.transform = "";
+        heroEl.style.transform = "";
+        bodyEl.style.willChange = "";
+        heroEl.style.willChange = "";
+        setAnimating(main, false);
+        endGestureLock();
+        resolve();
+      }
     }
-  }
-
-  requestAnimationFrame(frame);
+    requestAnimationFrame(frame);
+  });
 }
 
 export function collapseLandingSplit(onComplete?: () => void) {
@@ -156,21 +334,12 @@ export function collapseLandingSplit(onComplete?: () => void) {
     return;
   }
 
-  const delta = measureCollapseDelta(main);
-  const heroLift = measureHeroLift(main, delta);
-
-  runTransformAnimation(
-    main,
-    { body: 0, hero: 0 },
-    { body: -delta, hero: -heroLift },
-    () => {
-      commitCollapsed(main);
-      const queue = pendingAfterCollapse;
-      pendingAfterCollapse = [];
-      onComplete?.();
-      queue.forEach((fn) => fn());
-    },
-  );
+  void flipCollapse(main).then(() => {
+    const queue = pendingAfterCollapse;
+    pendingAfterCollapse = [];
+    onComplete?.();
+    queue.forEach((fn) => fn());
+  });
 }
 
 export function expandLandingSplit(onComplete?: () => void) {
@@ -185,28 +354,27 @@ export function expandLandingSplit(onComplete?: () => void) {
   }
   if (animating) return;
 
-  const delta = measureCollapseDelta(main);
-  const heroLift = measureHeroLift(main, delta);
-
-  runTransformAnimation(
-    main,
-    { body: 0, hero: 0 },
-    { body: delta, hero: heroLift },
-    () => {
-      commitSplit(main);
-      onComplete?.();
-    },
-  );
+  void flipExpand(main).then(() => onComplete?.());
 }
 
-/** Nav / hash: collapse with animation (or instant) before measuring scroll targets. */
+export function scrollToTopAndExpandSplit() {
+  const main = getHomeLandingMain();
+  if (!main || !isDesktopLandingSplitContext()) {
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (animating) return;
+  void scrollToTopWithExpand(main);
+}
+
+/** Nav / hash: collapse before measuring scroll targets. */
 export function ensureDesktopLandingCollapsed(fn: () => void) {
   if (!isDesktopLandingSplitContext() || phase === "collapsed") {
     fn();
     return;
   }
   collapseLandingSplit(() => {
-    requestAnimationFrame(() => requestAnimationFrame(fn));
+    requestAnimationFrame(fn);
   });
 }
 
@@ -216,10 +384,6 @@ export function initLandingSplitPhaseFromHash() {
   if (!hash) return;
   const main = getHomeLandingMain();
   if (!main) return;
-  if (prefersReducedMotion()) {
-    commitCollapsed(main);
-    return;
-  }
   commitCollapsed(main);
 }
 
@@ -245,13 +409,7 @@ export function handleLandingWheel(event: WheelEvent) {
   }
 }
 
-const COLLAPSE_KEYS = new Set([
-  "PageDown",
-  "ArrowDown",
-  " ",
-  "Spacebar",
-]);
-
+const COLLAPSE_KEYS = new Set(["PageDown", "ArrowDown", " ", "Spacebar"]);
 const EXPAND_KEYS = new Set(["PageUp", "ArrowUp"]);
 
 export function handleLandingKeydown(event: KeyboardEvent) {
@@ -303,7 +461,6 @@ export function attachDesktopLandingSplitListeners() {
   };
 }
 
-/** @deprecated name — use ensureDesktopLandingCollapsed */
 export function afterDesktopHeroLockLayout(fn: () => void) {
   ensureDesktopLandingCollapsed(fn);
 }

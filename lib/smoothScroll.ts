@@ -1,7 +1,7 @@
 import {
   ensureDesktopLandingCollapsed,
-  expandLandingSplit,
   isDesktopLandingSplitContext,
+  scrollToTopAndExpandSplit,
 } from "@/lib/home/desktopLandingSplit";
 
 /** In-page nav scroll — ~15% slower and softer than a typical ~1s smooth scroll. */
@@ -109,11 +109,7 @@ export function scrollToPageTop(event?: { preventDefault: () => void }) {
     window.location.pathname === "/" &&
     isDesktopLandingSplitContext()
   ) {
-    const afterScroll = () => {
-      if (window.scrollY <= 2) expandLandingSplit();
-    };
-    if (window.scrollY <= 2) afterScroll();
-    else smoothScrollTo(0, 600, afterScroll);
+    scrollToTopAndExpandSplit();
     return;
   }
   smoothScrollTo(0);

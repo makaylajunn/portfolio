@@ -1633,6 +1633,7 @@ body:has(dialog[open]) {
     scroll-snap-type: none;
     scroll-behavior: auto;
     scroll-padding-top: 5rem;
+    overflow-anchor: none;
   }
 
   main.home-landing .home-hero-viewport,
@@ -1666,11 +1667,6 @@ body:has(dialog[open]) {
     justify-content: center;
     align-items: stretch;
     border-bottom-width: 0;
-  }
-
-  main.home-landing.home-landing--split-animating .home-hero-viewport,
-  main.home-landing.home-landing--split-animating .home-landing-body {
-    will-change: transform;
   }
 
   html:has(main.home-landing.home-landing--split-animating) {
