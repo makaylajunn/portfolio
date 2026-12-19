@@ -14,13 +14,14 @@ export function HeroSubtextIllustration({
     <figure
       className={`hero-subtext-illustration relative shrink-0 ${touchClass}`.trim()}
       aria-hidden
+      data-name="hero-subtext-illustration"
     >
       <Image
         src={subtextIllustration.src}
         alt=""
         width={154}
         height={79}
-        className="h-auto w-full"
+        className="block h-auto w-full max-w-none"
         priority
       />
     </figure>

@@ -1443,6 +1443,11 @@ body:has(dialog[open]) {
   }
 }
 
+/* Subtext doodle: desktop pointer row only (Figma 2628:792); hidden on touch. */
+.hero-subtext-illustration {
+  display: none;
+}
+
 @media (hover: hover) and (min-width: 64rem) {
   .landing-hero-grid {
     /* Figma 2618:17565 — tagline row (2628:791) + subtext row (2628:792), 60px between */
@@ -1463,32 +1468,31 @@ body:has(dialog[open]) {
     max-width: 48.3125rem;
   }
 
-  .landing-hero-bio-row .landing-hero-bio--pointer {
-    max-width: 51.75rem;
-  }
-
   .landing-hero-bio-row {
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem;
+    width: 100%;
   }
 
-  .landing-hero-bio-row .landing-hero-bio--pointer,
-  .landing-hero-bio-row .hero-subtext-hover {
-    max-width: none;
-    flex: 1 1 0%;
+  .landing-hero-bio-row .landing-hero-bio--pointer {
+    flex: 1 1 auto;
     min-width: 0;
+    max-width: 51.75rem;
+    font-size: var(--text-body-lg);
+    line-height: normal;
+    color: var(--color-landing-bio);
   }
 
-  .hero-subtext-illustration {
+  .landing-hero-bio-row .hero-subtext-illustration {
     display: block;
+    flex: 0 0 9.64375rem;
     width: 9.64375rem;
+    align-self: center;
   }
-}
-
-.hero-subtext-illustration {
-  display: none;
 }
 
 @media not ((hover: none)) {

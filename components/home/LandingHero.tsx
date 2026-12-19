@@ -26,22 +26,20 @@ function useLandingHeroDesktopPointer() {
 function HeroBioSubtext({ touchClass }: { touchClass: string }) {
   const noHover = usePrefersNoHover();
 
-  const shared =
-    "relative min-w-0 text-pretty font-secondary text-ink-muted";
-
-  let className = shared;
+  let className =
+    "landing-hero-bio relative min-w-0 text-pretty font-secondary";
   let style: CSSProperties | undefined;
 
   if (noHover === null || noHover) {
-    className += ` hero-subtext-touch ${touchClass}`;
+    className += ` text-ink-muted hero-subtext-touch text-base leading-7 md:text-body-lg md:leading-8 ${touchClass}`;
   } else {
-    className += " hero-subtext-hover rise landing-hero-bio--pointer";
+    className += " hero-subtext-hover rise landing-hero-bio--pointer text-body-lg";
     style = { "--d": "150ms" } as CSSProperties;
   }
 
   return (
     <p
-      className={`${className} landing-hero-bio text-base leading-7 md:text-body-lg md:leading-8`}
+      className={className}
       style={style}
     >
       {LANDING_HERO.bio}
