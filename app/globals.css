@@ -653,9 +653,9 @@ button:disabled,
   }
 }
 
-/* No-hover hero. Longest touch line is typically phrase 2 (~15em); complex phrase is three rows after “solutions for”. */
+/* No-hover hero. Longest stacked line: “solutions for complex,” (~12.5em in Lora). */
 .hero-touch-intro {
-  font-size: clamp(0.75rem, calc((100cqi - 0.75rem) / 15), 4rem);
+  font-size: clamp(0.75rem, calc((100cqi - 0.5rem) / 12.5), 4rem);
   line-height: 1.32;
   letter-spacing: -0.01em;
 }
@@ -1291,7 +1291,8 @@ body:has(dialog[open]) {
     justify-items: stretch;
     gap: 1rem 0.75rem;
     padding-block: 0;
-    width: min(100%, 21.5rem);
+    width: 100%;
+    max-width: 100%;
     margin-inline: auto;
     grid-template-columns: minmax(0, 3.5rem) minmax(0, 1fr);
     grid-template-areas:
@@ -1303,7 +1304,8 @@ body:has(dialog[open]) {
   .landing-hero-grid:has(.landing-hero-portrait-slot.home-touch-fade--wait) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "headline";
-    width: min(100%, 20rem);
+    width: 100%;
+    max-width: 100%;
   }
 
   .landing-hero-grid:has(.landing-hero-portrait-slot.home-touch-fade--wait)
@@ -1332,7 +1334,7 @@ body:has(dialog[open]) {
 
   .landing-hero-headline .hero-touch-intro .block {
     text-align: center;
-    text-wrap: balance;
+    overflow: visible;
   }
 
   .landing-hero-portrait-slot {
@@ -1355,9 +1357,11 @@ body:has(dialog[open]) {
   }
 
   .landing-hero-headline-slot .hero-touch-intro {
+    width: 100%;
+    max-width: 100%;
     font-size: clamp(
-      1.375rem,
-      max(6.75vw, calc((100cqi - 0.25rem) / 9.25)),
+      1.125rem,
+      max(5.5vw, calc((100cqi - 0.5rem) / 12.5)),
       2.75rem
     );
     line-height: 1.22;
@@ -1403,7 +1407,7 @@ body:has(dialog[open]) {
   .landing-hero-headline-slot .hero-hover-stack {
     font-size: min(
       var(--text-h1),
-      max(1rem, calc((100cqi - 0.25rem) / 9.25))
+      max(1rem, calc((100cqi - 0.5rem) / 12.5))
     );
     text-align: center;
   }

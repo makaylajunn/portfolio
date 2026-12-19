@@ -135,7 +135,7 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
   if (!landingLayout) {
     return (
       <h1
-        className={`landing-hero-headline hero-touch-intro ${touchStackClass} max-md:max-w-[20rem] md:max-w-[22ch] md:text-center`}
+        className={`landing-hero-headline hero-touch-intro ${touchStackClass} w-full max-w-full md:max-w-[22ch] md:text-center`}
       >
         <span className="block whitespace-nowrap">{headlineLead}</span>
         <span className="block whitespace-nowrap">
@@ -718,7 +718,11 @@ function HoverPhrase({
 const h1TouchClass = "w-full font-primary";
 
 function TouchPhraseLine({ children }: { children: ReactNode }) {
-  return <span className="block whitespace-nowrap">{children}</span>;
+  return (
+    <span className="block w-full max-w-full whitespace-nowrap text-center">
+      {children}
+    </span>
+  );
 }
 
 function HeroHeadlineHover({
@@ -784,17 +788,16 @@ function HeroHeadlineTouchIntro({
 }: {
   landingLayout?: boolean;
 }) {
-  const [stage, setStage] = useState(-1);
+  /** 1–5: one full tagline line per stage. */
+  const [stage, setStage] = useState(0);
   const [emojiPinned, setEmojiPinned] = useState(false);
-  const [highlightPinned, setHighlightPinned] = useState(false);
   const [playComplex, setPlayComplex] = useState(false);
   const [introStarted, setIntroStarted] = useState(false);
 
   useEffect(() => {
     heroTouchIntroComplete = false;
-    setStage(-1);
+    setStage(0);
     setEmojiPinned(false);
-    setHighlightPinned(false);
     setPlayComplex(false);
 
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -811,7 +814,6 @@ function HeroHeadlineTouchIntro({
         setIntroStarted(true);
         setStage(5);
         setEmojiPinned(true);
-        setHighlightPinned(true);
         setPlayComplex(true);
       });
       schedule(touchMs(80), () => dispatchHeroTouchIntroComplete());
@@ -823,67 +825,60 @@ function HeroHeadlineTouchIntro({
       img.src = src;
     });
 
+    const afterLine3Ms = Math.max(INTRO_STEP_MS, TOUCH_MARKER_DRAW_MS);
+
     let t = 0;
     schedule(t, () => {
       setIntroStarted(true);
-      setStage(0);
+      setStage(1);
     });
     t += INTRO_STEP_MS;
-    schedule(t, () => setStage(1));
-    t += INTRO_STEP_MS;
-    const attunedAt = t;
     schedule(t, () => {
       setStage(2);
       setEmojiPinned(true);
     });
-    t = attunedAt + PSYCH_AFTER_ATTUNED_MS;
+    t += PSYCH_AFTER_ATTUNED_MS;
     schedule(t, () => setStage(3));
-    t += TOUCH_MARKER_DRAW_MS;
-    schedule(t, () => {
-      setHighlightPinned(true);
-      setStage(4);
-    });
+    t += afterLine3Ms;
+    schedule(t, () => setStage(4));
     t += INTRO_STEP_MS;
-    schedule(t, () => {
-      setStage(5);
-      setPlayComplex(true);
-    });
+    schedule(t, () => setStage(5));
+    t += READ_FADE_MS;
+    schedule(t, () => setPlayComplex(true));
     t += COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS;
     schedule(t, () => dispatchHeroTouchIntroComplete());
 
     return () => timers.forEach(clearTimeout);
   }, []);
 
-  const show = (min: number) => stage >= min;
+  const showLine = (line: 1 | 2 | 3 | 4 | 5) => stage >= line;
 
   return (
     <div
-      className={`landing-hero-headline @container w-full ${landingLayout ? "max-w-none pl-[2.5rem] sm:pl-10 lg:pl-0" : "mx-auto max-w-[920px]"}`}
+      className={`landing-hero-headline @container w-full max-w-full ${landingLayout ? "max-w-none pl-0 lg:pl-0" : "mx-auto"}`}
     >
       <h1
-        className={`${h1TouchClass} hero-touch-intro ${introStarted ? "" : "rise"}`}
+        className={`${h1TouchClass} hero-touch-intro w-full max-w-full ${introStarted ? "" : "rise"}`}
       >
         <TouchPhraseLine>
           <span className="relative inline-block">
-            <ReadChunk visible={show(0)}>I</ReadChunk>
-            <span aria-hidden> </span>
-            <ReadChunk visible={show(1)}>design</ReadChunk>
+            <ReadChunk visible={showLine(1)}>I design</ReadChunk>
             <TouchTaglineFaces pinned={emojiPinned} />
           </span>
         </TouchPhraseLine>
         <TouchPhraseLine>
-          <AttunedPhraseIntro visible={show(2)} />
+          <AttunedPhraseIntro visible={showLine(2)} />
         </TouchPhraseLine>
         <TouchPhraseLine>
           <PsychologyPhraseIntro
-            visible={show(3)}
-            highlightPinned={highlightPinned}
+            visible={showLine(3)}
+            highlightPinned={stage >= 3}
           />
         </TouchPhraseLine>
         <TouchPhraseLine>
-          <ReadChunk visible={show(4)}>{TOUCH_TAGLINE_SOLUTIONS_LINE}</ReadChunk>
+          <ReadChunk visible={showLine(4)}>{TOUCH_TAGLINE_SOLUTIONS_LINE}</ReadChunk>
         </TouchPhraseLine>
-        <ComplexCarePhraseIntro visible={show(5)} playOnce={playComplex} />
+        <ComplexCarePhraseIntro visible={showLine(5)} playOnce={playComplex} />
       </h1>
     </div>
   );
