@@ -15,6 +15,10 @@ import happySvg from "./happy.svg";
 import nervousSvg from "./nervous.svg";
 import sadSvg from "./sad.svg";
 
+/** Touch / reduced-motion tagline: one centered phrase per line. */
+const TOUCH_TAGLINE_SOLUTIONS_LINE = "solutions for complex,";
+const TOUCH_TAGLINE_TRUST_LINE = "trust-driven systems.";
+
 type HeroEmotion = "happy" | "nervous" | "sad";
 
 /** Next 16 + Turbopack: SVG imports are `{ src, width, height }`, not plain strings. */
@@ -125,9 +129,32 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
     headlineBold,
   } = LANDING_HERO;
 
+  const touchStackClass =
+    "mx-auto font-primary text-h1 max-md:text-center md:text-balance";
+
+  if (!landingLayout) {
+    return (
+      <h1
+        className={`landing-hero-headline hero-touch-intro ${touchStackClass} max-md:max-w-[20rem] md:max-w-[22ch] md:text-center`}
+      >
+        <span className="block whitespace-nowrap">{headlineLead}</span>
+        <span className="block whitespace-nowrap">
+          <em className="italic">{headlineItalic[0]}</em>
+        </span>
+        <span className="block whitespace-nowrap">
+          <em className="italic">{headlineItalic[1]}</em>
+        </span>
+        <span className="block whitespace-nowrap">{TOUCH_TAGLINE_SOLUTIONS_LINE}</span>
+        <span className="block whitespace-nowrap">
+          <strong className="font-semibold">{TOUCH_TAGLINE_TRUST_LINE}</strong>
+        </span>
+      </h1>
+    );
+  }
+
   return (
     <h1
-      className={`mx-auto font-primary text-h1 text-balance max-md:text-center ${landingLayout ? "max-w-none md:text-left" : "max-w-[22ch] text-center"}`}
+      className={`mx-auto font-primary text-h1 text-balance ${landingLayout ? "max-w-none md:text-left" : "max-w-[22ch] text-center"}`}
     >
       {headlineLead}{" "}
       <em className="italic">{headlineItalic[0]}</em>{" "}
@@ -480,6 +507,7 @@ function PsychologyPhraseIntro({
 }
 
 const COMPLEX_CARE_TEXT = "complex, trust-driven systems.";
+/** Desktop hover / landing stack beside “solutions for”. */
 const COMPLEX_CARE_LINE_A = "complex, trust-driven";
 const COMPLEX_CARE_LINE_B = "systems.";
 const COMPLEX_CARE_B_START = COMPLEX_CARE_TEXT.indexOf(COMPLEX_CARE_LINE_B);
@@ -649,26 +677,14 @@ function ComplexCarePhraseIntro({
   );
 
   return (
-    <>
-      <TouchPhraseLine>
-        <ReadChunk visible={visible}>
-          <strong className={strongClass}>
-            {shine}
-            <ComplexCareJumpLetters text={COMPLEX_CARE_LINE_A} indexOffset={0} />
-          </strong>
-        </ReadChunk>
-      </TouchPhraseLine>
-      <TouchPhraseLine>
-        <ReadChunk visible={visible}>
-          <strong className={strongClass}>
-            <ComplexCareJumpLetters
-              text={COMPLEX_CARE_LINE_B}
-              indexOffset={COMPLEX_CARE_B_START}
-            />
-          </strong>
-        </ReadChunk>
-      </TouchPhraseLine>
-    </>
+    <TouchPhraseLine>
+      <ReadChunk visible={visible}>
+        <strong className={strongClass}>
+          {shine}
+          <ComplexCareJumpLetters text={TOUCH_TAGLINE_TRUST_LINE} indexOffset={0} />
+        </strong>
+      </ReadChunk>
+    </TouchPhraseLine>
   );
 }
 
@@ -793,7 +809,7 @@ function HeroHeadlineTouchIntro({
     if (skipIntro) {
       schedule(0, () => {
         setIntroStarted(true);
-        setStage(6);
+        setStage(5);
         setEmojiPinned(true);
         setHighlightPinned(true);
         setPlayComplex(true);
@@ -828,10 +844,8 @@ function HeroHeadlineTouchIntro({
       setStage(4);
     });
     t += INTRO_STEP_MS;
-    schedule(t, () => setStage(5));
-    t += INTRO_STEP_MS;
     schedule(t, () => {
-      setStage(6);
+      setStage(5);
       setPlayComplex(true);
     });
     t += COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS;
@@ -867,11 +881,9 @@ function HeroHeadlineTouchIntro({
           />
         </TouchPhraseLine>
         <TouchPhraseLine>
-          <ReadChunk visible={show(4)}>solutions</ReadChunk>
-          <span aria-hidden> </span>
-          <ReadChunk visible={show(5)}>for</ReadChunk>
+          <ReadChunk visible={show(4)}>{TOUCH_TAGLINE_SOLUTIONS_LINE}</ReadChunk>
         </TouchPhraseLine>
-        <ComplexCarePhraseIntro visible={show(6)} playOnce={playComplex} />
+        <ComplexCarePhraseIntro visible={show(5)} playOnce={playComplex} />
       </h1>
     </div>
   );
