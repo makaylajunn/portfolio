@@ -1,20 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ContactFooter } from "@/components/ContactFooter";
 import { PETALTIMER } from "@/lib/fun/petaltimer";
-import { consumeSectionEnter } from "@/lib/sectionEnter";
-import { HeroHeadline, usePrefersNoHover } from "@/components/home/HeroHeadline";
+import { CONTAINER } from "@/components/case-study/shared";
+import { LandingHero } from "@/components/home/LandingHero";
+import { LandingWorkSection } from "@/components/home/LandingWorkSection";
 import { usePageEnterReplay } from "@/lib/pageEnterReplay";
+import { DesktopLandingSplit } from "@/components/home/DesktopLandingSplit";
 import { useTouchLandingSequence } from "@/lib/touchLandingSequence";
-import { CursorIcon, FrogIcon } from "@/components/icons/UiIcons";
+import { FrogIcon } from "@/components/icons/UiIcons";
 import {
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
-  type CSSProperties,
   type PointerEvent,
   type ReactNode,
 } from "react";
@@ -74,11 +73,10 @@ function FunMascotCover({
 
 /* ==========================================================================
    GRID
-   12 columns · 24px gutters · 1200px max · 8px baseline.
+   12 columns · 24px gutters · 1000px max rail · 8px baseline.
    Every spacing value below is a multiple of 8. Press "G" to see the grid.
    ========================================================================== */
 
-const CONTAINER = "mx-auto w-full max-w-[1200px] px-6 md:px-10";
 const MONO_LABEL =
   "font-mono text-label uppercase text-ink-muted";
 
@@ -92,88 +90,6 @@ const MONO_LABEL =
  * 1–2 sentences about YOUR role ? metric callouts ? CTA.
  * Conclusion first (BLUF); the full story lives on the case study page.
  */
-type CaseStudy = {
-  slug: string;
-  company: string;
-  /** Drop a logo in /public and set this, e.g. "/logos/carepotal.svg". Shows a placeholder until then. */
-  logo?: string;
-  /** Insightful, outcome-first title. Carry one metric here. */
-  title: string;
-  /** Your exact role. TODO: confirm titles. */
-  role: string;
-  timeline: string;
-  /** 1–2 sentences, first person, active voice, about what YOU did. */
-  description: string;
-  /** The one callout shown at rest. Should differ from the metric in the title. */
-  headline: { value: string; label: string };
-  /** All callouts, shown on hover/focus. */
-  metrics: { value: string; label: string }[];
-  links?: { label: string; href: string }[];
-  /** Desktop bento placement (12-col). */
-  place: string;
-  /** Drop a file in /public and set this to use a real image, e.g. "/work/carepotal-core.png" */
-  image?: string;
-  imageLabel: string;
-};
-
-const CASE_STUDIES: CaseStudy[] = [
-  {
-    slug: "carepotal-core-experience",
-    company: "CarePortal",
-    title: "Rebuilt CarePortal’s core experience and lifted responder conversion 10%",
-    role: "Lead Product Designer",
-    timeline: "Jun ’22 – Mar ’25",
-    description:
-      "I led the largest UX overhaul in CarePortal’s history: 22 features, including 0→1 initiatives. I replaced the legacy UI and rebuilt responder flows so leaders get more capacity and responders more confidence.",
-    headline: { value: "16%", label: "growth in funded responses" },
-    metrics: [
-      { value: "10% uplift", label: "in responder conversion rate" },
-      { value: "16% growth", label: "in funded responses" },
-      { value: "85% CSAT", label: "on the new response process" },
-    ],
-    links: [
-      { label: "Mar ’25 GA launch", href: "#" },
-      { label: "Dec ’24 beta launch", href: "#" },
-    ],
-    place: "md:col-span-7 md:row-span-2",
-    imageLabel: "Hero UI · 2400 × 1030",
-  },
-  {
-    slug: "design-culture",
-    company: "CarePortal",
-    title: "Built the design system and accessibility practice a whole company runs on",
-    role: "Design Systems & Accessibility Lead",
-    timeline: "Jun ’22 – Now",
-    description:
-      "I set up CarePortal’s design foundation: the design system, accessibility standards, user research, and mentoring. It has kept 3+ years of delivery consistent across dozens of launches.",
-    headline: { value: "100%", label: "design system adoption" },
-    metrics: [
-      { value: "100% adoption", label: "across design, dev, and marketing" },
-      { value: "100% trained", label: "in accessibility best practices" },
-    ],
-    place: "md:col-start-8 md:col-span-5 md:row-start-1",
-    imageLabel: "Design system UI · 1600 × 1200",
-  },
-  {
-    slug: "impact-map",
-    company: "CarePortal",
-    title: "Grew platform views from 28k to 1.5M with a live Impact Map",
-    role: "Product Designer, 0→1",
-    timeline: "Sep ’22 – Nov ’22 · Launched Jan ’23",
-    description:
-      "I designed and launched CarePortal’s first data-driven Impact Map. It turns abstract metrics into a story anyone can explore, and it’s fully accessible.",
-    headline: { value: "+5,289%", label: "YoY lift in platform views" },
-    metrics: [
-      { value: "+5,289% YoY", label: "lift in platform views" },
-      { value: "100% WCAG", label: "compliant redesigned map" },
-    ],
-    links: [{ label: "View live impact map", href: "#" }],
-    place: "md:col-start-8 md:col-span-5 md:row-start-2",
-    image: "/work/impact-map/desktop-impact-map.jpg",
-    imageLabel: "Impact Map UI · 1600 × 1200",
-  },
-];
-
 type FunKind = "deep-dive" | "link" | "look";
 
 type FunProject = {
@@ -196,7 +112,6 @@ type FunProject = {
   steps?: { title: string; body: string }[];
 };
 
-// TODO: replace these placeholder projects with the real ones.
 const FUN_PROJECTS: FunProject[] = [
   {
     id: PETALTIMER.id,
@@ -207,48 +122,11 @@ const FUN_PROJECTS: FunProject[] = [
     medium: PETALTIMER.medium,
     glyph: "??",
     tone: "from-[#f6d9df] to-[#eebccb]",
-    place: "md:col-start-1 md:col-span-4 md:row-start-1 md:row-span-4",
+    place: "md:col-span-4 md:row-span-4",
     href: PETALTIMER.href,
     image: PETALTIMER.image,
     imageAlt: PETALTIMER.imageAlt,
     imageCover: PETALTIMER.imageCover,
-  },
-  {
-    id: "mood-forecast",
-    title: "Mood Forecast",
-    blurb: "Your feelings, reported like the weather. Built in a weekend.",
-    kind: "deep-dive",
-    year: "2026",
-    medium: "Vibe coded",
-    glyph: "???",
-    tone: "from-[#d9e8f1] to-[#b9d4e5]",
-    place: "md:col-start-5 md:col-span-4 md:row-start-1 md:row-span-4",
-    tools: ["Next.js", "Cursor", "Tailwind"],
-    steps: [
-      {
-        title: "The spark",
-        body: "Naming a feeling is hard. Reading a forecast is easy. What if the second helped with the first?",
-      },
-      {
-        title: "The build",
-        body: "Prompted the skeleton, then hand-tuned every transition until it felt like breathing.",
-      },
-      {
-        title: "The takeaway",
-        body: "Vibe coding is fastest when the taste is human and the typing is not.",
-      },
-    ],
-  },
-  {
-    id: "blue-hour",
-    title: "Blue Hour",
-    blurb: "Gouache on paper. The ten minutes before the streetlights come on.",
-    kind: "look",
-    year: "2025",
-    medium: "Gouache on paper",
-    glyph: "??",
-    tone: "from-[#e4def3] to-[#cdc3e8]",
-    place: "md:col-start-9 md:col-span-4 md:row-start-1 md:row-span-4",
   },
 ];
 
@@ -415,174 +293,6 @@ function GridOverlay() {
         ))}
       </div>
     </div>
-  );
-}
-
-/* ==========================================================================
-   HERO
-   ========================================================================== */
-
-function HeroSubtext({ touchClass }: { touchClass: string }) {
-  const noHover = usePrefersNoHover();
-
-  const shared =
-    "mx-auto mt-6 max-w-[50ch] text-pretty font-secondary text-ink-muted md:mt-8";
-
-  let className = shared;
-  let style: CSSProperties | undefined;
-
-  if (noHover === null || noHover) {
-    className += ` hero-subtext-touch ${touchClass}`;
-  } else {
-    className += " hero-subtext-hover rise";
-    style = { "--d": "150ms" } as CSSProperties;
-  }
-
-  return (
-    <p className={className} style={style}>
-      Systems and player-coach designer with an M.A. in Psychology. 4+ years
-      specializing in 0→1 SaaS solutions, design systems, and accessibility.
-    </p>
-  );
-}
-
-function Hero({ subtextTouchClass }: { subtextTouchClass: string }) {
-  return (
-    <section className={`${CONTAINER} @container pt-40 pb-24 text-center md:pt-52 md:pb-32`}>
-      <HeroHeadline />
-      <HeroSubtext touchClass={subtextTouchClass} />
-    </section>
-  );
-}
-
-/* ==========================================================================
-   SELECTED WORKS
-   Bento grid on desktop (hero left, two snapshots right). Hover stays
-   visual-only: lift, soft ring, image scale, “Read case study” chip.
-   ========================================================================== */
-
-/** A metric in a callout box, so the numbers are easy to spot. */
-function MetricBox({
-  value,
-  label,
-  className = "",
-  style,
-}: {
-  value: string;
-  label: string;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  return (
-    <div
-      className={`min-w-0 rounded-xl bg-ink/[0.045] px-4 py-3 ${className}`}
-      style={style}
-    >
-      <dd className="font-primary text-lg leading-6 font-semibold whitespace-nowrap">
-        {value}
-      </dd>
-      <dt className="mt-1 font-secondary text-xs leading-4 text-ink-muted">
-        {label}
-      </dt>
-    </div>
-  );
-}
-
-function CaseStudyCard({
-  study,
-  index,
-}: {
-  study: CaseStudy;
-  index: number;
-}) {
-  const isHero = study.place.includes("row-span-2");
-
-  return (
-    <article
-      className={`work-card reveal group relative flex h-full flex-col rounded-card bg-white p-3 shadow-card transition-[box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:shadow-card-hover hover:ring-2 hover:ring-slate-deep/10 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-slate-deep/25 ${study.place}`}
-      style={{ "--card-i": index } as CSSProperties}
-    >
-      <div
-        className={`relative min-h-[240px] flex-1 overflow-hidden rounded-image bg-[#e6e3de] ${
-          isHero ? "md:min-h-[420px]" : "aspect-[4/3] md:aspect-auto md:min-h-[200px]"
-        }`}
-      >
-        <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-          <ImageSlot
-            src={study.image}
-            alt={study.title}
-            label={study.imageLabel}
-            sizes={
-              isHero
-                ? "(min-width: 768px) 58vw, 100vw"
-                : "(min-width: 768px) 42vw, 100vw"
-            }
-          />
-        </div>
-
-        <div className="pointer-events-none absolute inset-0 bg-slate-deep/0 transition-colors duration-300 group-hover:bg-slate-deep/[0.04] group-has-[a:focus-visible]:bg-slate-deep/[0.04]" />
-
-        <span
-          aria-hidden
-          className="pointer-events-none absolute right-4 bottom-4 z-10 inline-flex translate-y-1 items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-2 font-secondary text-xs font-medium text-ink opacity-0 shadow-md backdrop-blur-sm transition-[opacity,translate] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-has-[a:focus-visible]:translate-y-0 group-has-[a:focus-visible]:opacity-100"
-        >
-          Read case study <ArrowUpRight className="size-3.5" />
-        </span>
-      </div>
-
-      <div className="flex flex-col gap-4 px-4 pt-5 pb-4 md:px-5 md:pt-6">
-        <div className="min-w-0">
-          <h3 className="font-primary text-xl leading-7 text-balance transition-colors duration-300 group-hover:text-slate-deep md:text-2xl md:leading-8">
-            <Link
-              href={`/work/${study.slug}`}
-              className="outline-none after:absolute after:inset-0 after:rounded-card"
-            >
-              {study.title}
-            </Link>
-          </h3>
-          <p className={`${MONO_LABEL} mt-3`}>
-            {study.role} <span aria-hidden>·</span> {study.timeline}
-          </p>
-        </div>
-        <dl>
-          <MetricBox
-            value={study.headline.value}
-            label={study.headline.label}
-            className="inline-block"
-          />
-        </dl>
-      </div>
-    </article>
-  );
-}
-
-function SelectedWorks() {
-  const [enterMode, setEnterMode] = useState<"check" | "enter" | "none">(
-    "check",
-  );
-
-  useLayoutEffect(() => {
-    setEnterMode(consumeSectionEnter("work") ? "enter" : "none");
-  }, []);
-
-  const enterClass =
-    enterMode === "enter"
-      ? " work-cards-enter"
-      : enterMode === "check"
-        ? " work-cards-pending"
-        : "";
-
-  return (
-    <section id="work" className={`${CONTAINER} pb-48${enterClass}`}>
-      <div className="mb-10">
-        <SectionLabel icon={<CursorIcon className="size-[1.2lh]" />}>Work</SectionLabel>
-      </div>
-      <div className="grid grid-cols-1 gap-6 md:auto-rows-[minmax(280px,auto)] md:grid-cols-12">
-        {CASE_STUDIES.map((s, index) => (
-          <CaseStudyCard key={s.slug} study={s} index={index} />
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -834,18 +544,29 @@ export default function Home() {
   return (
     <>
       <GridOverlay />
-      <main ref={mainRef} id="top" className="home-landing page-enter">
-        <Hero subtextTouchClass={touchBlock(1)} />
-        <div className={touchBlock(2)}>
-          <SelectedWorks />
-        </div>
-        <div className={touchBlock(2)}>
-          <SideQuests />
+      <DesktopLandingSplit />
+      <main
+        ref={mainRef}
+        id="top"
+        className="home-landing home-landing--hero-lock page-enter"
+      >
+        <div className="home-landing-snaps">
+          <div className="home-hero-viewport flex flex-col border-b border-ink/10">
+            <LandingHero bioTouchClass={touchBlock(1)} />
+          </div>
+          <div className="home-landing-body">
+            <div className={`home-work-viewport ${touchBlock(2)}`}>
+              <LandingWorkSection />
+              <div className={`home-landing-section-gap ${touchBlock(2)}`}>
+                <SideQuests />
+              </div>
+            </div>
+            <div className={`home-landing-after-snaps ${touchBlock(2)}`}>
+              <ContactFooter />
+            </div>
+          </div>
         </div>
       </main>
-      <div className={touchBlock(2)}>
-        <ContactFooter />
-      </div>
     </>
   );
 }

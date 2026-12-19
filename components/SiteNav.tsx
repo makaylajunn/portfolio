@@ -98,7 +98,7 @@ export function SiteNav() {
   const [logoSparklePlay, setLogoSparklePlay] = useState(0);
 
   const logoClass =
-    "group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-logo text-[clamp(1.25rem,6.71cqi,1.875rem)] leading-none lowercase";
+    "site-nav-logo group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-logo text-[clamp(1.25rem,6.71cqi,1.875rem)] leading-none lowercase [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent]";
 
   function playLogoSparkle() {
     setLogoSparklePlay((n) => n + 1);
@@ -108,7 +108,7 @@ export function SiteNav() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 w-full max-w-full overflow-x-clip px-4 pt-4 sm:px-6 md:px-10">
       <nav
         aria-label="Primary"
-        className="@container pointer-events-auto mx-auto flex h-14 w-full min-w-0 max-w-[1120px] items-center justify-between gap-2 rounded-full border border-white/70 bg-white/40 pr-5 pl-3 shadow-glass backdrop-blur-xl backdrop-saturate-150 @min-[36rem]:pr-3 @min-[36rem]:pl-5"
+        className={`@container pointer-events-auto mx-auto flex h-14 w-full min-w-0 items-center justify-between gap-2 rounded-full border border-white/70 bg-white/40 pr-5 pl-3 shadow-glass backdrop-blur-xl backdrop-saturate-150 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent] @min-[36rem]:pr-3 @min-[36rem]:pl-5 max-w-layout-landing`}
       >
         {onHome ? (
           <a
@@ -118,6 +118,11 @@ export function SiteNav() {
             onClick={goToTop}
             onMouseEnter={playLogoSparkle}
             onFocus={playLogoSparkle}
+            onPointerUp={(e) => {
+              if (e.pointerType === "touch") {
+                requestAnimationFrame(() => e.currentTarget.blur());
+              }
+            }}
           >
             <LogoWordmark />
             <LogoSparkle
@@ -132,6 +137,11 @@ export function SiteNav() {
             aria-label="Makayla Jun, home"
             onMouseEnter={playLogoSparkle}
             onFocus={playLogoSparkle}
+            onPointerUp={(e) => {
+              if (e.pointerType === "touch") {
+                requestAnimationFrame(() => e.currentTarget.blur());
+              }
+            }}
           >
             <LogoWordmark />
             <LogoSparkle
@@ -141,7 +151,7 @@ export function SiteNav() {
           </a>
         )}
 
-        <div className="flex min-w-0 shrink items-center gap-1 @min-[36rem]:shrink-0 @min-[36rem]:gap-2">
+        <div className="site-nav-pills flex min-w-0 shrink items-center gap-1 @min-[36rem]:shrink-0 @min-[36rem]:gap-2 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent]">
           <NavPill
             href={workHref}
             scene="work"
@@ -149,9 +159,7 @@ export function SiteNav() {
             active={activeScene === "work"}
             onSelect={(event) => goToSection(event, "work", "work")}
             aria-current={activeScene === "work" ? "true" : undefined}
-            icon={
-              <CursorIcon className="size-[clamp(1rem,4.47cqi,1.25rem)] pl-px" />
-            }
+            icon={<CursorIcon className="size-icon-md pl-px" />}
           >
             work
           </NavPill>
@@ -162,7 +170,7 @@ export function SiteNav() {
             active={activeScene === "fun"}
             onSelect={(event) => goToSection(event, "fun", "play")}
             aria-current={activeScene === "fun" ? "true" : undefined}
-            icon={<FrogIcon className="size-[clamp(1rem,4.47cqi,1.25rem)]" />}
+            icon={<FrogIcon className="size-icon-md" />}
           >
             fun
           </NavPill>
@@ -180,7 +188,7 @@ export function SiteNav() {
                 : () => selectScene("about")
             }
             aria-current={activeScene === "about" ? "page" : undefined}
-            icon={<SmileyIcon className="size-[clamp(1rem,4.47cqi,1.25rem)]" />}
+            icon={<SmileyIcon className="size-icon-md" />}
           >
             about
           </NavPill>
@@ -191,7 +199,7 @@ export function SiteNav() {
             active={activeScene === "contact"}
             onSelect={(event) => goToSection(event, "contact", "contact")}
             aria-current={activeScene === "contact" ? "true" : undefined}
-            icon={<EmailIcon className="size-[clamp(1rem,4.47cqi,1.25rem)]" />}
+            icon={<EmailIcon className="size-icon-md" />}
           >
             contact
           </NavPill>

@@ -20,6 +20,7 @@ import {
   ChapterHeading,
   ChapterLabel,
   CONTAINER,
+  CONTAINER_IMAGE_SIZES,
   Media,
   MONO_LABEL,
   Rhythm,
@@ -102,7 +103,7 @@ function HeroSection({ hero }: { hero: Hero }) {
         className="rise mt-16"
         style={{ "--d": "300ms" } as CSSProperties}
       >
-        <Media image={hero.image} framed priority sizes="(min-width: 1200px) 1120px, 100vw" />
+        <Media image={hero.image} framed priority sizes={CONTAINER_IMAGE_SIZES} />
       </div>
 
       <div className="mt-16 grid gap-16 md:grid-cols-12 md:gap-6">
@@ -578,7 +579,7 @@ function NextUp({ next }: { next: CaseStudyContent }) {
       >
         <Media
           image={{ ...next.hero.image, ratio: "21/9" }}
-          sizes="(min-width: 1200px) 1120px, 100vw"
+          sizes={CONTAINER_IMAGE_SIZES}
         />
         <div className="flex flex-col gap-4 px-4 pt-6 pb-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8 md:px-5">
           <div className="min-w-0">

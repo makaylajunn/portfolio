@@ -19,6 +19,8 @@
   --color-ink-muted-soft: #6b6565;
   --color-slate-deep: #1f2a33;
   --color-sand: #f1ece4;
+  /** CarePortal brand mark (Figma CP logo). */
+  --color-careportal-brand: #ff6129;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -39,6 +41,12 @@
   --text-h1: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
   --text-h1--line-height: 1.12;
   --text-h1--letter-spacing: -0.01em;
+  /* Figma landing hero tagline row 2628:791 → text 2618:17566 — 52px Lora / 1.4 (desktop lg+ pointer only) */
+  --text-landing-tagline: 3.25rem;
+  --text-landing-tagline--line-height: 1.4;
+  --text-landing-tagline--letter-spacing: 0;
+  /** Figma bio subtext (2624:72) — 18px Jakarta; use ink-muted when contrast is enough */
+  --color-landing-bio: #737373;
   --text-h2: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem);
   --text-h2--line-height: 1.2;
   --text-h2--letter-spacing: -0.01em;
@@ -56,6 +64,9 @@
   --spacing-icon-md: 1.25rem; /* 20px default UI, nav pills, brand glyphs */
   --spacing-icon-section: 1.375rem; /* 22px section titles (project choice) */
   --spacing-icon-lg: 1.5rem; /* 24px logo sparkle, icon buttons */
+
+  /* Home landing column cap (hero + work divider/card rail); 1000px at lg+. */
+  --max-width-layout-landing: 62.5rem;
 
   /* Radius scale */
   --radius-control: 0.75rem; /* 12px small controls */
@@ -545,16 +556,17 @@ button:disabled,
   line-height: 1.65;
 }
 
-/* Hover hero subtext: text-xl (1.25rem) from the nav/tablet band up — same as md+ desktop.
-   Does not shrink with the tagline cqi column under md. Touch subtext still tracks cqi. */
+/* Pointer landing hero bio (`HeroBioSubtext` / `.landing-hero-bio--pointer`).
+   Figma 2624:72 — 18px (`--text-body-lg`), not the old 1.25rem pair to tagline scale. */
 .hero-subtext-hover {
-  font-size: clamp(0.875rem, calc(0.4375rem + 1.125vw), 1.25rem);
-  line-height: 1.65;
+  font-size: clamp(0.875rem, calc(0.4375rem + 1.125vw), var(--text-body-lg));
+  line-height: var(--text-body-lg--line-height);
 }
 
 @media (min-width: 36rem) {
   .hero-subtext-hover {
-    font-size: 1.25rem;
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
   }
 }
 
@@ -574,6 +586,15 @@ button:disabled,
   .hero-subtext-touch {
     opacity: 0;
     visibility: hidden;
+    transition: opacity 1.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .hero-subtext-illustration.home-touch-fade--wait {
+    opacity: 0;
+  }
+
+  .hero-subtext-illustration.home-touch-fade--in {
+    opacity: 1;
     transition: opacity 1.15s cubic-bezier(0.25, 0.8, 0.25, 1);
   }
 
@@ -610,6 +631,7 @@ button:disabled,
 @media (hover: none) and (prefers-reduced-motion: reduce) {
   .hero-touch-pending,
   .hero-subtext-touch,
+  .landing-hero-portrait-slot,
   .home-touch-fade--wait {
     animation: none;
     opacity: 1;
@@ -632,9 +654,9 @@ button:disabled,
   }
 }
 
-/* No-hover hero. Longest touch line is typically phrase 2 (~15em); complex phrase is three rows after “solutions for”. */
+/* No-hover hero. Longest stacked line: “solutions for complex,” (~12.5em in Lora). */
 .hero-touch-intro {
-  font-size: clamp(0.75rem, calc((100cqi - 0.75rem) / 15), 4rem);
+  font-size: clamp(0.75rem, calc((100cqi - 0.5rem) / 12.5), 4rem);
   line-height: 1.32;
   letter-spacing: -0.01em;
 }
@@ -860,9 +882,16 @@ body:has(dialog[open]) {
 .nav-pill-scene {
   --pill-x: 50;
   --pill-y: 50;
+  --nav-pill-size: clamp(1.75rem, 9.21cqi, 2.75rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  border-radius: 9999px;
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  contain: paint;
 }
 
 .nav-pill-scene::before {
@@ -899,19 +928,6 @@ body:has(dialog[open]) {
   background-size: 120px 120px;
 }
 
-.nav-pill-scene:hover::before,
-.nav-pill-scene:focus-visible::before,
-.nav-pill-scene--active::before {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.nav-pill-scene:hover::after,
-.nav-pill-scene:focus-visible::after,
-.nav-pill-scene--active::after {
-  opacity: 0.28;
-}
-
 .nav-pill-scene__inner {
   position: relative;
   z-index: 1;
@@ -930,11 +946,224 @@ body:has(dialog[open]) {
   line-height: 1;
 }
 
-.nav-pill-scene:hover .nav-pill-scene__inner,
-.nav-pill-scene:focus-visible .nav-pill-scene__inner,
-.nav-pill-scene--active .nav-pill-scene__inner {
-  gap: 0.375rem;
-  color: var(--color-ink);
+@media (hover: hover) {
+  .nav-pill-scene:hover::before,
+  .nav-pill-scene--active::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .nav-pill-scene:hover::after,
+  .nav-pill-scene--active::after {
+    opacity: 0.28;
+  }
+
+  .nav-pill-scene:hover .nav-pill-scene__inner,
+  .nav-pill-scene--active .nav-pill-scene__inner {
+    gap: 0.375rem;
+    color: var(--color-ink);
+  }
+
+  .nav-pill-scene:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .nav-pill-scene:focus-visible::after {
+    opacity: 0.28;
+  }
+
+  .nav-pill-scene:focus-visible .nav-pill-scene__inner {
+    gap: 0.375rem;
+    color: var(--color-ink);
+  }
+}
+
+/* Pointer hover devices: keyboard focus ring on pills only (not Tailwind on touch). */
+@media (hover: hover) {
+  .nav-pill-scene:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Touch + narrow nav: inactive = icon circle; active = labeled capsule with mesh
+ * clipped inside the pill (no inset -20% bleed or outer drop shadow).
+ */
+@media (hover: none), (max-width: 47.999rem) {
+  /* Design system: 44×44 nav pills; 20px icons (--spacing-icon-md). */
+  .nav-pill-scene {
+    --nav-pill-size: 2.75rem;
+    contain: none;
+    clip-path: inset(0 round 9999px);
+    -webkit-clip-path: inset(0 round 9999px);
+    transition:
+      width 0.32s var(--ease-enter),
+      padding 0.32s var(--ease-enter),
+      border-color 0.25s ease,
+      background-color 0.2s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .nav-pill-scene::before,
+  .nav-pill-scene::after {
+    inset: 0 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active)::before,
+  .nav-pill-scene:not(.nav-pill-scene--active)::after {
+    opacity: 0 !important;
+    visibility: hidden;
+  }
+
+  .nav-pill-scene--active::before,
+  .nav-pill-scene--active::after {
+    visibility: visible;
+  }
+
+  header nav[aria-label="Primary"] {
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+  }
+
+  header nav > a.site-nav-logo {
+    border-radius: 0.75rem;
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+  }
+
+  header nav > a.site-nav-logo:focus,
+  header nav > a.site-nav-logo:focus-visible {
+    outline: none;
+  }
+
+  header nav > a.site-nav-logo:active {
+    background-color: rgb(255 255 255 / 0.45);
+  }
+
+  .nav-pill-scene:focus,
+  .nav-pill-scene:focus-visible {
+    outline: none;
+  }
+
+  /* Inactive: fixed circle, icon only */
+  .nav-pill-scene:not(.nav-pill-scene--active) {
+    width: var(--nav-pill-size) !important;
+    height: var(--nav-pill-size) !important;
+    max-width: var(--nav-pill-size);
+    min-width: var(--nav-pill-size);
+    padding: 0 !important;
+    flex-shrink: 0;
+  }
+
+  .nav-pill-scene__inner {
+    transition: gap 0.28s var(--ease-enter);
+  }
+
+  .nav-pill-scene__label {
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+      max-width 0.32s var(--ease-enter),
+      opacity 0.24s ease;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__label {
+    max-width: 0;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__inner {
+    gap: 0;
+  }
+
+  .nav-pill-scene .nav-pill-scene__icon {
+    width: var(--spacing-icon-md) !important;
+    height: var(--spacing-icon-md) !important;
+    min-width: var(--spacing-icon-md);
+    min-height: var(--spacing-icon-md);
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  /*
+   * Inactive circles: one stable fill. iOS can keep :active/:focus on the
+   * previous pill after a tap — do not brighten on :active or ghost squares linger.
+   */
+  .nav-pill-scene:not(.nav-pill-scene--active) {
+    background-color: rgb(255 255 255 / 0.5) !important;
+    box-shadow: none !important;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible, :focus-within) {
+    background-color: rgb(255 255 255 / 0.5) !important;
+    outline: none;
+    box-shadow: none !important;
+  }
+
+  /* Active: capsule + label + scene mesh (clipped inside pill) */
+  .nav-pill-scene.nav-pill-scene--active {
+    width: auto !important;
+    min-width: var(--nav-pill-size);
+    height: var(--nav-pill-size) !important;
+    max-width: min(100%, 9.5rem);
+    padding: 0 0.75rem !important;
+    background-color: transparent !important;
+    border-color: rgb(255 255 255 / 0.4);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35) !important;
+  }
+
+  .nav-pill-scene--active .nav-pill-scene__label {
+    max-width: 5.5rem;
+    opacity: 1;
+  }
+
+  .nav-pill-scene--active .nav-pill-scene__inner {
+    gap: 0.375rem;
+  }
+
+  .nav-pill-scene--active::before {
+    opacity: 1;
+    background-position: 50% 50%;
+    background-size: 150% 150%;
+  }
+
+  .nav-pill-scene--active::after {
+    opacity: 0.28;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible)::before,
+  .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible)::after {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+}
+
+/* iPad / keyboard on touch-first UAs: fine pointer still gets a focus ring. */
+@media (hover: none) and (pointer: fine) and (min-width: 48rem) {
+  .nav-pill-scene:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
+    outline-offset: 0;
+  }
+
+  header nav > a.site-nav-logo:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
+    outline-offset: 2px;
+    border-radius: 0.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .site-nav-logo:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
+    outline-offset: 2px;
+    border-radius: 0.75rem;
+  }
 }
 
 /* Nav mesh: fun palette (#ffb8d4 · #ffe878 · #88ddb0 · #a8c8ff · #fff · #d8a8f0), rotated per pill */
@@ -986,6 +1215,14 @@ body:has(dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @media (hover: none), (max-width: 47.999rem) {
+    .nav-pill-scene,
+    .nav-pill-scene__inner,
+    .nav-pill-scene__label {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   .nav-pill-scene::before {
     transform: none;
   }
@@ -1023,5 +1260,515 @@ body:has(dialog[open]) {
   .hero-complex--engaged .hero-jump-letter,
   .hero-complex--receding .hero-jump-letter {
     animation: none;
+  }
+}
+
+/* ---------- Home landing: Florian-style hero snap + tight work handoff ---------- */
+
+/*
+ * Default grid (fallback). Touch row + desktop row overridden in media queries.
+ */
+.landing-hero-grid {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+  grid-template-areas:
+    "headline headline"
+    "portrait bio";
+}
+
+@media (min-width: 24rem) {
+  .landing-hero-grid {
+    gap: 1rem 1rem;
+    grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+  }
+}
+
+.landing-hero-headline-slot {
+  grid-area: headline;
+}
+
+.landing-hero-portrait-slot {
+  grid-area: portrait;
+  align-self: start;
+}
+
+.landing-hero-bio-slot {
+  grid-area: bio;
+  align-self: start;
+}
+
+.landing-hero-headline-slot .landing-hero-headline,
+.landing-hero-headline-slot:has(.hero-touch-intro) {
+  max-width: 100%;
+}
+
+/* Touch / no-hover: tagline row 1; portrait + subtext row 2 (reserved from frame 0). */
+@media (hover: none) {
+  main.home-landing .home-hero-viewport {
+    justify-content: flex-start;
+    align-items: stretch;
+    /* Content-height hero: work follows in document flow (no full-viewport gap). */
+    min-height: auto;
+    height: auto;
+    max-height: none;
+    box-sizing: border-box;
+    /* ≥160px from viewport top to hero copy (clears floating nav + breathing room). */
+    padding-top: calc(env(safe-area-inset-top, 0px) + 10rem);
+    padding-bottom: 1.25rem;
+    scroll-snap-align: none;
+  }
+
+  main.home-landing .home-work-viewport {
+    scroll-snap-align: none;
+    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+  }
+
+  main.home-landing #work {
+    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+  }
+
+  main.home-landing .home-work-handoff {
+    padding-top: 2rem;
+  }
+
+  main.home-landing .home-hero-viewport > .landing-hero {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    width: 100%;
+    padding-block: 0.75rem 0;
+  }
+
+  .landing-hero-grid {
+    align-content: start;
+    justify-items: stretch;
+    gap: 2rem 0.75rem;
+    padding-block: 0;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 3.5rem) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "headline headline"
+      "portrait bio";
+  }
+
+  /* Intro: keep 2-row grid; row 2 stays in layout while portrait/subtext fade in */
+  .landing-hero-portrait-slot.home-touch-fade--wait,
+  .landing-hero-bio-slot:has(.home-touch-fade--wait) {
+    min-height: 0;
+    pointer-events: none;
+  }
+
+  .landing-hero-bio-slot:has(.home-touch-fade--wait) {
+    min-height: 3.25rem;
+  }
+
+  .landing-hero-headline-slot,
+  .landing-hero-headline-slot .landing-hero-headline,
+  .landing-hero-headline :is(.hero-touch-intro, .hero-hover-stack),
+  .landing-hero-headline h1 {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .landing-hero-headline-slot {
+    padding-inline: 0;
+    align-self: start;
+    margin-bottom: 0;
+  }
+
+  .landing-hero-headline {
+    padding-inline: 0 !important;
+  }
+
+  .landing-hero-headline .hero-touch-intro .block {
+    text-align: center;
+    overflow: visible;
+  }
+
+  .landing-hero-portrait-slot {
+    max-width: 3.5rem;
+    width: 3.5rem;
+    align-self: start;
+    justify-self: start;
+  }
+
+  .landing-hero-portrait-slot > div {
+    max-height: 5rem;
+    width: 100%;
+    aspect-ratio: 194 / 272;
+    height: auto;
+  }
+
+  .landing-hero-portrait-slot img {
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .landing-hero-headline-slot .hero-touch-intro {
+    width: 100%;
+    max-width: 100%;
+    /* ~10% larger than prior clamp; divisor tuned for “emotionally-attuned,” @ 375px. */
+    font-size: clamp(
+      1.3125rem,
+      max(6.4vw, calc((100cqi - 0.5rem) / 10.65)),
+      3.125rem
+    );
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-subtext-illustration {
+    display: none;
+  }
+
+  .landing-hero-bio-slot {
+    justify-self: stretch;
+    align-self: center;
+    width: auto;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .landing-hero-bio-slot .landing-hero-bio.hero-subtext-touch {
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--color-landing-bio);
+    text-align: left;
+    text-wrap: pretty;
+  }
+
+  .landing-hero-portrait-slot.home-touch-fade--wait {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .landing-hero-portrait-slot.home-touch-fade--in {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .landing-hero-headline-slot .hero-hover-stack {
+    font-size: min(
+      var(--text-h1),
+      max(1rem, calc((100cqi - 0.5rem) / 12.5))
+    );
+    text-align: center;
+  }
+}
+
+@media (hover: none) and (max-height: 40rem) {
+  .landing-hero-grid {
+    gap: 1.25rem 0.75rem;
+  }
+
+  .landing-hero-portrait-slot {
+    max-width: 2.5rem;
+    width: 2.5rem;
+  }
+
+  .landing-hero-portrait-slot > div {
+    max-height: 3.75rem;
+  }
+
+  .landing-hero-headline-slot .hero-touch-intro {
+    font-size: clamp(
+      1.03125rem,
+      calc((100cqi - 0.375rem) / 12.25),
+      2.2rem
+    );
+    line-height: 1.22;
+  }
+
+  .landing-hero-bio-slot .hero-subtext-touch {
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+}
+
+/* Subtext doodle: desktop pointer row only (Figma 2628:792); hidden on touch. */
+.hero-subtext-illustration {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 64rem) {
+  .landing-hero-grid {
+    /* Figma 2618:17565 — tagline row (2628:791) + subtext row (2628:792), 60px between */
+    grid-template-columns: minmax(0, 9.75rem) minmax(0, 1fr);
+    grid-template-areas:
+      "portrait headline"
+      "bio bio";
+    gap: 2.5rem 2.5rem;
+    row-gap: 3.75rem;
+    padding-left: 1rem;
+  }
+
+  .landing-hero-portrait-slot {
+    max-width: 9.75rem;
+  }
+
+  .landing-hero-headline-slot .landing-hero-headline {
+    max-width: 48.3125rem;
+  }
+
+  .landing-hero-bio-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .landing-hero-bio-row .landing-hero-bio--pointer {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 51.75rem;
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
+    color: var(--color-landing-bio);
+  }
+
+  .landing-hero-bio-row .hero-subtext-illustration {
+    display: block;
+    flex: 0 0 9.64375rem;
+    width: 9.64375rem;
+    align-self: center;
+    cursor: zoom-in;
+  }
+
+  .hero-subtext-illustration__trigger:focus-visible {
+    outline: 2px solid var(--color-slate-deep);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  /* Bunny lightbox: panel hugs image + 1.5rem padding on all sides (500px art). */
+  .hero-subtext-illustration-dialog {
+    width: fit-content;
+    max-width: calc(100vw - 3rem);
+  }
+
+  .hero-subtext-illustration-dialog__panel {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .landing-hero-headline .hero-hover-stack {
+    font-size: var(--text-landing-tagline);
+    line-height: var(--text-landing-tagline--line-height);
+    letter-spacing: var(--text-landing-tagline--letter-spacing);
+  }
+}
+
+@media not ((hover: none)) {
+  .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
+    text-align: left;
+    margin-inline: auto;
+    max-width: 100%;
+  }
+}
+
+/* Narrow stacked hover only — landing line 3 keeps one nowrap line (see lg block). */
+.landing-hero-headline .hero-hover-phrase .hero-complex {
+  white-space: normal;
+}
+
+@media (min-width: 64rem) {
+  .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro, h1) {
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  .landing-hero-headline .hero-touch-intro {
+    margin-inline: 0;
+  }
+}
+
+@supports (scroll-snap-type: y) {
+  main.home-landing .home-landing-snaps {
+    scroll-snap-type: none;
+  }
+}
+
+/* Touch: natural scroll — no full-viewport hero snap. */
+@media (hover: none) {
+  @supports (scroll-snap-type: y) {
+    html:has(main.home-landing) {
+      scroll-snap-type: none;
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+    }
+
+    main.home-landing .home-hero-viewport {
+      height: auto;
+      min-height: auto;
+      max-height: none;
+      scroll-snap-align: none;
+      scroll-snap-stop: normal;
+    }
+
+    main.home-landing .home-work-viewport {
+      scroll-snap-align: none;
+      scroll-snap-stop: normal;
+      min-height: auto;
+    }
+  }
+}
+
+/* Desktop landing: continuous scroll (Figma 2618:17563) — no section snap. */
+@media (hover: hover) and (min-width: 48rem) {
+  html:has(main.home-landing) {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    scroll-padding-top: 5rem;
+    overflow-anchor: none;
+  }
+
+  main.home-landing .home-hero-viewport,
+  main.home-landing .home-work-viewport,
+  main.home-landing .home-landing-work-divider {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+
+  main.home-landing #work,
+  main.home-landing #contact {
+    scroll-margin-top: 5rem;
+  }
+
+  main.home-landing .home-landing-snaps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Figma 2645:159 — 96px between major landing blocks (work → fun → contact). */
+  main.home-landing .home-work-viewport > .home-landing-section-gap,
+  main.home-landing .home-landing-after-snaps {
+    margin-top: 6rem;
+  }
+
+  main.home-landing .home-hero-viewport {
+    min-height: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    justify-content: center;
+    align-items: stretch;
+    border-bottom-width: 0;
+  }
+
+  html:has(main.home-landing.home-landing--split-animating) {
+    overflow: hidden;
+  }
+
+  main.home-landing .home-hero-viewport > .landing-hero {
+    flex: 0 1 auto;
+    width: 100%;
+    max-height: none;
+    min-height: 0;
+    padding-block: clamp(3.25rem, 10dvh, 5rem) clamp(1.5rem, 6dvh, 3rem);
+  }
+
+  main.home-landing .home-hero-viewport .landing-hero-grid {
+    align-content: center;
+    margin-block: auto;
+  }
+
+  /* Scrolled spacing (Figma 2645:159): 96px after first wheel unlocks hero-lock. */
+  main.home-landing .home-work-handoff {
+    padding-top: 6rem;
+  }
+
+  main.home-landing.home-landing--hero-lock .home-work-handoff {
+    padding-top: 2rem;
+  }
+
+  main.home-landing.home-landing--hero-lock .home-hero-viewport {
+    min-height: 100svh;
+  }
+
+  main.home-landing .home-landing-work-divider {
+    display: block;
+    width: 100%;
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+
+  main.home-landing .home-work-label {
+    margin-top: 1rem;
+  }
+
+  .landing-hero-bio-slot .landing-hero-bio--pointer {
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
+    color: var(--color-landing-bio);
+  }
+
+  /* Stacked headline rows: float emojis above the phrase without covering “I design”. */
+  .landing-hero-headline .hero-attuned-emoji-cluster {
+    bottom: calc(100% + 0.85rem);
+  }
+
+  /* Desktop landing tagline: exactly three lines (Figma 2628:791). */
+  .landing-hero-headline .hero-landing-tagline-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .landing-hero-headline .hero-landing-tagline-line .hero-complex {
+    white-space: nowrap;
+  }
+}
+
+.home-landing-work-divider {
+  display: none;
+}
+
+/* Work card impact block — Figma 2645:130 (desktop pointer). */
+@media (hover: hover) and (min-width: 64rem) {
+  .work-project-card__scope-chip {
+    background-color: color-mix(in srgb, var(--color-ink) 18%, var(--color-sand));
+  }
+}
+
+/* Work card: DOM matches mobile stack; lg grid places description in col 2 (Figma). */
+@media (hover: none) {
+  .work-project-card__logo {
+    margin-bottom: -0.25rem;
+  }
+
+  .work-project-card__title {
+    margin-top: 0;
+  }
+
+  .work-project-card__press-links {
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* Short viewports: shrink portrait so bio stays inside one screen (hero QA @ 900px). */
+@media (max-height: 56.25rem) and (hover: hover) and (min-width: 64rem) {
+  main.home-landing .landing-hero-portrait-slot {
+    max-width: 8.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(main.home-landing) {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+
+  main.home-landing .home-hero-viewport,
+  main.home-landing .home-work-viewport {
+    scroll-snap-stop: normal;
   }
 }

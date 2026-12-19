@@ -10,9 +10,16 @@ import {
   type ReactNode,
 } from "react";
 
+import { LANDING_HERO } from "@/lib/home/landing";
 import happySvg from "./happy.svg";
 import nervousSvg from "./nervous.svg";
 import sadSvg from "./sad.svg";
+
+/** Touch / reduced-motion tagline: one centered phrase per line (6 steps). */
+const TOUCH_ATTUNED_LINE = "emotionally-attuned,";
+const TOUCH_SOLUTIONS_LINE = "solutions for";
+const TOUCH_COMPLEX_TRUST_LINE = "complex, trust-driven";
+const TOUCH_SYSTEMS_LINE = "systems.";
 
 type HeroEmotion = "happy" | "nervous" | "sad";
 
@@ -49,7 +56,7 @@ function HeroEmotionIcon({
       alt=""
       aria-hidden
       draggable={false}
-      className={`block shrink-0 object-contain drop-shadow-sm ${className}`}
+      className={`block shrink-0 object-contain ${className}`}
     />
   );
 }
@@ -100,6 +107,89 @@ export function usePrefersNoHover() {
   }, []);
 
   return noHover;
+}
+
+export function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduced(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  return reduced;
+}
+
+function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean }) {
+  const {
+    headlineLead,
+    headlineItalic,
+    headlineBridge,
+    headlineBold,
+  } = LANDING_HERO;
+
+  const touchStackClass =
+    "mx-auto font-primary text-h1 max-md:text-center md:text-balance";
+
+  if (!landingLayout) {
+    return (
+      <h1
+        className={`landing-hero-headline hero-touch-intro ${touchStackClass} w-full max-w-full md:max-w-[22ch] md:text-center`}
+      >
+        <span className="block whitespace-nowrap">{headlineLead}</span>
+        <span className="block whitespace-nowrap">
+          <em className="italic">{TOUCH_ATTUNED_LINE}</em>
+        </span>
+        <span className="block whitespace-nowrap">
+          <em className="italic">{headlineItalic[1]}</em>
+        </span>
+        <span className="block whitespace-nowrap">{TOUCH_SOLUTIONS_LINE}</span>
+        <span className="block whitespace-nowrap">
+          <strong className="font-semibold">{TOUCH_COMPLEX_TRUST_LINE}</strong>
+        </span>
+        <span className="block whitespace-nowrap">
+          <strong className="font-semibold">{TOUCH_SYSTEMS_LINE}</strong>
+        </span>
+      </h1>
+    );
+  }
+
+  return (
+    <h1
+      className={
+        landingLayout
+          ? "landing-hero-headline mx-0 max-w-none text-left font-primary lg:text-landing-tagline text-pretty lg:leading-[1.4] tracking-normal"
+          : "mx-auto max-w-[22ch] text-center font-primary text-h1 text-balance"
+      }
+    >
+      {landingLayout ? (
+        <>
+          <LandingDesktopTaglineLine>
+            {headlineLead}{" "}
+            <em className="italic">{headlineItalic[0]}</em>
+          </LandingDesktopTaglineLine>
+          <LandingDesktopTaglineLine>
+            <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
+          </LandingDesktopTaglineLine>
+          <LandingDesktopTaglineLine>
+            <strong className="font-semibold whitespace-nowrap">
+              {headlineBold}
+            </strong>
+          </LandingDesktopTaglineLine>
+        </>
+      ) : (
+        <>
+          {headlineLead}{" "}
+          <em className="italic">{headlineItalic[0]}</em>{" "}
+          <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
+          <strong className="font-semibold">{headlineBold}</strong>
+        </>
+      )}
+    </h1>
+  );
 }
 
 /** Matches `md:hidden` phrase breaks in the hover headline (one phrase per line). */
@@ -198,7 +288,7 @@ function EmojiPop({
   return (
     <span
       ref={ref}
-      className={`hero-emoji-pop relative inline-block drop-shadow-sm ${
+      className={`hero-emoji-pop relative inline-block ${
         play ? "hero-emoji-pop--shown hero-emoji-pop--anim" : ""
       } ${className}`}
       style={{ "--pop-i": popI } as CSSProperties}
@@ -224,7 +314,7 @@ function AttunedPhraseHover({
   const exitDone = useRef(0);
 
   const popWrap = (extra: string) =>
-    `hero-emoji-pop relative drop-shadow-sm hero-emoji-pop--shown ${
+    `hero-emoji-pop relative hero-emoji-pop--shown ${
       phase === "out" ? "hero-emoji-pop--exit" : "hero-emoji-pop--anim"
     } ${extra}`;
 
@@ -267,7 +357,7 @@ function AttunedPhraseHover({
           <span
             key={burst}
             aria-hidden
-            className="pointer-events-none absolute bottom-[calc(100%-0.1rem)] left-1/2 z-10 flex -translate-x-1/2 items-end gap-2"
+            className="hero-attuned-emoji-cluster pointer-events-none absolute bottom-[calc(100%-0.1rem)] left-1/2 z-10 flex -translate-x-1/2 items-end gap-2"
           >
             <span
               className={popWrap("")}
@@ -306,7 +396,7 @@ function AttunedPhraseHover({
 function AttunedPhraseIntro({ visible }: { visible: boolean }) {
   return (
     <ReadChunk visible={visible}>
-      <em className="mx-0.5 italic">emotionally attuned,</em>
+      <em className="mx-0.5 italic">{TOUCH_ATTUNED_LINE}</em>
     </ReadChunk>
   );
 }
@@ -445,6 +535,7 @@ function PsychologyPhraseIntro({
 }
 
 const COMPLEX_CARE_TEXT = "complex, trust-driven systems.";
+/** Desktop hover / landing stack beside “solutions for”. */
 const COMPLEX_CARE_LINE_A = "complex, trust-driven";
 const COMPLEX_CARE_LINE_B = "systems.";
 const COMPLEX_CARE_B_START = COMPLEX_CARE_TEXT.indexOf(COMPLEX_CARE_LINE_B);
@@ -595,14 +686,19 @@ function ComplexCarePhraseHover({
   );
 }
 
-function ComplexCarePhraseIntro({
-  visible,
+/** Touch lines 5–6: separate reveal steps; jump/shine runs across full phrase at line 6. */
+function TouchComplexSystemsIntro({
+  line5Visible,
+  line6Visible,
   playOnce,
 }: {
-  visible: boolean;
+  line5Visible: boolean;
+  line6Visible: boolean;
   playOnce: boolean;
 }) {
-  const { strongClass } = useComplexCareIntroPhase(playOnce, visible);
+  const { strongClass } = useComplexCareIntroPhase(playOnce, line6Visible);
+  const animating = playOnce && line6Visible;
+  const strongIdle = "hero-complex relative inline-block font-semibold";
 
   const shine = (
     <span
@@ -616,20 +712,30 @@ function ComplexCarePhraseIntro({
   return (
     <>
       <TouchPhraseLine>
-        <ReadChunk visible={visible}>
-          <strong className={strongClass}>
-            {shine}
-            <ComplexCareJumpLetters text={COMPLEX_CARE_LINE_A} indexOffset={0} />
+        <ReadChunk visible={line5Visible}>
+          <strong className={animating ? strongClass : strongIdle}>
+            {animating ? (
+              <>
+                {shine}
+                <ComplexCareJumpLetters text={COMPLEX_CARE_LINE_A} indexOffset={0} />
+              </>
+            ) : (
+              TOUCH_COMPLEX_TRUST_LINE
+            )}
           </strong>
         </ReadChunk>
       </TouchPhraseLine>
       <TouchPhraseLine>
-        <ReadChunk visible={visible}>
-          <strong className={strongClass}>
-            <ComplexCareJumpLetters
-              text={COMPLEX_CARE_LINE_B}
-              indexOffset={COMPLEX_CARE_B_START}
-            />
+        <ReadChunk visible={line6Visible}>
+          <strong className={animating ? strongClass : strongIdle}>
+            {animating ? (
+              <ComplexCareJumpLetters
+                text={COMPLEX_CARE_LINE_B}
+                indexOffset={COMPLEX_CARE_B_START}
+              />
+            ) : (
+              TOUCH_SYSTEMS_LINE
+            )}
           </strong>
         </ReadChunk>
       </TouchPhraseLine>
@@ -639,6 +745,15 @@ function ComplexCarePhraseIntro({
 
 const h1Class =
   "mx-auto max-w-[920px] font-primary text-h1 leading-[1.32] text-pretty md:text-balance md:leading-[1.38]";
+
+/** Desktop landing hero (pointer): fixed three-line tagline — see landing-spec. */
+function LandingDesktopTaglineLine({ children }: { children: ReactNode }) {
+  return (
+    <span className="hero-landing-tagline-line block w-full max-w-full">
+      {children}
+    </span>
+  );
+}
 
 /** One tagline phrase. Below `md` these stack and never break internally. */
 function HoverPhrase({
@@ -667,37 +782,73 @@ function HoverPhrase({
 const h1TouchClass = "w-full font-primary";
 
 function TouchPhraseLine({ children }: { children: ReactNode }) {
-  return <span className="block whitespace-nowrap">{children}</span>;
+  return (
+    <span className="block w-full max-w-full whitespace-nowrap text-center">
+      {children}
+    </span>
+  );
 }
 
-function HeroHeadlineHover({ pending = false }: { pending?: boolean }) {
-  const stacked = useHeroPhraseStacked();
+function HeroHeadlineHover({
+  pending = false,
+  landingLayout = false,
+}: {
+  pending?: boolean;
+  landingLayout?: boolean;
+}) {
+  const narrowStacked = useHeroPhraseStacked();
+  const phraseBreakStack = narrowStacked;
   const [attunedFaces, setAttunedFaces] = useState(false);
 
+  const headlineClass = landingLayout
+    ? `landing-hero-headline mx-0 max-w-none font-primary lg:text-landing-tagline text-pretty lg:leading-[1.4] tracking-normal hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`
+    : `landing-hero-headline ${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`;
+
+  if (landingLayout) {
+    return (
+      <h1 className={headlineClass}>
+        <LandingDesktopTaglineLine>
+          <ReadChunk index={0} reading={false}>
+            I design{" "}
+          </ReadChunk>
+          <AttunedPhraseHover index={1} reading={false} stacked={false} />
+        </LandingDesktopTaglineLine>
+        <LandingDesktopTaglineLine>
+          <PsychologyPhraseHover index={2} reading={false} />
+          <ReadChunk index={3} reading={false}>
+            {" "}
+            solutions for{" "}
+          </ReadChunk>
+        </LandingDesktopTaglineLine>
+        <LandingDesktopTaglineLine>
+          <ComplexCarePhraseHover index={4} reading={false} />
+        </LandingDesktopTaglineLine>
+      </h1>
+    );
+  }
+
   return (
-    <h1
-      className={`${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`}
-    >
+    <h1 className={headlineClass}>
       <HoverPhrase>
         <span className="relative inline-block">
           <ReadChunk index={0} reading={false}>
             I design
           </ReadChunk>
-          {stacked ? <TouchTaglineFaces pinned={attunedFaces} /> : null}
+          {narrowStacked ? <TouchTaglineFaces pinned={attunedFaces} /> : null}
         </span>
       </HoverPhrase>
       <HoverPhrase>
         <AttunedPhraseHover
           index={1}
           reading={false}
-          stacked={stacked}
+          stacked={narrowStacked}
           onStackedFaces={setAttunedFaces}
         />
       </HoverPhrase>
       <HoverPhrase>
         <PsychologyPhraseHover index={2} reading={false} />
       </HoverPhrase>
-      {stacked ? (
+      {phraseBreakStack ? (
         <>
           <HoverPhrase>
             <ReadChunk index={3} reading={false}>
@@ -718,18 +869,21 @@ function HeroHeadlineHover({ pending = false }: { pending?: boolean }) {
   );
 }
 
-function HeroHeadlineTouchIntro() {
-  const [stage, setStage] = useState(-1);
+function HeroHeadlineTouchIntro({
+  landingLayout = false,
+}: {
+  landingLayout?: boolean;
+}) {
+  /** 1–6: one full tagline line per stage. */
+  const [stage, setStage] = useState(0);
   const [emojiPinned, setEmojiPinned] = useState(false);
-  const [highlightPinned, setHighlightPinned] = useState(false);
   const [playComplex, setPlayComplex] = useState(false);
   const [introStarted, setIntroStarted] = useState(false);
 
   useEffect(() => {
     heroTouchIntroComplete = false;
-    setStage(-1);
+    setStage(0);
     setEmojiPinned(false);
-    setHighlightPinned(false);
     setPlayComplex(false);
 
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -746,7 +900,6 @@ function HeroHeadlineTouchIntro() {
         setIntroStarted(true);
         setStage(6);
         setEmojiPinned(true);
-        setHighlightPinned(true);
         setPlayComplex(true);
       });
       schedule(touchMs(80), () => dispatchHeroTouchIntroComplete());
@@ -758,26 +911,22 @@ function HeroHeadlineTouchIntro() {
       img.src = src;
     });
 
+    const afterLine3Ms = Math.max(INTRO_STEP_MS, TOUCH_MARKER_DRAW_MS);
+
     let t = 0;
     schedule(t, () => {
       setIntroStarted(true);
-      setStage(0);
+      setStage(1);
     });
     t += INTRO_STEP_MS;
-    schedule(t, () => setStage(1));
-    t += INTRO_STEP_MS;
-    const attunedAt = t;
     schedule(t, () => {
       setStage(2);
       setEmojiPinned(true);
     });
-    t = attunedAt + PSYCH_AFTER_ATTUNED_MS;
+    t += PSYCH_AFTER_ATTUNED_MS;
     schedule(t, () => setStage(3));
-    t += TOUCH_MARKER_DRAW_MS;
-    schedule(t, () => {
-      setHighlightPinned(true);
-      setStage(4);
-    });
+    t += afterLine3Ms;
+    schedule(t, () => setStage(4));
     t += INTRO_STEP_MS;
     schedule(t, () => setStage(5));
     t += INTRO_STEP_MS;
@@ -785,54 +934,67 @@ function HeroHeadlineTouchIntro() {
       setStage(6);
       setPlayComplex(true);
     });
+    t += READ_FADE_MS;
     t += COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS;
     schedule(t, () => dispatchHeroTouchIntroComplete());
 
     return () => timers.forEach(clearTimeout);
   }, []);
 
-  const show = (min: number) => stage >= min;
+  const showLine = (line: 1 | 2 | 3 | 4 | 5 | 6) => stage >= line;
 
   return (
-    <div className="@container mx-auto w-full max-w-[920px]">
+    <div
+      className={`landing-hero-headline @container w-full max-w-full ${landingLayout ? "max-w-none pl-0 lg:pl-0" : "mx-auto"}`}
+    >
       <h1
-        className={`${h1TouchClass} hero-touch-intro ${introStarted ? "" : "rise"}`}
+        className={`${h1TouchClass} hero-touch-intro w-full max-w-full ${introStarted ? "" : "rise"}`}
       >
         <TouchPhraseLine>
           <span className="relative inline-block">
-            <ReadChunk visible={show(0)}>I</ReadChunk>
-            <span aria-hidden> </span>
-            <ReadChunk visible={show(1)}>design</ReadChunk>
+            <ReadChunk visible={showLine(1)}>I design</ReadChunk>
             <TouchTaglineFaces pinned={emojiPinned} />
           </span>
         </TouchPhraseLine>
         <TouchPhraseLine>
-          <AttunedPhraseIntro visible={show(2)} />
+          <AttunedPhraseIntro visible={showLine(2)} />
         </TouchPhraseLine>
         <TouchPhraseLine>
           <PsychologyPhraseIntro
-            visible={show(3)}
-            highlightPinned={highlightPinned}
+            visible={showLine(3)}
+            highlightPinned={stage >= 3}
           />
         </TouchPhraseLine>
         <TouchPhraseLine>
-          <ReadChunk visible={show(4)}>solutions</ReadChunk>
-          <span aria-hidden> </span>
-          <ReadChunk visible={show(5)}>for</ReadChunk>
+          <ReadChunk visible={showLine(4)}>{TOUCH_SOLUTIONS_LINE}</ReadChunk>
         </TouchPhraseLine>
-        <ComplexCarePhraseIntro visible={show(6)} playOnce={playComplex} />
+        <TouchComplexSystemsIntro
+          line5Visible={showLine(5)}
+          line6Visible={showLine(6)}
+          playOnce={playComplex}
+        />
       </h1>
     </div>
   );
 }
 
-export function HeroHeadline() {
+export function HeroHeadline({
+  landingLayout = false,
+}: {
+  /** Two-column landing hero: stack phrases so the complex line wraps in the narrow column. */
+  landingLayout?: boolean;
+} = {}) {
   const noHover = usePrefersNoHover();
+  const reducedMotion = usePrefersReducedMotion();
 
-  if (noHover === null) {
-    return <HeroHeadlineHover pending />;
+  if (reducedMotion === true) {
+    return <HeroHeadlineStatic landingLayout={landingLayout} />;
   }
 
-  if (noHover) return <HeroHeadlineTouchIntro />;
-  return <HeroHeadlineHover />;
+  if (noHover === null || reducedMotion === null) {
+    return <HeroHeadlineHover pending landingLayout={landingLayout} />;
+  }
+
+  if (noHover) return <HeroHeadlineTouchIntro landingLayout={landingLayout} />;
+  return <HeroHeadlineHover landingLayout={landingLayout} />;
 }

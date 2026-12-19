@@ -1,3 +1,9 @@
+import {
+  ensureDesktopLandingCollapsed,
+  isDesktopLandingSplitContext,
+  scrollToTopAndExpandSplit,
+} from "@/lib/home/desktopLandingSplit";
+
 /** In-page nav scroll — ~15% slower and softer than a typical ~1s smooth scroll. */
 export const NAV_SCROLL_DURATION_MS = 1150;
 
@@ -40,15 +46,20 @@ export function smoothScrollTo(
   requestAnimationFrame(frame);
 }
 
-export function scrollToSectionId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-
+function scrollElementToNavTarget(el: HTMLElement, onComplete?: () => void) {
   const pad =
     Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
     96;
   const top = el.getBoundingClientRect().top + window.scrollY - pad;
-  smoothScrollTo(top);
+  smoothScrollTo(top, NAV_SCROLL_DURATION_MS, onComplete);
+}
+
+export function scrollToSectionId(id: string) {
+  ensureDesktopLandingCollapsed(() => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    scrollElementToNavTarget(el);
+  });
 }
 
 /** Fired when a programmatic scroll to #contact begins (headline read-in runs in sync). */
@@ -59,37 +70,47 @@ export const CONTACT_SCROLL_LOCK_CLASS = "contact-scroll-lock";
 
 /** Center #contact in the viewport (panel is sized to fit below the fixed nav). */
 export function scrollContactIntoView(onComplete?: () => void) {
-  const el = document.getElementById("contact");
-  if (!el) return;
+  ensureDesktopLandingCollapsed(() => {
+    const el = document.getElementById("contact");
+    if (!el) return;
 
-  const elTop = el.getBoundingClientRect().top + window.scrollY;
-  const elHeight = el.offsetHeight;
-  const viewport = window.innerHeight;
-  let target = elTop - (viewport - elHeight) / 2;
-  const maxScroll = Math.max(
-    0,
-    document.documentElement.scrollHeight - viewport,
-  );
-  target = Math.max(0, Math.min(target, maxScroll));
+    const elTop = el.getBoundingClientRect().top + window.scrollY;
+    const elHeight = el.offsetHeight;
+    const viewport = window.innerHeight;
+    let target = elTop - (viewport - elHeight) / 2;
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - viewport,
+    );
+    target = Math.max(0, Math.min(target, maxScroll));
 
-  document.documentElement.classList.add(CONTACT_SCROLL_LOCK_CLASS);
-  window.dispatchEvent(new Event(CONTACT_SECTION_ENTER));
+    document.documentElement.classList.add(CONTACT_SCROLL_LOCK_CLASS);
+    window.dispatchEvent(new Event(CONTACT_SECTION_ENTER));
 
-  const done = () => {
-    document.documentElement.classList.remove(CONTACT_SCROLL_LOCK_CLASS);
-    onComplete?.();
-  };
+    const done = () => {
+      document.documentElement.classList.remove(CONTACT_SCROLL_LOCK_CLASS);
+      onComplete?.();
+    };
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.scrollTo(0, target);
-    done();
-    return;
-  }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo(0, target);
+      done();
+      return;
+    }
 
-  smoothScrollTo(target, NAV_SCROLL_DURATION_MS, done);
+    smoothScrollTo(target, NAV_SCROLL_DURATION_MS, done);
+  });
 }
 
 export function scrollToPageTop(event?: { preventDefault: () => void }) {
   event?.preventDefault();
+  if (
+    typeof window !== "undefined" &&
+    window.location.pathname === "/" &&
+    isDesktopLandingSplitContext()
+  ) {
+    scrollToTopAndExpandSplit();
+    return;
+  }
   smoothScrollTo(0);
 }
