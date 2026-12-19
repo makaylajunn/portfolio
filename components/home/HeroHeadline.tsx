@@ -154,11 +154,24 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
 
   return (
     <h1
-      className={`mx-auto font-primary text-h1 text-balance ${landingLayout ? "max-w-none md:text-left" : "max-w-[22ch] text-center"}`}
+      className={
+        landingLayout
+          ? "landing-hero-headline mx-0 max-w-none text-left font-primary text-landing-tagline text-pretty leading-[1.4] tracking-normal text-balance"
+          : "mx-auto max-w-[22ch] text-center font-primary text-h1 text-balance"
+      }
     >
       {headlineLead}{" "}
-      <em className="italic">{headlineItalic[0]}</em>{" "}
-      <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
+      {landingLayout ? (
+        <em className="italic">
+          {headlineItalic[0]} {headlineItalic[1]}
+        </em>
+      ) : (
+        <>
+          <em className="italic">{headlineItalic[0]}</em>{" "}
+          <em className="italic">{headlineItalic[1]}</em>
+        </>
+      )}{" "}
+      {headlineBridge}{" "}
       <strong className="font-semibold">{headlineBold}</strong>
     </h1>
   );
@@ -733,8 +746,8 @@ function HeroHeadlineHover({
   landingLayout?: boolean;
 }) {
   const narrowStacked = useHeroPhraseStacked();
-  /** Phrase line breaks (Figma rows); emoji hover stays above “attuned” on desktop landing. */
-  const phraseBreakStack = narrowStacked || landingLayout;
+  /** Phrase line breaks on narrow md−; desktop landing uses Figma inline wrap (2628:791). */
+  const phraseBreakStack = narrowStacked;
   const [attunedFaces, setAttunedFaces] = useState(false);
 
   const headlineClass = landingLayout

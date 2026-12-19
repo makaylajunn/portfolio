@@ -64,7 +64,7 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
       </div>
 
       <div
-        className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 touch:max-w-[3.5rem] touch:w-[3.5rem] sm:max-w-[6.5rem] lg:max-w-[13.75rem] ${bioTouchClass}`.trim()}
+        className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 touch:max-w-[3.5rem] touch:w-[3.5rem] sm:max-w-[6.5rem] lg:max-w-[9.75rem] ${bioTouchClass}`.trim()}
       >
         {portrait.src ? (
           <div className="relative aspect-[194/272] w-full overflow-hidden">
@@ -73,7 +73,7 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
               alt={portrait.alt}
               fill
               priority
-              sizes="(min-width: 1024px) 220px, 88px"
+              sizes="(min-width: 1024px) 156px, 88px"
               className="object-contain object-top"
             />
           </div>

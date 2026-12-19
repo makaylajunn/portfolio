@@ -1445,16 +1445,26 @@ body:has(dialog[open]) {
 
 @media (hover: hover) and (min-width: 64rem) {
   .landing-hero-grid {
-    grid-template-columns: minmax(0, 13.75rem) minmax(0, 1fr);
+    /* Figma 2618:17565 — tagline row (2628:791) + subtext row (2628:792), 60px between */
+    grid-template-columns: minmax(0, 9.75rem) minmax(0, 1fr);
     grid-template-areas:
       "portrait headline"
       "bio bio";
     gap: 2.5rem 2.5rem;
-    row-gap: 3.5rem;
+    row-gap: 3.75rem;
+    padding-left: 1rem;
   }
 
   .landing-hero-portrait-slot {
-    max-width: 13.75rem;
+    max-width: 9.75rem;
+  }
+
+  .landing-hero-headline-slot .landing-hero-headline {
+    max-width: 48.3125rem;
+  }
+
+  .landing-hero-bio-row .landing-hero-bio--pointer {
+    max-width: 51.75rem;
   }
 
   .landing-hero-bio-row {
@@ -1635,7 +1645,7 @@ body:has(dialog[open]) {
 /* Short viewports: shrink portrait so bio stays inside one screen (hero QA @ 900px). */
 @media (max-height: 56.25rem) and (hover: hover) and (min-width: 64rem) {
   main.home-landing .landing-hero-portrait-slot {
-    max-width: 11rem;
+    max-width: 8.25rem;
   }
 }
 
