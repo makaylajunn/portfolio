@@ -1544,7 +1544,8 @@ body:has(dialog[open]) {
   }
 }
 
-.landing-hero-headline .hero-complex {
+/* Narrow stacked hover only — landing line 3 keeps one nowrap line (see lg block). */
+.landing-hero-headline .hero-hover-phrase .hero-complex {
   white-space: normal;
 }
 
@@ -1678,6 +1679,10 @@ body:has(dialog[open]) {
   /* Desktop landing tagline: exactly three lines (Figma 2628:791). */
   .landing-hero-headline .hero-landing-tagline-line {
     display: block;
+    white-space: nowrap;
+  }
+
+  .landing-hero-headline .hero-landing-tagline-line .hero-complex {
     white-space: nowrap;
   }
 }

@@ -156,7 +156,7 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
     <h1
       className={
         landingLayout
-          ? "landing-hero-headline mx-0 max-w-none text-left font-primary lg:text-landing-tagline text-pretty lg:leading-[1.4] tracking-normal text-balance"
+          ? "landing-hero-headline mx-0 max-w-none text-left font-primary lg:text-landing-tagline text-pretty lg:leading-[1.4] tracking-normal"
           : "mx-auto max-w-[22ch] text-center font-primary text-h1 text-balance"
       }
     >
@@ -170,7 +170,9 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
             <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
           </LandingDesktopTaglineLine>
           <LandingDesktopTaglineLine>
-            <strong className="font-semibold">{headlineBold}</strong>
+            <strong className="font-semibold whitespace-nowrap">
+              {headlineBold}
+            </strong>
           </LandingDesktopTaglineLine>
         </>
       ) : (
@@ -767,7 +769,7 @@ function HeroHeadlineHover({
   const [attunedFaces, setAttunedFaces] = useState(false);
 
   const headlineClass = landingLayout
-    ? `landing-hero-headline mx-0 max-w-none font-primary lg:text-landing-tagline text-pretty lg:leading-[1.4] tracking-normal md:text-balance hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`
+    ? `landing-hero-headline mx-0 max-w-none font-primary lg:text-landing-tagline text-pretty lg:leading-[1.4] tracking-normal hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`
     : `landing-hero-headline ${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`;
 
   if (landingLayout) {
