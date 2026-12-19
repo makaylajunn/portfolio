@@ -1567,7 +1567,7 @@ body:has(dialog[open]) {
   }
 }
 
-/* Touch: natural scroll — no full-viewport hero snap (desktop snap stays hover+48rem). */
+/* Touch: natural scroll — no full-viewport hero snap. */
 @media (hover: none) {
   @supports (scroll-snap-type: y) {
     html:has(main.home-landing) {
@@ -1591,32 +1591,23 @@ body:has(dialog[open]) {
   }
 }
 
-/* Desktop: hero fills first screen (Figma V.02 load); scroll rides column up (2618:17563). */
+/* Desktop landing: continuous scroll (Figma 2618:17563) — no section snap. */
 @media (hover: hover) and (min-width: 48rem) {
-  @supports (scroll-snap-type: y) {
-    html:has(main.home-landing) {
-      scroll-snap-type: y proximity;
-      scroll-behavior: smooth;
-      scroll-padding-top: 0;
-      overscroll-behavior-y: none;
-    }
+  html:has(main.home-landing) {
+    scroll-snap-type: none;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
 
-    main.home-landing .home-hero-viewport {
-      scroll-snap-align: start;
-      scroll-snap-stop: normal;
-    }
+  main.home-landing .home-hero-viewport,
+  main.home-landing .home-work-viewport,
+  main.home-landing .home-landing-work-divider {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
 
-    main.home-landing .home-work-viewport {
-      scroll-snap-align: none;
-      scroll-snap-stop: normal;
-    }
-
-    /* Settle state: hero + work visible (divider under nav), not work-only full screen. */
-    main.home-landing .home-landing-work-divider {
-      scroll-snap-align: start;
-      scroll-snap-stop: normal;
-      scroll-margin-top: 5rem;
-    }
+  main.home-landing #work {
+    scroll-margin-top: 5rem;
   }
 
   main.home-landing .home-landing-snaps {
@@ -1654,8 +1645,9 @@ body:has(dialog[open]) {
     margin-block: auto;
   }
 
+  /* Figma 2645:159 — 96px between hero block and page divider after scroll. */
   main.home-landing .home-work-handoff {
-    padding-top: 0;
+    padding-top: 6rem;
   }
 
   main.home-landing .home-landing-work-divider {
