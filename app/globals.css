@@ -1314,8 +1314,8 @@ body:has(dialog[open]) {
     height: auto;
     max-height: none;
     box-sizing: border-box;
-    /* Fixed nav: pt-4 + pill (~2.75rem) + breathing room below pill. */
-    padding-top: calc(env(safe-area-inset-top, 0px) + 4.75rem);
+    /* ≥160px from viewport top to hero copy (clears floating nav + breathing room). */
+    padding-top: calc(env(safe-area-inset-top, 0px) + 10rem);
     padding-bottom: 1.25rem;
     scroll-snap-align: none;
   }

@@ -15,9 +15,11 @@ import happySvg from "./happy.svg";
 import nervousSvg from "./nervous.svg";
 import sadSvg from "./sad.svg";
 
-/** Touch / reduced-motion tagline: one centered phrase per line. */
-const TOUCH_TAGLINE_SOLUTIONS_LINE = "solutions for complex,";
-const TOUCH_TAGLINE_TRUST_LINE = "trust-driven systems.";
+/** Touch / reduced-motion tagline: one centered phrase per line (6 steps). */
+const TOUCH_ATTUNED_LINE = "emotionally-attuned,";
+const TOUCH_SOLUTIONS_LINE = "solutions for";
+const TOUCH_COMPLEX_TRUST_LINE = "complex, trust-driven";
+const TOUCH_SYSTEMS_LINE = "systems.";
 
 type HeroEmotion = "happy" | "nervous" | "sad";
 
@@ -139,14 +141,17 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
       >
         <span className="block whitespace-nowrap">{headlineLead}</span>
         <span className="block whitespace-nowrap">
-          <em className="italic">{headlineItalic[0]}</em>
+          <em className="italic">{TOUCH_ATTUNED_LINE}</em>
         </span>
         <span className="block whitespace-nowrap">
           <em className="italic">{headlineItalic[1]}</em>
         </span>
-        <span className="block whitespace-nowrap">{TOUCH_TAGLINE_SOLUTIONS_LINE}</span>
+        <span className="block whitespace-nowrap">{TOUCH_SOLUTIONS_LINE}</span>
         <span className="block whitespace-nowrap">
-          <strong className="font-semibold">{TOUCH_TAGLINE_TRUST_LINE}</strong>
+          <strong className="font-semibold">{TOUCH_COMPLEX_TRUST_LINE}</strong>
+        </span>
+        <span className="block whitespace-nowrap">
+          <strong className="font-semibold">{TOUCH_SYSTEMS_LINE}</strong>
         </span>
       </h1>
     );
@@ -391,7 +396,7 @@ function AttunedPhraseHover({
 function AttunedPhraseIntro({ visible }: { visible: boolean }) {
   return (
     <ReadChunk visible={visible}>
-      <em className="mx-0.5 italic">emotionally attuned,</em>
+      <em className="mx-0.5 italic">{TOUCH_ATTUNED_LINE}</em>
     </ReadChunk>
   );
 }
@@ -534,6 +539,7 @@ const COMPLEX_CARE_TEXT = "complex, trust-driven systems.";
 const COMPLEX_CARE_LINE_A = "complex, trust-driven";
 const COMPLEX_CARE_LINE_B = "systems.";
 const COMPLEX_CARE_B_START = COMPLEX_CARE_TEXT.indexOf(COMPLEX_CARE_LINE_B);
+const TOUCH_SYSTEMS_JUMP_OFFSET = COMPLEX_CARE_B_START;
 
 function ComplexCareJumpLetters({
   text,
@@ -681,6 +687,18 @@ function ComplexCarePhraseHover({
   );
 }
 
+function TouchComplexTrustIntro({ visible }: { visible: boolean }) {
+  return (
+    <TouchPhraseLine>
+      <ReadChunk visible={visible}>
+        <strong className="hero-complex relative inline-block font-semibold">
+          {TOUCH_COMPLEX_TRUST_LINE}
+        </strong>
+      </ReadChunk>
+    </TouchPhraseLine>
+  );
+}
+
 function ComplexCarePhraseIntro({
   visible,
   playOnce,
@@ -704,7 +722,10 @@ function ComplexCarePhraseIntro({
       <ReadChunk visible={visible}>
         <strong className={strongClass}>
           {shine}
-          <ComplexCareJumpLetters text={TOUCH_TAGLINE_TRUST_LINE} indexOffset={0} />
+          <ComplexCareJumpLetters
+            text={TOUCH_SYSTEMS_LINE}
+            indexOffset={TOUCH_SYSTEMS_JUMP_OFFSET}
+          />
         </strong>
       </ReadChunk>
     </TouchPhraseLine>
@@ -842,7 +863,7 @@ function HeroHeadlineTouchIntro({
 }: {
   landingLayout?: boolean;
 }) {
-  /** 1–5: one full tagline line per stage. */
+  /** 1–6: one full tagline line per stage. */
   const [stage, setStage] = useState(0);
   const [emojiPinned, setEmojiPinned] = useState(false);
   const [playComplex, setPlayComplex] = useState(false);
@@ -866,7 +887,7 @@ function HeroHeadlineTouchIntro({
     if (skipIntro) {
       schedule(0, () => {
         setIntroStarted(true);
-        setStage(5);
+        setStage(6);
         setEmojiPinned(true);
         setPlayComplex(true);
       });
@@ -897,15 +918,19 @@ function HeroHeadlineTouchIntro({
     schedule(t, () => setStage(4));
     t += INTRO_STEP_MS;
     schedule(t, () => setStage(5));
+    t += INTRO_STEP_MS;
+    schedule(t, () => {
+      setStage(6);
+      setPlayComplex(true);
+    });
     t += READ_FADE_MS;
-    schedule(t, () => setPlayComplex(true));
     t += COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS;
     schedule(t, () => dispatchHeroTouchIntroComplete());
 
     return () => timers.forEach(clearTimeout);
   }, []);
 
-  const showLine = (line: 1 | 2 | 3 | 4 | 5) => stage >= line;
+  const showLine = (line: 1 | 2 | 3 | 4 | 5 | 6) => stage >= line;
 
   return (
     <div
@@ -930,9 +955,10 @@ function HeroHeadlineTouchIntro({
           />
         </TouchPhraseLine>
         <TouchPhraseLine>
-          <ReadChunk visible={showLine(4)}>{TOUCH_TAGLINE_SOLUTIONS_LINE}</ReadChunk>
+          <ReadChunk visible={showLine(4)}>{TOUCH_SOLUTIONS_LINE}</ReadChunk>
         </TouchPhraseLine>
-        <ComplexCarePhraseIntro visible={showLine(5)} playOnce={playComplex} />
+        <TouchComplexTrustIntro visible={showLine(5)} />
+        <ComplexCarePhraseIntro visible={showLine(6)} playOnce={playComplex} />
       </h1>
     </div>
   );
