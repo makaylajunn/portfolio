@@ -147,7 +147,7 @@ export function WorkProjectCard({ project, className = "" }: WorkProjectCardProp
       </div>
 
       <div className="work-project-card__media lg:col-span-2">
-        <Media framed image={project.media} sizes="(min-width: 1200px) 1120px, 100vw" />
+        <Media framed image={project.media} sizes="(min-width: 62.5rem) 62.5rem, 100vw" />
       </div>
 
       <div className="work-project-card__outcome space-y-3 lg:col-span-2">

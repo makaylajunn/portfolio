@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ContactFooter } from "@/components/ContactFooter";
 import { PETALTIMER } from "@/lib/fun/petaltimer";
+import { CONTAINER } from "@/components/case-study/shared";
 import { LandingHero } from "@/components/home/LandingHero";
 import { LandingWorkSection } from "@/components/home/LandingWorkSection";
 import { usePageEnterReplay } from "@/lib/pageEnterReplay";
@@ -71,11 +72,10 @@ function FunMascotCover({
 
 /* ==========================================================================
    GRID
-   12 columns · 24px gutters · 1200px max · 8px baseline.
+   12 columns · 24px gutters · 1000px max rail · 8px baseline.
    Every spacing value below is a multiple of 8. Press "G" to see the grid.
    ========================================================================== */
 
-const CONTAINER = "mx-auto w-full max-w-[1200px] px-6 md:px-10";
 const MONO_LABEL =
   "font-mono text-label uppercase text-ink-muted";
 

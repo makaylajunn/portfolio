@@ -111,7 +111,7 @@ Rules:
 ## 5. Spacing, grid, radius, elevation
 
 - Base unit is 4px. Layout spacing is a multiple of 8px.
-- Grid: 4 columns on mobile, 8 on tablet, 12 on desktop. Gutters are 16px on mobile and 24px on desktop. The container maxes out at 1200px (nav is 1120px). Page padding is `px-6 md:px-10`.
+- Grid: 4 columns on mobile, 8 on tablet, 12 on desktop. Gutters are 16px on mobile and 24px on desktop. The **content rail** maxes out at **1000px** (`--max-width-layout-landing` / `62.5rem`; utility `max-w-layout-landing`). Use `CONTAINER` from `components/case-study/shared.tsx` (`px-6 md:px-10`) on all pages. Nav pill uses the same max width. Full-bleed backgrounds may extend wider; text and media columns stay inside the rail.
 - Tailwind v4 default breakpoints: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536. Design for 360, 768, 1024, and 1440. Do not add device-specific breakpoints.
 - Radius scale: `rounded-control` 12px (small controls, nested images), `rounded-image` 22px (image inside a card), `rounded-card` 32px (cards, framed images), `rounded-panel` 40px (large panels), `rounded-full` for pills.
 - Elevation tokens: `shadow-card`, `shadow-card-hover`, `shadow-glass` (frosted bars), `shadow-pill` (nav pill hover and active), `shadow-dialog` (modal). Do not add another without a reason.

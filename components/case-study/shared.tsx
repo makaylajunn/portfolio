@@ -2,11 +2,15 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import type { ImageSpec, Ratio } from "@/lib/case-studies/types";
 
-/* Same tokens as the home page, so the two feel like one site. */
-export const CONTAINER = "mx-auto w-full max-w-[1200px] px-6 md:px-10";
-/** Hero + work on `/`; capped at `--max-width-layout-landing` (1000px) in globals.css. */
-export const LANDING_CONTAINER =
+/* Site content rail: `--max-width-layout-landing` (62.5rem / 1000px) in globals.css. */
+export const CONTAINER =
   "mx-auto w-full max-w-layout-landing px-6 md:px-10";
+/** Alias for landing sections (same rail as about, work, case studies). */
+export const LANDING_CONTAINER = CONTAINER;
+
+/** `next/image` sizes for full-rail media inside CONTAINER. */
+export const CONTAINER_IMAGE_SIZES =
+  "(min-width: 62.5rem) 62.5rem, 100vw";
 export const MONO_LABEL =
   "font-mono text-label uppercase text-ink-muted";
 
@@ -82,7 +86,7 @@ export function ratioClass(ratio: Ratio = "16/10") {
 export function ImageSlot({
   image,
   tone = "from-[#e6e3de] to-[#d6d2cb]",
-  sizes = "(min-width: 1200px) 1120px, 100vw",
+  sizes = CONTAINER_IMAGE_SIZES,
   priority = false,
   side,
 }: {
