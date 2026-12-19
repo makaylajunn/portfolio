@@ -1053,8 +1053,26 @@ body:has(dialog[open]) {
     pointer-events: none;
   }
 
-  .nav-pill-scene:not(.nav-pill-scene--active):active {
-    background-color: rgb(255 255 255 / 0.72);
+  /*
+   * Inactive circles: one stable fill. iOS can keep :active/:focus on the
+   * previous pill after a tap — do not brighten on :active or ghost squares linger.
+   */
+  .nav-pill-scene:not(.nav-pill-scene--active) {
+    background-color: rgb(255 255 255 / 0.5) !important;
+    box-shadow: none !important;
+    clip-path: none;
+    -webkit-clip-path: none;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible, :focus-within) {
+    background-color: rgb(255 255 255 / 0.5) !important;
+    outline: none;
+    box-shadow: none !important;
+  }
+
+  .nav-pill-scene:not(.nav-pill-scene--active)::before,
+  .nav-pill-scene:not(.nav-pill-scene--active)::after {
+    transform: scale(1.05);
   }
 
   /* Active: capsule + label + scene mesh (contained) */
@@ -1249,7 +1267,7 @@ body:has(dialog[open]) {
   max-width: 100%;
 }
 
-/* Touch / no-hover: centered cluster; tagline intro → portrait+tagline row + bio. */
+/* Touch / no-hover: centered tagline → row of portrait + subtext (not beside tagline). */
 @media (hover: none) {
   main.home-landing .home-hero-viewport {
     justify-content: center;
@@ -1271,27 +1289,27 @@ body:has(dialog[open]) {
   .landing-hero-grid {
     align-content: center;
     justify-items: stretch;
-    gap: 0.75rem 0.625rem;
+    gap: 1rem 0.75rem;
     padding-block: 0;
     width: min(100%, 21.5rem);
     margin-inline: auto;
-    grid-template-columns: minmax(0, 2.625rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 3.5rem) minmax(0, 1fr);
     grid-template-areas:
-      "portrait headline"
-      "bio bio";
+      "headline headline"
+      "portrait bio";
   }
 
-  /* Tagline-only intro: full-width centered headline */
+  /* Tagline-only intro: full-width centered headline; hide portrait + subtext until step 1 */
   .landing-hero-grid:has(.landing-hero-portrait-slot.home-touch-fade--wait) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "headline"
-      "bio";
+    grid-template-areas: "headline";
     width: min(100%, 20rem);
   }
 
   .landing-hero-grid:has(.landing-hero-portrait-slot.home-touch-fade--wait)
-    .landing-hero-portrait-slot {
+    .landing-hero-portrait-slot,
+  .landing-hero-grid:has(.landing-hero-portrait-slot.home-touch-fade--wait)
+    .landing-hero-bio-slot {
     display: none;
   }
 
@@ -1318,14 +1336,14 @@ body:has(dialog[open]) {
   }
 
   .landing-hero-portrait-slot {
-    max-width: 2.625rem;
-    width: 2.625rem;
-    align-self: center;
-    justify-self: center;
+    max-width: 3.5rem;
+    width: 3.5rem;
+    align-self: start;
+    justify-self: start;
   }
 
   .landing-hero-portrait-slot > div {
-    max-height: 4.25rem;
+    max-height: 5rem;
     width: 100%;
     aspect-ratio: 194 / 272;
     height: auto;
@@ -1351,9 +1369,11 @@ body:has(dialog[open]) {
   }
 
   .landing-hero-bio-slot {
-    justify-self: center;
-    width: min(100%, 18.5rem);
-    text-align: center;
+    justify-self: stretch;
+    align-self: center;
+    width: auto;
+    min-width: 0;
+    text-align: left;
   }
 
   .landing-hero-bio-slot .hero-subtext-touch {
@@ -1364,7 +1384,7 @@ body:has(dialog[open]) {
     );
     line-height: 1.4;
     color: var(--color-landing-bio);
-    text-align: center;
+    text-align: left;
     text-wrap: pretty;
   }
 

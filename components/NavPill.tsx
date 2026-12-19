@@ -35,6 +35,16 @@ function setPillPointer(el: HTMLElement, clientX: number, clientY: number) {
   el.style.setProperty("--pill-y", String(y));
 }
 
+/** Drop touch focus on every pill so the previous selection does not keep :focus/:active paint. */
+export function blurPrimaryNavPills() {
+  if (typeof document === "undefined") return;
+  document
+    .querySelectorAll('header nav[aria-label="Primary"] .nav-pill-scene')
+    .forEach((node) => {
+      if (node instanceof HTMLElement) node.blur();
+    });
+}
+
 function pillPointerHandlers() {
   return {
     onPointerEnter: (e: PointerEvent<HTMLElement>) => {
@@ -51,10 +61,7 @@ function pillPointerHandlers() {
     /** iOS keeps :focus-visible on taps — drop focus so no outer ring persists. */
     onPointerUp: (e: PointerEvent<HTMLElement>) => {
       if (e.pointerType !== "touch") return;
-      const el = e.currentTarget;
-      requestAnimationFrame(() => {
-        el.blur();
-      });
+      requestAnimationFrame(() => blurPrimaryNavPills());
     },
   };
 }

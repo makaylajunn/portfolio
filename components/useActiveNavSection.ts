@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { NavPillScene } from "@/components/NavPill";
+import { blurPrimaryNavPills, type NavPillScene } from "@/components/NavPill";
 import { NAV_SCROLL_LOCK_MS } from "@/lib/smoothScroll";
 
 function sceneFromHash(hash: string): NavPillScene | null {
@@ -24,7 +24,9 @@ export function useActiveNavSection(onHome: boolean, onAbout: boolean) {
 
   const selectScene = useCallback((next: NavPillScene) => {
     navClickLock.current = Date.now();
+    blurPrimaryNavPills();
     setClickedScene(next);
+    requestAnimationFrame(() => blurPrimaryNavPills());
   }, []);
 
   const scene: NavPillScene | null = onAbout
@@ -48,6 +50,11 @@ export function useActiveNavSection(onHome: boolean, onAbout: boolean) {
     window.addEventListener("hashchange", syncFromHash);
     return () => window.removeEventListener("hashchange", syncFromHash);
   }, [onHome]);
+
+  useEffect(() => {
+    blurPrimaryNavPills();
+    requestAnimationFrame(() => blurPrimaryNavPills());
+  }, [clickedScene]);
 
   useEffect(() => {
     const trackScroll = onHome || (onAbout && clickedScene !== null);
