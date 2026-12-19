@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 /** Keep in sync with `.home-touch-fade--in` transition in globals.css */
 export const TOUCH_BLOCK_FADE_MS = 1150;
 
-/** 0 = tagline only; 1 = subtext; 2 = the rest of the page */
+/** 0 = tagline intro only; 1 = portrait + subtext; 2 = work and below */
 export type TouchLandingStep = 0 | 1 | 2;
 
 function touchBlockClass(
@@ -28,7 +28,7 @@ function skipTouchLandingSequence() {
   return window.location.hash.replace(/^#/, "") !== "";
 }
 
-/** Touch landing: tagline intro → subtext fade → the rest of the page. */
+/** Touch landing: tagline intro → portrait + subtext fade → the rest of the page. */
 export function useTouchLandingSequence() {
   const noHover = usePrefersNoHover();
   const [step, setStep] = useState(0);

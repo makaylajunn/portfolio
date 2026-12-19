@@ -49,6 +49,7 @@ function HeroBioSubtext({ touchClass }: { touchClass: string }) {
   );
 }
 
+/** Step 1 touch fade — portrait + subtext reveal together after tagline intro. */
 export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) {
   const { portrait } = LANDING_HERO;
   const desktopPointer = useLandingHeroDesktopPointer();
@@ -62,7 +63,9 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
         <HeroHeadline landingLayout={desktopPointer} />
       </div>
 
-      <div className="home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 sm:max-w-[6.5rem]">
+      <div
+        className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 sm:max-w-[6.5rem] ${bioTouchClass}`.trim()}
+      >
         {portrait.src ? (
           <div className="relative aspect-[194/272] w-full overflow-hidden">
             <Image
