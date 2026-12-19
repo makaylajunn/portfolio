@@ -41,7 +41,7 @@
   --text-h1: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
   --text-h1--line-height: 1.12;
   --text-h1--letter-spacing: -0.01em;
-  /* Figma landing hero tagline (node 2618:17566) — 52px Lora / 1.4 within 1000px rail */
+  /* Figma landing hero tagline row 2628:791 → text 2618:17566 — 52px Lora / 1.4 (desktop lg+ pointer only) */
   --text-landing-tagline: 3.25rem;
   --text-landing-tagline--line-height: 1.4;
   --text-landing-tagline--letter-spacing: 0;
@@ -1272,11 +1272,24 @@ body:has(dialog[open]) {
   main.home-landing .home-hero-viewport {
     justify-content: flex-start;
     align-items: stretch;
-    min-height: 100dvh;
+    /* Content-height hero: work follows in document flow (no full-viewport gap). */
+    min-height: auto;
+    height: auto;
     max-height: none;
     box-sizing: border-box;
-    padding-top: 4.25rem;
-    padding-bottom: 1.5rem;
+    /* Fixed nav: pt-4 + pill (~2.75rem) + breathing room below pill. */
+    padding-top: calc(env(safe-area-inset-top, 0px) + 4.75rem);
+    padding-bottom: 1.25rem;
+    scroll-snap-align: none;
+  }
+
+  main.home-landing .home-work-viewport {
+    scroll-snap-align: none;
+    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+  }
+
+  main.home-landing .home-work-handoff {
+    padding-top: 2rem;
   }
 
   main.home-landing .home-hero-viewport > .landing-hero {
@@ -1493,6 +1506,12 @@ body:has(dialog[open]) {
     width: 9.64375rem;
     align-self: center;
   }
+
+  .landing-hero-headline .hero-hover-stack {
+    font-size: var(--text-landing-tagline);
+    line-height: var(--text-landing-tagline--line-height);
+    letter-spacing: var(--text-landing-tagline--letter-spacing);
+  }
 }
 
 @media not ((hover: none)) {
@@ -1542,6 +1561,30 @@ body:has(dialog[open]) {
     scroll-snap-align: start;
     scroll-snap-stop: normal;
     box-sizing: border-box;
+  }
+}
+
+/* Touch: natural scroll — no full-viewport hero snap (desktop snap stays hover+48rem). */
+@media (hover: none) {
+  @supports (scroll-snap-type: y) {
+    html:has(main.home-landing) {
+      scroll-snap-type: none;
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+    }
+
+    main.home-landing .home-hero-viewport {
+      height: auto;
+      min-height: auto;
+      max-height: none;
+      scroll-snap-align: none;
+      scroll-snap-stop: normal;
+    }
+
+    main.home-landing .home-work-viewport {
+      scroll-snap-align: none;
+      scroll-snap-stop: normal;
+      min-height: auto;
+    }
   }
 }
 
@@ -1607,12 +1650,6 @@ body:has(dialog[open]) {
 
   main.home-landing .home-work-label {
     margin-top: 1rem;
-  }
-
-  .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
-    font-size: var(--text-landing-tagline);
-    line-height: var(--text-landing-tagline--line-height);
-    letter-spacing: var(--text-landing-tagline--letter-spacing);
   }
 
   .landing-hero-bio-slot :is(.hero-subtext-hover, .hero-subtext-touch, .landing-hero-bio--pointer) {

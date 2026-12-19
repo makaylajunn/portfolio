@@ -156,7 +156,7 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
     <h1
       className={
         landingLayout
-          ? "landing-hero-headline mx-0 max-w-none text-left font-primary text-landing-tagline text-pretty leading-[1.4] tracking-normal text-balance"
+          ? "landing-hero-headline mx-0 max-w-none text-left font-primary lg:text-landing-tagline text-pretty lg:leading-[1.4] tracking-normal text-balance"
           : "mx-auto max-w-[22ch] text-center font-primary text-h1 text-balance"
       }
     >
@@ -767,7 +767,7 @@ function HeroHeadlineHover({
   const [attunedFaces, setAttunedFaces] = useState(false);
 
   const headlineClass = landingLayout
-    ? `landing-hero-headline mx-0 max-w-none font-primary text-landing-tagline text-pretty leading-[1.4] tracking-normal md:text-balance hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`
+    ? `landing-hero-headline mx-0 max-w-none font-primary lg:text-landing-tagline text-pretty lg:leading-[1.4] tracking-normal md:text-balance hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`
     : `landing-hero-headline ${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`;
 
   if (landingLayout) {
