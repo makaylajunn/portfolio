@@ -1621,6 +1621,12 @@ body:has(dialog[open]) {
   .landing-hero-headline .hero-attuned-emoji-cluster {
     bottom: calc(100% + 0.85rem);
   }
+
+  /* Desktop landing tagline: exactly three lines (Figma 2628:791). */
+  .landing-hero-headline .hero-landing-tagline-line {
+    display: block;
+    white-space: nowrap;
+  }
 }
 
 .home-landing-work-divider {

@@ -160,19 +160,27 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
           : "mx-auto max-w-[22ch] text-center font-primary text-h1 text-balance"
       }
     >
-      {headlineLead}{" "}
       {landingLayout ? (
-        <em className="italic">
-          {headlineItalic[0]} {headlineItalic[1]}
-        </em>
+        <>
+          <LandingDesktopTaglineLine>
+            {headlineLead}{" "}
+            <em className="italic">{headlineItalic[0]}</em>
+          </LandingDesktopTaglineLine>
+          <LandingDesktopTaglineLine>
+            <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
+          </LandingDesktopTaglineLine>
+          <LandingDesktopTaglineLine>
+            <strong className="font-semibold">{headlineBold}</strong>
+          </LandingDesktopTaglineLine>
+        </>
       ) : (
         <>
+          {headlineLead}{" "}
           <em className="italic">{headlineItalic[0]}</em>{" "}
-          <em className="italic">{headlineItalic[1]}</em>
+          <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
+          <strong className="font-semibold">{headlineBold}</strong>
         </>
-      )}{" "}
-      {headlineBridge}{" "}
-      <strong className="font-semibold">{headlineBold}</strong>
+      )}
     </h1>
   );
 }
@@ -704,6 +712,15 @@ function ComplexCarePhraseIntro({
 const h1Class =
   "mx-auto max-w-[920px] font-primary text-h1 leading-[1.32] text-pretty md:text-balance md:leading-[1.38]";
 
+/** Desktop landing hero (pointer): fixed three-line tagline — see landing-spec. */
+function LandingDesktopTaglineLine({ children }: { children: ReactNode }) {
+  return (
+    <span className="hero-landing-tagline-line block w-full max-w-full">
+      {children}
+    </span>
+  );
+}
+
 /** One tagline phrase. Below `md` these stack and never break internally. */
 function HoverPhrase({
   children,
@@ -746,13 +763,35 @@ function HeroHeadlineHover({
   landingLayout?: boolean;
 }) {
   const narrowStacked = useHeroPhraseStacked();
-  /** Phrase line breaks on narrow md−; desktop landing uses Figma inline wrap (2628:791). */
   const phraseBreakStack = narrowStacked;
   const [attunedFaces, setAttunedFaces] = useState(false);
 
   const headlineClass = landingLayout
     ? `landing-hero-headline mx-0 max-w-none font-primary text-landing-tagline text-pretty leading-[1.4] tracking-normal md:text-balance hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`
     : `landing-hero-headline ${h1Class} hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`;
+
+  if (landingLayout) {
+    return (
+      <h1 className={headlineClass}>
+        <LandingDesktopTaglineLine>
+          <ReadChunk index={0} reading={false}>
+            I design{" "}
+          </ReadChunk>
+          <AttunedPhraseHover index={1} reading={false} stacked={false} />
+        </LandingDesktopTaglineLine>
+        <LandingDesktopTaglineLine>
+          <PsychologyPhraseHover index={2} reading={false} />
+          <ReadChunk index={3} reading={false}>
+            {" "}
+            solutions for{" "}
+          </ReadChunk>
+        </LandingDesktopTaglineLine>
+        <LandingDesktopTaglineLine>
+          <ComplexCarePhraseHover index={4} reading={false} />
+        </LandingDesktopTaglineLine>
+      </h1>
+    );
+  }
 
   return (
     <h1 className={headlineClass}>
