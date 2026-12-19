@@ -54,7 +54,7 @@ function HeroEmotionIcon({
       alt=""
       aria-hidden
       draggable={false}
-      className={`block shrink-0 object-contain drop-shadow-sm ${className}`}
+      className={`block shrink-0 object-contain ${className}`}
     />
   );
 }
@@ -260,7 +260,7 @@ function EmojiPop({
   return (
     <span
       ref={ref}
-      className={`hero-emoji-pop relative inline-block drop-shadow-sm ${
+      className={`hero-emoji-pop relative inline-block ${
         play ? "hero-emoji-pop--shown hero-emoji-pop--anim" : ""
       } ${className}`}
       style={{ "--pop-i": popI } as CSSProperties}
@@ -286,7 +286,7 @@ function AttunedPhraseHover({
   const exitDone = useRef(0);
 
   const popWrap = (extra: string) =>
-    `hero-emoji-pop relative drop-shadow-sm hero-emoji-pop--shown ${
+    `hero-emoji-pop relative hero-emoji-pop--shown ${
       phase === "out" ? "hero-emoji-pop--exit" : "hero-emoji-pop--anim"
     } ${extra}`;
 
