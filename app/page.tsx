@@ -548,7 +548,8 @@ export default function Home() {
       <main
         ref={mainRef}
         id="top"
-        className="home-landing home-landing--hero-lock page-enter"
+        className="home-landing page-enter"
+        data-scene="intro"
       >
         <div className="home-landing-snaps">
           <div className="home-hero-viewport flex flex-col border-b border-ink/10">
