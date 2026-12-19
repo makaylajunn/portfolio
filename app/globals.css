@@ -1591,11 +1591,11 @@ body:has(dialog[open]) {
   }
 }
 
-/* Desktop: Florian-style — hero only on first screen, one-step snap to work handoff. */
+/* Desktop: hero fills first screen (Figma V.02 load); scroll rides column up (2618:17563). */
 @media (hover: hover) and (min-width: 48rem) {
   @supports (scroll-snap-type: y) {
     html:has(main.home-landing) {
-      scroll-snap-type: y mandatory;
+      scroll-snap-type: y proximity;
       scroll-behavior: smooth;
       scroll-padding-top: 0;
       overscroll-behavior-y: none;
@@ -1603,14 +1603,19 @@ body:has(dialog[open]) {
 
     main.home-landing .home-hero-viewport {
       scroll-snap-align: start;
-      scroll-snap-stop: always;
+      scroll-snap-stop: normal;
     }
 
     main.home-landing .home-work-viewport {
+      scroll-snap-align: none;
+      scroll-snap-stop: normal;
+    }
+
+    /* Settle state: hero + work visible (divider under nav), not work-only full screen. */
+    main.home-landing .home-landing-work-divider {
       scroll-snap-align: start;
-      scroll-snap-stop: always;
+      scroll-snap-stop: normal;
       scroll-margin-top: 5rem;
-      min-height: 100svh;
     }
   }
 
@@ -1626,10 +1631,10 @@ body:has(dialog[open]) {
   }
 
   main.home-landing .home-hero-viewport {
-    /* 100dvh includes chrome; can peek work below fold — svh matches visible viewport. */
-    height: 100svh;
-    max-height: 100svh;
+    /* Min-height locks first paint to hero-only; height:auto lets the column scroll up together. */
     min-height: 100svh;
+    height: auto;
+    max-height: none;
     overflow: clip;
     justify-content: center;
     align-items: stretch;
