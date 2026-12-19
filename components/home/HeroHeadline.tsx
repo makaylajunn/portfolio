@@ -76,6 +76,8 @@ const TOUCH_EMOJI_POP_MS = 576;
 const PSYCH_AFTER_ATTUNED_MS = TOUCH_EMOJI_POP_MS + touchMs(80);
 const TOUCH_MARKER_DRAW_MS = touchMs(920);
 const COMPLEX_INTRO_MS = touchMs(1200);
+/** Portrait is visible before the six-line tagline intro begins. */
+const PORTRAIT_LEAD_MS = touchMs(520);
 
 let heroTouchIntroComplete = false;
 
@@ -696,8 +698,8 @@ function TouchComplexSystemsIntro({
   line6Visible: boolean;
   playOnce: boolean;
 }) {
-  const { strongClass } = useComplexCareIntroPhase(playOnce, line6Visible);
-  const animating = playOnce && line6Visible;
+  const { strongClass } = useComplexCareIntroPhase(playOnce, line5Visible);
+  const animating = playOnce && line5Visible;
   const strongIdle = "hero-complex relative inline-block font-semibold";
 
   const shine = (
@@ -913,7 +915,7 @@ function HeroHeadlineTouchIntro({
 
     const afterLine3Ms = Math.max(INTRO_STEP_MS, TOUCH_MARKER_DRAW_MS);
 
-    let t = 0;
+    let t = PORTRAIT_LEAD_MS;
     schedule(t, () => {
       setIntroStarted(true);
       setStage(1);
@@ -928,12 +930,12 @@ function HeroHeadlineTouchIntro({
     t += afterLine3Ms;
     schedule(t, () => setStage(4));
     t += INTRO_STEP_MS;
-    schedule(t, () => setStage(5));
-    t += INTRO_STEP_MS;
     schedule(t, () => {
-      setStage(6);
+      setStage(5);
       setPlayComplex(true);
     });
+    t += INTRO_STEP_MS;
+    schedule(t, () => setStage(6));
     t += READ_FADE_MS;
     t += COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS;
     schedule(t, () => dispatchHeroTouchIntroComplete());
