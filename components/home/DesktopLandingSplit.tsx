@@ -4,12 +4,12 @@ import {
   DESKTOP_HERO_LOCK_CLASS,
   attachDesktopLandingSplitListeners,
 } from "@/lib/home/desktopLandingSplit";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 
 const DESKTOP_SPLIT_MQ = "(hover: hover) and (min-width: 48rem)";
 
 export function DesktopLandingSplit() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     return attachDesktopLandingSplitListeners();
   }, []);
 

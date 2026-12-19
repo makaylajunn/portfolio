@@ -2,7 +2,7 @@
 export const DESKTOP_HERO_LOCK_CLASS = "home-landing--hero-lock";
 export const DESKTOP_SPLIT_ANIMATING_CLASS = "home-landing--split-animating";
 
-export const LANDING_SPLIT_DURATION_MS = 450;
+export const LANDING_SPLIT_DURATION_MS = 600;
 export const LANDING_SPLIT_EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 
 const DESKTOP_SPLIT_MQ = "(hover: hover) and (min-width: 48rem)";
@@ -92,7 +92,7 @@ function playFlip(
   const animOpts: KeyframeAnimationOptions = {
     duration: LANDING_SPLIT_DURATION_MS,
     easing: LANDING_SPLIT_EASE,
-    fill: "forwards",
+    fill: "both",
   };
 
   body.style.willChange = "transform";
@@ -116,7 +116,12 @@ function playFlip(
   activeAnimations = [bodyAnim, heroAnim];
 
   return Promise.all([bodyAnim.finished, heroAnim.finished])
-    .then(() => undefined)
+    .then(() => {
+      for (const anim of [bodyAnim, heroAnim]) {
+        anim.commitStyles();
+        anim.cancel();
+      }
+    })
     .finally(() => {
       activeAnimations = [];
       body.style.transform = "";
@@ -373,9 +378,7 @@ export function ensureDesktopLandingCollapsed(fn: () => void) {
     fn();
     return;
   }
-  collapseLandingSplit(() => {
-    requestAnimationFrame(fn);
-  });
+  collapseLandingSplit(fn);
 }
 
 export function initLandingSplitPhaseFromHash() {
@@ -399,12 +402,14 @@ export function handleLandingWheel(event: WheelEvent) {
 
   if (phase === "split" && event.deltaY > 0) {
     event.preventDefault();
+    event.stopPropagation();
     collapseLandingSplit();
     return;
   }
 
   if (phase === "collapsed" && event.deltaY < 0) {
     event.preventDefault();
+    event.stopPropagation();
     expandLandingSplit();
   }
 }
@@ -437,9 +442,10 @@ export function handleLandingKeydown(event: KeyboardEvent) {
   }
 }
 
-export function attachDesktopLandingSplitListeners() {
-  if (!isDesktopLandingSplitContext()) return () => {};
+let splitListenerRefs = 0;
+let detachSplitListeners: (() => void) | null = null;
 
+function bindSplitListeners() {
   phase = getHomeLandingMain()?.classList.contains(DESKTOP_HERO_LOCK_CLASS)
     ? "split"
     : "collapsed";
@@ -455,9 +461,36 @@ export function attachDesktopLandingSplitListeners() {
   window.addEventListener("wheel", onWheel, { passive: false, capture: true });
   window.addEventListener("keydown", onKey);
 
-  return () => {
+  detachSplitListeners = () => {
     window.removeEventListener("wheel", onWheel, true);
     window.removeEventListener("keydown", onKey);
+    detachSplitListeners = null;
+  };
+}
+
+export function attachDesktopLandingSplitListeners() {
+  if (!isDesktopLandingSplitContext()) return () => {};
+
+  if (detachSplitListeners) {
+    splitListenerRefs += 1;
+    return () => {
+      splitListenerRefs -= 1;
+      if (splitListenerRefs <= 0 && detachSplitListeners) {
+        detachSplitListeners();
+        splitListenerRefs = 0;
+      }
+    };
+  }
+
+  bindSplitListeners();
+  splitListenerRefs = 1;
+
+  return () => {
+    splitListenerRefs -= 1;
+    if (splitListenerRefs <= 0 && detachSplitListeners) {
+      detachSplitListeners();
+      splitListenerRefs = 0;
+    }
   };
 }
 
