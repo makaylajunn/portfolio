@@ -1606,7 +1606,8 @@ body:has(dialog[open]) {
     scroll-snap-stop: normal;
   }
 
-  main.home-landing #work {
+  main.home-landing #work,
+  main.home-landing #contact {
     scroll-margin-top: 5rem;
   }
 
@@ -1626,7 +1627,7 @@ body:has(dialog[open]) {
     min-height: 100svh;
     height: auto;
     max-height: none;
-    overflow: clip;
+    overflow: visible;
     justify-content: center;
     align-items: stretch;
     border-bottom-width: 0;
@@ -1635,7 +1636,7 @@ body:has(dialog[open]) {
   main.home-landing .home-hero-viewport > .landing-hero {
     flex: 0 1 auto;
     width: 100%;
-    max-height: 100%;
+    max-height: none;
     min-height: 0;
     padding-block: clamp(3.25rem, 10dvh, 5rem) clamp(1.5rem, 6dvh, 3rem);
   }

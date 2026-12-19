@@ -57,20 +57,10 @@ export const CONTACT_SECTION_ENTER = "portfolio:contact-enter";
 /** While set, footer IO should not re-trigger read-in during the contact scroll. */
 export const CONTACT_SCROLL_LOCK_CLASS = "contact-scroll-lock";
 
-/** Center #contact in the viewport (panel is sized to fit below the fixed nav). */
+/** Scroll to #contact (respects `scroll-margin` on the footer for the floating nav). */
 export function scrollContactIntoView(onComplete?: () => void) {
   const el = document.getElementById("contact");
   if (!el) return;
-
-  const elTop = el.getBoundingClientRect().top + window.scrollY;
-  const elHeight = el.offsetHeight;
-  const viewport = window.innerHeight;
-  let target = elTop - (viewport - elHeight) / 2;
-  const maxScroll = Math.max(
-    0,
-    document.documentElement.scrollHeight - viewport,
-  );
-  target = Math.max(0, Math.min(target, maxScroll));
 
   document.documentElement.classList.add(CONTACT_SCROLL_LOCK_CLASS);
   window.dispatchEvent(new Event(CONTACT_SECTION_ENTER));
@@ -81,12 +71,17 @@ export function scrollContactIntoView(onComplete?: () => void) {
   };
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.scrollTo(0, target);
+    el.scrollIntoView({ block: "start" });
     done();
     return;
   }
 
-  smoothScrollTo(target, NAV_SCROLL_DURATION_MS, done);
+  const pad =
+    Number.parseFloat(getComputedStyle(el).scrollMarginTop) ||
+    Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
+    96;
+  const top = el.getBoundingClientRect().top + window.scrollY - pad;
+  smoothScrollTo(top, NAV_SCROLL_DURATION_MS, done);
 }
 
 export function scrollToPageTop(event?: { preventDefault: () => void }) {

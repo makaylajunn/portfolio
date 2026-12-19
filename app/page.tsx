@@ -111,7 +111,6 @@ type FunProject = {
   steps?: { title: string; body: string }[];
 };
 
-// TODO: replace these placeholder projects with the real ones.
 const FUN_PROJECTS: FunProject[] = [
   {
     id: PETALTIMER.id,
@@ -122,48 +121,11 @@ const FUN_PROJECTS: FunProject[] = [
     medium: PETALTIMER.medium,
     glyph: "??",
     tone: "from-[#f6d9df] to-[#eebccb]",
-    place: "md:col-start-1 md:col-span-4 md:row-start-1 md:row-span-4",
+    place: "md:col-span-4 md:row-span-4",
     href: PETALTIMER.href,
     image: PETALTIMER.image,
     imageAlt: PETALTIMER.imageAlt,
     imageCover: PETALTIMER.imageCover,
-  },
-  {
-    id: "mood-forecast",
-    title: "Mood Forecast",
-    blurb: "Your feelings, reported like the weather. Built in a weekend.",
-    kind: "deep-dive",
-    year: "2026",
-    medium: "Vibe coded",
-    glyph: "???",
-    tone: "from-[#d9e8f1] to-[#b9d4e5]",
-    place: "md:col-start-5 md:col-span-4 md:row-start-1 md:row-span-4",
-    tools: ["Next.js", "Cursor", "Tailwind"],
-    steps: [
-      {
-        title: "The spark",
-        body: "Naming a feeling is hard. Reading a forecast is easy. What if the second helped with the first?",
-      },
-      {
-        title: "The build",
-        body: "Prompted the skeleton, then hand-tuned every transition until it felt like breathing.",
-      },
-      {
-        title: "The takeaway",
-        body: "Vibe coding is fastest when the taste is human and the typing is not.",
-      },
-    ],
-  },
-  {
-    id: "blue-hour",
-    title: "Blue Hour",
-    blurb: "Gouache on paper. The ten minutes before the streetlights come on.",
-    kind: "look",
-    year: "2025",
-    medium: "Gouache on paper",
-    glyph: "??",
-    tone: "from-[#e4def3] to-[#cdc3e8]",
-    place: "md:col-start-9 md:col-span-4 md:row-start-1 md:row-span-4",
   },
 ];
 
@@ -593,10 +555,10 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <div className={`home-landing-after-snaps ${touchBlock(2)}`}>
+          <ContactFooter />
+        </div>
       </main>
-      <div className={`home-landing-after-snaps ${touchBlock(2)}`}>
-        <ContactFooter />
-      </div>
     </>
   );
 }
