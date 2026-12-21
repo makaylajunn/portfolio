@@ -31,7 +31,7 @@ const vibur = Vibur({
 export const metadata: Metadata = {
   title: "Makayla Jun ✦ Senior Product Designer",
   description:
-    "Systems builder with an M.A. in Psychology and 4+ years as a founding player-coach designer. Design systems, accessibility, and 0→1 SaaS.",
+    "Systems builder with an M.A. in Psychology and 4+ years as a founding player-coach designer. Legacy redesigns, 0→1 SaaS, design systems, and accessibility.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
