@@ -28,6 +28,7 @@ let guardUntil = 0;
 let pendingAfterActivate: Array<() => void> = [];
 let activeAnimations: Animation[] = [];
 let topScrollRaf = 0;
+let topScrollCleanup: (() => void) | null = null;
 let wheelAccum = 0;
 let lastWheelEventAt = -Infinity;
 let lastMomentumWheelAt = -Infinity;
@@ -83,6 +84,11 @@ export function cancelDesktopTopScroll() {
   if (topScrollRaf) {
     cancelAnimationFrame(topScrollRaf);
     topScrollRaf = 0;
+  }
+  if (topScrollCleanup) {
+    const cleanup = topScrollCleanup;
+    topScrollCleanup = null;
+    cleanup();
   }
 }
 
@@ -268,6 +274,23 @@ function runActivate(main: HTMLElement) {
 
 function runIntro(main: HTMLElement) {
   if (scene === "intro" || scene === "exiting") return;
+
+  const hero = main.querySelector<HTMLElement>(
+    ".home-hero-viewport > .landing-hero",
+  );
+  const body = main.querySelector<HTMLElement>(".home-landing-body");
+
+  // Capture mid-flight visual state (e.g. if reversing during `entering`) before canceling.
+  const wasEntering = scene === "entering";
+  const heroVisualBefore =
+    wasEntering && hero ? hero.getBoundingClientRect().top : null;
+  const bodyVisualBefore =
+    wasEntering && body ? body.getBoundingClientRect().top : null;
+  const bodyStartOpacity =
+    wasEntering && body
+      ? Number.parseFloat(getComputedStyle(body).opacity) || 1
+      : 1;
+
   cancelTopScroll();
   cancelActiveAnimations();
   clearTimeout(transitionTimer);
@@ -281,10 +304,6 @@ function runIntro(main: HTMLElement) {
     return;
   }
 
-  const hero = main.querySelector<HTMLElement>(
-    ".home-hero-viewport > .landing-hero",
-  );
-  const body = main.querySelector<HTMLElement>(".home-landing-body");
   if (!hero || !body) {
     applyScene(main, "intro", true);
     return;
@@ -310,6 +329,10 @@ function runIntro(main: HTMLElement) {
   main.classList.add(DESKTOP_SPLIT_ANIMATING_CLASS);
   beginTransition("exit");
 
+  const heroStartY =
+    heroVisualBefore !== null ? heroVisualBefore - heroBefore : 0;
+  const bodyStartY =
+    bodyVisualBefore !== null ? bodyVisualBefore - bodyBefore : 0;
   const heroDeltaY = heroIntroTop - heroBefore;
   const bodyExitY = Math.max(
     Math.max(0, heroDeltaY) + 64,
@@ -318,11 +341,11 @@ function runIntro(main: HTMLElement) {
 
   const animations: Animation[] = [];
 
-  if (Math.abs(heroDeltaY) > 0.5) {
+  if (Math.abs(heroDeltaY - heroStartY) > 0.5 || Math.abs(heroDeltaY) > 0.5) {
     animations.push(
       hero.animate(
         [
-          { transform: "translate3d(0, 0, 0)" },
+          { transform: `translate3d(0, ${heroStartY}px, 0)` },
           { transform: `translate3d(0, ${heroDeltaY}px, 0)` },
         ],
         {
@@ -337,7 +360,7 @@ function runIntro(main: HTMLElement) {
   animations.push(
     body.animate(
       [
-        { transform: "translate3d(0, 0, 0)" },
+        { transform: `translate3d(0, ${bodyStartY}px, 0)` },
         { transform: `translate3d(0, ${bodyExitY}px, 0)` },
       ],
       {
@@ -346,7 +369,7 @@ function runIntro(main: HTMLElement) {
         fill: "forwards",
       },
     ),
-    body.animate([{ opacity: 1 }, { opacity: 0 }], {
+    body.animate([{ opacity: bodyStartOpacity }, { opacity: 0 }], {
       duration: Math.round(LANDING_SCENE_EXIT_MS * 0.72),
       easing: "cubic-bezier(0.4, 0, 1, 1)",
       fill: "forwards",
@@ -411,51 +434,177 @@ export function expandLandingSplit(onComplete?: () => void) {
   onComplete?.();
 }
 
+function computeIntroHeroTop(hero: HTMLElement): number {
+  const rem =
+    Number.parseFloat(getComputedStyle(document.documentElement).fontSize) ||
+    16;
+  // Matches `main.home-landing[data-scene="intro"] .home-hero-viewport` in globals.css:
+  // min-height: 100svh; justify-content: center; padding-top: 4.5rem; padding-bottom: 1.5rem;
+  const paddingTop = 4.5 * rem;
+  const paddingBottom = 1.5 * rem;
+  const vh = document.documentElement.clientHeight;
+  const heroHeight = hero.getBoundingClientRect().height;
+  const innerHeight = Math.max(heroHeight, vh - paddingTop - paddingBottom);
+  return paddingTop + (innerHeight - heroHeight) / 2;
+}
+
 export function scrollToTopAndExpandSplit() {
   const main = getHomeLandingMain();
   if (!main || !isDesktopLandingSplitContext()) {
     window.scrollTo(0, 0);
     return;
   }
-  cancelTopScroll();
+  // Already smoothly gliding back to centered intro — let it finish uninterrupted.
+  if (topScrollRaf) return;
+
   const startY = window.scrollY;
   if (startY <= 2) {
+    pendingAfterActivate = [];
+    guardUntil = 0;
     window.scrollTo(0, 0);
     runIntro(main);
     return;
   }
+
+  cancelActiveAnimations();
+  clearTimeout(transitionTimer);
+  pendingAfterActivate = [];
+  guardUntil = 0;
+
+  if (prefersReducedMotion()) {
+    window.scrollTo(0, 0);
+    applyScene(main, "intro", true);
+    return;
+  }
+
+  const hero = main.querySelector<HTMLElement>(
+    ".home-hero-viewport > .landing-hero",
+  );
+  const body = main.querySelector<HTMLElement>(".home-landing-body");
+  if (!hero || !body) {
+    window.scrollTo(0, 0);
+    applyScene(main, "intro", true);
+    return;
+  }
+
+  const heroEl = hero;
+  const bodyEl = body;
+
+  if (scene !== "active") {
+    applyScene(main, "active", true);
+  }
+
+  const vh = document.documentElement.clientHeight;
+  const heroActiveDocTop = heroEl.getBoundingClientRect().top + startY;
+  const heroIntroTop = computeIntroHeroTop(heroEl);
+  const heroDeltaY = heroIntroTop - heroActiveDocTop;
+  const bodyDriftTotal = Math.max(0, heroDeltaY) + 56;
+
+  // Match smoothScrollTo's unhurried ease-out cadence in one continuous motion.
+  const duration = Math.min(1150, Math.max(680, 560 + startY * 0.24));
+  const fadeStart = startY > vh * 0.9 ? 0.14 : 0;
+  const fadeEnd = 0.78;
+
+  heroEl.style.willChange = "transform";
+  bodyEl.style.willChange = "transform, opacity";
+
+  const onTouchInterrupt = () => cancelTopScroll();
+  window.addEventListener("touchstart", onTouchInterrupt, {
+    passive: true,
+    capture: true,
+  });
+
+  const clearStyles = () => {
+    window.removeEventListener("touchstart", onTouchInterrupt, true);
+    heroEl.style.transform = "";
+    heroEl.style.willChange = "";
+    bodyEl.style.transform = "";
+    bodyEl.style.opacity = "";
+    bodyEl.style.willChange = "";
+  };
+
+  topScrollCleanup = () => {
+    const currentBodyOpacity = Number.parseFloat(bodyEl.style.opacity);
+    clearStyles();
+    if (!Number.isNaN(currentBodyOpacity) && currentBodyOpacity < 0.99) {
+      const restore = bodyEl.animate(
+        [{ opacity: currentBodyOpacity }, { opacity: 1 }],
+        {
+          duration: Math.max(120, Math.round(240 * (1 - currentBodyOpacity))),
+          easing: LANDING_SPLIT_EASE,
+        },
+      );
+      activeAnimations = [restore];
+      restore.finished
+        .then(() => {
+          if (activeAnimations[0] === restore) activeAnimations = [];
+        })
+        .catch(() => {
+          /* canceled */
+        });
+    }
+  };
+
+  const start = performance.now();
 
   const finish = () => {
     topScrollRaf = 0;
+    topScrollCleanup = null;
     window.scrollTo(0, 0);
-    runIntro(main);
+    // Commit `intro` and clear inline transforms in the same tick:
+    // hero already sits at exact `heroIntroTop` (0px jump) and body is opacity 0.
+    applyScene(main, "intro", true);
+    clearStyles();
+    guardUntil = 0;
   };
-
-  if (prefersReducedMotion()) {
-    finish();
-    return;
-  }
-
-  const start = performance.now();
-  const duration = Math.min(760, Math.max(380, startY * 0.45));
-  const beginY = startY;
 
   function frame(now: number) {
     const t = Math.min(1, (now - start) / duration);
-    const p = 1 - (1 - t) ** 3;
-    window.scrollTo(0, beginY * (1 - p));
-    if (t < 1) topScrollRaf = requestAnimationFrame(frame);
-    else finish();
+    const p = 1 - (1 - t) ** 4;
+
+    window.scrollTo(0, startY * (1 - p));
+
+    if (Math.abs(heroDeltaY) > 0.5) {
+      heroEl.style.transform = `translate3d(0, ${heroDeltaY * p}px, 0)`;
+    }
+
+    let bodyOpacity = 1;
+    if (t >= fadeEnd) {
+      bodyOpacity = 0;
+    } else if (t > fadeStart) {
+      const ft = (t - fadeStart) / (fadeEnd - fadeStart);
+      const fadeEase =
+        ft < 0.5 ? 2 * ft * ft : 1 - (-2 * ft + 2) ** 2 / 2;
+      bodyOpacity = 1 - fadeEase;
+    }
+
+    bodyEl.style.opacity = String(bodyOpacity);
+    bodyEl.style.transform = `translate3d(0, ${bodyDriftTotal * p}px, 0)`;
+
+    if (t < 1) {
+      topScrollRaf = requestAnimationFrame(frame);
+    } else {
+      finish();
+    }
   }
+
   topScrollRaf = requestAnimationFrame(frame);
 }
 
 export function ensureDesktopLandingCollapsed(fn: () => void) {
+  const main = getHomeLandingMain();
+  const activeBody =
+    main && scene === "active"
+      ? main.querySelector<HTMLElement>(".home-landing-body")
+      : null;
+  const activeBodyStartOpacity = activeBody
+    ? Number.parseFloat(getComputedStyle(activeBody).opacity)
+    : 1;
+
   cancelTopScroll();
   pendingAfterActivate = [];
   guardUntil = 0;
 
-  const main = getHomeLandingMain();
   if (!main || !isDesktopLandingSplitContext()) {
     fn();
     return;
@@ -465,6 +614,31 @@ export function ensureDesktopLandingCollapsed(fn: () => void) {
     cancelActiveAnimations();
     main.classList.remove(DESKTOP_SPLIT_ANIMATING_CLASS);
     fn();
+    if (
+      !prefersReducedMotion() &&
+      activeBody &&
+      !Number.isNaN(activeBodyStartOpacity) &&
+      activeBodyStartOpacity < 0.99
+    ) {
+      const restore = activeBody.animate(
+        [{ opacity: activeBodyStartOpacity }, { opacity: 1 }],
+        {
+          duration: Math.max(
+            120,
+            Math.round(240 * (1 - activeBodyStartOpacity)),
+          ),
+          easing: LANDING_SPLIT_EASE,
+        },
+      );
+      activeAnimations = [restore];
+      restore.finished
+        .then(() => {
+          if (activeAnimations[0] === restore) activeAnimations = [];
+        })
+        .catch(() => {
+          /* canceled */
+        });
+    }
     return;
   }
 
