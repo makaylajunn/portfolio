@@ -29,6 +29,12 @@ export function useActiveNavSection(onHome: boolean, onAbout: boolean) {
     requestAnimationFrame(() => blurPrimaryNavPills());
   }, []);
 
+  const clearScene = useCallback(() => {
+    navClickLock.current = 0;
+    blurPrimaryNavPills();
+    setClickedScene(null);
+  }, []);
+
   const scene: NavPillScene | null = onAbout
     ? (clickedScene ?? "about")
     : onHome
@@ -69,5 +75,5 @@ export function useActiveNavSection(onHome: boolean, onAbout: boolean) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [onHome, onAbout, clickedScene]);
 
-  return { scene, selectScene };
+  return { scene, selectScene, clearScene };
 }
