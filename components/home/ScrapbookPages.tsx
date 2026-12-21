@@ -210,7 +210,7 @@ function CurvedAnnotationArrow({
   );
 }
 
-function PageArrowIcon({
+function ChevronIcon({
   direction,
   className = "",
 }: {
@@ -229,15 +229,26 @@ function PageArrowIcon({
       className={className}
     >
       {direction === "left" ? (
-        <path d="M19 12H5M11 6l-6 6 6 6" />
+        <path d="M15 6l-6 6 6 6" />
       ) : (
-        <path d="M5 12h14M13 6l6 6-6 6" />
+        <path d="M9 6l6 6-6 6" />
       )}
     </svg>
   );
 }
 
-function PageTurnArrowButton({
+function PageChevronBadge({ direction }: { direction: "left" | "right" }) {
+  return (
+    <span
+      aria-hidden
+      className="inline-flex size-10 items-center justify-center rounded-full border border-ink/25 bg-white/80 text-ink transition-colors duration-200 group-hover/page:border-ink group-hover/page:bg-sand hover:border-ink hover:bg-sand"
+    >
+      <ChevronIcon direction={direction} className="size-icon-md" />
+    </span>
+  );
+}
+
+function PageChevronButton({
   direction,
   onClick,
 }: {
@@ -247,11 +258,14 @@ function PageTurnArrowButton({
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
       aria-label={direction === "left" ? "Previous page" : "Next page"}
-      className="inline-flex size-9 items-center justify-center rounded-full border border-ink/15 bg-white/85 text-ink shadow-xs transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:size-10"
+      className="inline-flex size-11 items-center justify-center rounded-full border border-ink/25 bg-white/80 text-ink transition-colors duration-200 hover:border-ink hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
     >
-      <PageArrowIcon direction={direction} className="size-icon-sm" />
+      <ChevronIcon direction={direction} className="size-icon-md" />
     </button>
   );
 }
@@ -272,11 +286,15 @@ function PageHeader({ location, year }: { location: string; year: string }) {
 
 function PageShell({
   side,
+  showLeftChevron,
+  showRightChevron,
   onPrev,
   onNext,
   children,
 }: {
   side: "left" | "right";
+  showLeftChevron?: boolean;
+  showRightChevron?: boolean;
   onPrev?: () => void;
   onNext?: () => void;
   children: ReactNode;
@@ -285,6 +303,8 @@ function PageShell({
     side === "left"
       ? "scrapbook-page-stack-left"
       : "scrapbook-page-stack-right";
+
+  const hasFooter = showLeftChevron || showRightChevron || onPrev || onNext;
 
   return (
     <div
@@ -306,16 +326,20 @@ function PageShell({
       <div className="scrapbook-paper--inner relative flex h-full w-full flex-col overflow-hidden rounded-[8px] px-4 py-3 sm:px-5 sm:py-3.5">
         {children}
 
-        {onPrev || onNext ? (
+        {hasFooter ? (
           <div className="relative z-20 mt-2 flex shrink-0 items-center justify-between pt-0.5">
             <div>
               {onPrev ? (
-                <PageTurnArrowButton direction="left" onClick={onPrev} />
+                <PageChevronButton direction="left" onClick={onPrev} />
+              ) : showLeftChevron ? (
+                <PageChevronBadge direction="left" />
               ) : null}
             </div>
             <div>
               {onNext ? (
-                <PageTurnArrowButton direction="right" onClick={onNext} />
+                <PageChevronButton direction="right" onClick={onNext} />
+              ) : showRightChevron ? (
+                <PageChevronBadge direction="right" />
               ) : null}
             </div>
           </div>
@@ -337,7 +361,10 @@ export function ScrapbookFrontCover({
   onOpenClick: () => void;
 }) {
   return (
-    <div className="scrapbook-cover-linen relative flex h-full w-full flex-col justify-between p-5 text-oatmeal sm:p-7">
+    <div
+      onClick={onOpenClick}
+      className="scrapbook-cover-linen group/cover relative flex h-full w-full cursor-pointer flex-col justify-between p-5 text-oatmeal sm:p-7"
+    >
       {/* Subtle book spine ridge on the left */}
       <div
         aria-hidden
@@ -382,8 +409,11 @@ export function ScrapbookFrontCover({
         <div className="flex items-center justify-end">
           <button
             type="button"
-            onClick={onOpenClick}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/40 bg-oatmeal/12 px-4 py-2.5 font-secondary text-[0.8125rem] font-medium whitespace-nowrap lowercase text-oatmeal backdrop-blur-xs transition-colors hover:bg-oatmeal/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal sm:px-5 sm:text-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenClick();
+            }}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/40 bg-oatmeal/12 px-4 py-2.5 font-secondary text-[0.8125rem] font-medium whitespace-nowrap lowercase text-oatmeal backdrop-blur-xs transition-colors group-hover/cover:bg-oatmeal/22 hover:bg-oatmeal/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal sm:px-5 sm:text-sm"
           >
             <ReadIcon className="size-icon-md shrink-0" />
             <span>{scrapbook.coverCtaLabel}</span>
@@ -434,7 +464,10 @@ export function ScrapbookBackCover({
         <div className="my-auto flex flex-col items-center">
           <button
             type="button"
-            onClick={onRestart}
+            onClick={(e) => {
+              e.stopPropagation();
+              onRestart();
+            }}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/40 bg-oatmeal/12 px-5 py-2.5 font-secondary text-sm font-medium lowercase text-oatmeal backdrop-blur-xs transition-colors hover:bg-oatmeal/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal"
           >
             <RestartIcon className="size-icon-sm shrink-0" />
@@ -458,16 +491,26 @@ export function ScrapbookBackCover({
 export function ScrapbookContentPage({
   page,
   side,
+  showLeftChevron,
+  showRightChevron,
   onPrev,
   onNext,
 }: {
   page: ScrapbookPageData;
   side: "left" | "right";
+  showLeftChevron?: boolean;
+  showRightChevron?: boolean;
   onPrev?: () => void;
   onNext?: () => void;
 }) {
   return (
-    <PageShell side={side} onPrev={onPrev} onNext={onNext}>
+    <PageShell
+      side={side}
+      showLeftChevron={showLeftChevron}
+      showRightChevron={showRightChevron}
+      onPrev={onPrev}
+      onNext={onNext}
+    >
       <PageHeader location={page.location} year={page.year} />
 
       {page.layout === "conference-2024" ? (

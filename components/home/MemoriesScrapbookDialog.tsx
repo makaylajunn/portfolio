@@ -27,7 +27,7 @@ type MemoriesScrapbookDialogProps = {
 const DESKTOP_MAX_SPREAD = 3;
 // Mobile single pages: 0=Front Cover, 1..5=p1..p5, 6=Back Cover
 const MOBILE_MAX_PAGE = 6;
-const FLIP_DURATION_MS = 780;
+const FLIP_DURATION_MS = 700;
 const MOBILE_CLOSE_DURATION_MS = 650;
 const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
 
@@ -239,56 +239,46 @@ export function MemoriesScrapbookDialog({
   const desktopSheets = [
     {
       id: "sheet-0",
+      peekRight: true,
+      peekLeft: true,
       front: (
         <ScrapbookFrontCover
           scrapbook={scrapbook}
           onOpenClick={() => goDesktopTo(1)}
         />
       ),
-      back: (
-        <ScrapbookContentPage
-          page={p1}
-          side="left"
-          onPrev={() => goDesktopTo(0)}
-        />
-      ),
+      frontTarget: 1 as number | undefined,
+      frontLabel: `Open memory book — ${scrapbook.coverTitle}`,
+      back: <ScrapbookContentPage page={p1} side="left" showLeftChevron />,
+      backTarget: 0 as number | undefined,
+      backLabel: "Close memory book to front cover",
     },
     {
       id: "sheet-1",
-      front: (
-        <ScrapbookContentPage
-          page={p2}
-          side="right"
-          onNext={() => goDesktopTo(2)}
-        />
-      ),
-      back: (
-        <ScrapbookContentPage
-          page={p3}
-          side="left"
-          onPrev={() => goDesktopTo(1)}
-        />
-      ),
+      peekRight: true,
+      peekLeft: true,
+      front: <ScrapbookContentPage page={p2} side="right" showRightChevron />,
+      frontTarget: 2 as number | undefined,
+      frontLabel: `Next page — ${p3.location} ${p3.year}`,
+      back: <ScrapbookContentPage page={p3} side="left" showLeftChevron />,
+      backTarget: 1 as number | undefined,
+      backLabel: `Previous page — ${p1.location} ${p1.year}`,
     },
     {
       id: "sheet-2",
-      front: (
-        <ScrapbookContentPage
-          page={p4}
-          side="right"
-          onNext={() => goDesktopTo(3)}
-        />
-      ),
-      back: (
-        <ScrapbookContentPage
-          page={p5}
-          side="left"
-          onPrev={() => goDesktopTo(2)}
-        />
-      ),
+      peekRight: true,
+      peekLeft: true,
+      front: <ScrapbookContentPage page={p4} side="right" showRightChevron />,
+      frontTarget: 3 as number | undefined,
+      frontLabel: `Next page — ${p5.location} ${p5.year}`,
+      back: <ScrapbookContentPage page={p5} side="left" showLeftChevron />,
+      backTarget: 2 as number | undefined,
+      backLabel: `Previous page — ${p3.location} ${p3.year}`,
     },
     {
       id: "sheet-3",
+      peekRight: false,
+      peekLeft: false,
       front: (
         <ScrapbookBackCover
           scrapbook={scrapbook}
@@ -296,7 +286,11 @@ export function MemoriesScrapbookDialog({
           variant="spread-right"
         />
       ),
+      frontTarget: undefined,
+      frontLabel: undefined,
       back: null,
+      backTarget: undefined,
+      backLabel: undefined,
     },
   ];
 
@@ -317,12 +311,17 @@ export function MemoriesScrapbookDialog({
         id: `mobile-${page.id}`,
         label: `${page.location} ${page.year}`,
         content: (
-          <ScrapbookContentPage
-            page={page}
-            side="right"
-            onPrev={() => goMobileTo(pageIdx - 1)}
-            onNext={() => goMobileTo(pageIdx + 1)}
-          />
+          <div
+            onClick={() => goMobileTo(pageIdx + 1)}
+            className="h-full w-full cursor-pointer"
+          >
+            <ScrapbookContentPage
+              page={page}
+              side="right"
+              onPrev={() => goMobileTo(pageIdx - 1)}
+              onNext={() => goMobileTo(pageIdx + 1)}
+            />
+          </div>
         ),
       };
     }),
@@ -353,20 +352,23 @@ export function MemoriesScrapbookDialog({
     <dialog
       ref={dialogRef}
       onClose={handleClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) handleClose();
-      }}
       onKeyDown={onKeyDown}
       aria-labelledby="scrapbook-dialog-title"
-      className="m-auto w-fit max-w-[min(62.5rem,calc(100vw-1.5rem))] overflow-visible rounded-card border-0 bg-oatmeal p-0 text-ink shadow-dialog backdrop:bg-ink/30 backdrop:backdrop-blur-md sm:max-w-[min(62.5rem,calc(100vw-3rem))]"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-visible border-0 bg-transparent p-0 text-ink shadow-none backdrop:bg-ink/30 backdrop:backdrop-blur-md"
     >
-      {/* Matches HeroSubtextIllustration modal layout: top-right X button row + padded content */}
-      <div className="relative box-border flex flex-col gap-3 p-4 sm:gap-4 sm:p-5 md:p-6">
+      {/* Frameless full-viewport backdrop: clicking anywhere outside the book closes it */}
+      <div
+        onClick={(e) => {
+          if (e.target === e.currentTarget) handleClose();
+        }}
+        className="relative flex h-full w-full items-center justify-center p-4 sm:p-6 md:p-8"
+      >
+        {/* Floating X close button directly over the blurred background at top-right */}
         <button
           type="button"
           onClick={handleClose}
           aria-label="Close memory book"
-          className="grid size-10 shrink-0 self-end place-items-center rounded-full border border-ink/10 bg-white/80 text-ink backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
+          className="fixed top-4 right-4 z-50 grid size-10 place-items-center rounded-full border border-ink/12 bg-white/85 text-ink shadow-pill backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep sm:top-6 sm:right-6 touch:size-11"
         >
           <CloseIcon className="size-4" />
         </button>
@@ -381,99 +383,164 @@ export function MemoriesScrapbookDialog({
         {/* ================================================================
             DESKTOP TWO-PAGE 3D BOOK (md and above)
             ================================================================ */}
-        <div className="hidden flex-col items-center px-2 pb-2 md:flex md:px-4">
-          <div className="scrapbook-stage relative h-[min(600px,calc(100dvh-9rem))] w-[min(860px,calc(100vw-7rem))]">
-            <div
-              className="scrapbook-book h-full w-full"
-              data-position={bookPosition}
-            >
-              {desktopSheets.map((sheet, idx) => {
-                const flipped = idx < spreadIndex;
-                const isTurning = turningSheets.includes(idx);
-                const isFrontActive = idx === spreadIndex;
-                const isBackActive = idx === spreadIndex - 1;
-                // Real physical sheet order in 3D space (+3px frontmost → -3px backmost):
-                // at 0deg sheet-0 (Front Cover) is closest to the camera; at -180deg
-                // rotateY inverts Z so the topmost flipped page is closest automatically,
-                // and closing multiple sheets together smoothly transitions from Page 5
-                // to the Front Cover at -90deg with zero interior page flash.
-                const sheetZ = `${desktopSheets.length - 1 - idx * 2}px`;
+        <div className="scrapbook-stage relative hidden h-[min(600px,calc(100dvh-6rem))] w-[min(860px,calc(100vw-5rem))] md:block">
+          <div
+            className="scrapbook-book h-full w-full"
+            data-position={bookPosition}
+          >
+            {desktopSheets.map((sheet, idx) => {
+              const flipped = idx < spreadIndex;
+              const isTurning = turningSheets.includes(idx);
+              const isFrontActive = idx === spreadIndex;
+              const isBackActive = idx === spreadIndex - 1;
+              const frontTarget = sheet.frontTarget;
+              const backTarget = sheet.backTarget;
+              const peekDirection =
+                isFrontActive && sheet.peekRight
+                  ? "right"
+                  : isBackActive && sheet.peekLeft
+                    ? "left"
+                    : undefined;
+              // Real physical sheet order in 3D space (+3px frontmost → -3px backmost):
+              // at 0deg sheet-0 (Front Cover) is closest to the camera; at -180deg
+              // rotateY inverts Z so the topmost flipped page is closest automatically,
+              // and closing multiple sheets together smoothly transitions from Page 5
+              // to the Front Cover at -90deg with zero interior page flash.
+              const sheetZ = `${desktopSheets.length - 1 - idx * 2}px`;
 
-                return (
+              return (
+                <div
+                  key={sheet.id}
+                  className="scrapbook-sheet"
+                  data-flipped={flipped ? "true" : "false"}
+                  data-turning={isTurning ? "true" : "false"}
+                  data-peek={peekDirection}
+                  style={{ "--sheet-z": sheetZ } as CSSProperties}
+                >
                   <div
-                    key={sheet.id}
-                    className="scrapbook-sheet"
-                    data-flipped={flipped ? "true" : "false"}
-                    data-turning={isTurning ? "true" : "false"}
-                    style={{ "--sheet-z": sheetZ } as CSSProperties}
+                    className={`scrapbook-face scrapbook-face--front ${
+                      isFrontActive && frontTarget !== undefined
+                        ? "group/page cursor-pointer"
+                        : ""
+                    }`.trim()}
+                    aria-hidden={!isFrontActive}
+                    role={
+                      isFrontActive && frontTarget !== undefined && idx > 0
+                        ? "button"
+                        : undefined
+                    }
+                    tabIndex={
+                      isFrontActive && frontTarget !== undefined && idx > 0
+                        ? 0
+                        : undefined
+                    }
+                    aria-label={
+                      isFrontActive && idx > 0 ? sheet.frontLabel : undefined
+                    }
+                    onClick={
+                      isFrontActive && frontTarget !== undefined && idx > 0
+                        ? () => goDesktopTo(frontTarget)
+                        : undefined
+                    }
+                    onKeyDown={
+                      isFrontActive && frontTarget !== undefined && idx > 0
+                        ? (e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              goDesktopTo(frontTarget);
+                            }
+                          }
+                        : undefined
+                    }
                   >
-                    <div
-                      className="scrapbook-face scrapbook-face--front"
-                      aria-hidden={!isFrontActive}
-                    >
-                      {sheet.front}
-                    </div>
-                    <div
-                      className="scrapbook-face scrapbook-face--back"
-                      aria-hidden={!isBackActive}
-                    >
-                      {sheet.back}
-                    </div>
+                    {sheet.front}
                   </div>
-                );
-              })}
-            </div>
+                  <div
+                    className={`scrapbook-face scrapbook-face--back ${
+                      isBackActive && backTarget !== undefined
+                        ? "group/page cursor-pointer"
+                        : ""
+                    }`.trim()}
+                    aria-hidden={!isBackActive}
+                    role={
+                      isBackActive && backTarget !== undefined
+                        ? "button"
+                        : undefined
+                    }
+                    tabIndex={
+                      isBackActive && backTarget !== undefined ? 0 : undefined
+                    }
+                    aria-label={isBackActive ? sheet.backLabel : undefined}
+                    onClick={
+                      isBackActive && backTarget !== undefined
+                        ? () => goDesktopTo(backTarget)
+                        : undefined
+                    }
+                    onKeyDown={
+                      isBackActive && backTarget !== undefined
+                        ? (e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              goDesktopTo(backTarget);
+                            }
+                          }
+                        : undefined
+                    }
+                  >
+                    {sheet.back}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
         {/* ================================================================
             MOBILE SINGLE-PAGE 3D BOOK (below md)
-            Crisp single-page 3D flip (no horizontal camera slide) with on-page arrows
+            Crisp single-page 3D flip with tap-page, chevron buttons, and swipe
             ================================================================ */}
         <div
-          className="flex flex-col items-center pb-2 md:hidden"
+          className="scrapbook-mobile-stage relative h-[min(560px,calc(100dvh-7rem))] w-[min(350px,calc(100vw-2.5rem))] md:hidden"
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          <div className="scrapbook-mobile-stage relative h-[min(550px,calc(100dvh-9rem))] w-[min(350px,calc(100vw-3.5rem))]">
-            {mobilePages.map((page, idx) => {
-              let state: "past" | "current" | "future" | "hidden" =
-                idx < mobileIndex
-                  ? "past"
-                  : idx === mobileIndex
-                    ? "current"
-                    : "future";
+          {mobilePages.map((page, idx) => {
+            let state: "past" | "current" | "future" | "hidden" =
+              idx < mobileIndex
+                ? "past"
+                : idx === mobileIndex
+                  ? "current"
+                  : "future";
 
-              if (mobileClosingFrom !== null && mobileIndex === 0) {
-                if (idx === 0) {
-                  state = "current";
-                } else if (idx === mobileClosingFrom) {
-                  state = "future";
-                } else {
-                  state = "hidden";
-                }
+            if (mobileClosingFrom !== null && mobileIndex === 0) {
+              if (idx === 0) {
+                state = "current";
+              } else if (idx === mobileClosingFrom) {
+                state = "future";
+              } else {
+                state = "hidden";
               }
+            }
 
-              const zIndex =
-                mobileClosingFrom !== null &&
-                mobileIndex === 0 &&
-                idx === mobileClosingFrom
-                  ? mobilePages.length - 1
-                  : mobilePages.length - idx;
+            const zIndex =
+              mobileClosingFrom !== null &&
+              mobileIndex === 0 &&
+              idx === mobileClosingFrom
+                ? mobilePages.length - 1
+                : mobilePages.length - idx;
 
-              return (
-                <div
-                  key={page.id}
-                  className="scrapbook-mobile-leaf"
-                  data-state={state}
-                  aria-hidden={state !== "current"}
-                  style={{ zIndex }}
-                >
-                  {page.content}
-                </div>
-              );
-            })}
-          </div>
+            return (
+              <div
+                key={page.id}
+                className="scrapbook-mobile-leaf"
+                data-state={state}
+                aria-hidden={state !== "current"}
+                style={{ zIndex }}
+              >
+                {page.content}
+              </div>
+            );
+          })}
         </div>
       </div>
     </dialog>
