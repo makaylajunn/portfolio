@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const TEXT_LINK_CLASS =
-  "inline-flex items-center font-mono text-sm font-medium leading-normal uppercase text-link underline decoration-from-font underline-offset-4 transition-colors duration-300 ease-out hover:text-link-hover active:text-slate-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep";
+  "inline-flex items-center font-mono text-sm font-normal leading-normal uppercase text-link underline decoration-from-font underline-offset-4 transition-colors duration-300 ease-out hover:text-link-hover active:text-slate-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep";
 
 type TextLinkProps = {
   href: string;
@@ -13,7 +13,7 @@ type TextLinkProps = {
 };
 
 /**
- * Standard portfolio text link: DM Mono Medium 14px (`text-sm`), underlined,
+ * Standard portfolio text link: DM Mono Regular 14px (`text-sm`), underlined,
  * in design-system link blue (`text-link` / `#0082B2`).
  */
 export function TextLink({
