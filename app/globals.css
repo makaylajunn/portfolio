@@ -1004,36 +1004,39 @@ body:has(dialog[open]) {
  * clipped inside the pill (no inset -20% bleed or outer drop shadow).
  */
 @media (hover: none), (max-width: 47.999rem) {
-  /* Design system: 44×44 nav pills; 20px icons (--spacing-icon-md). */
+  /* Mobile nav pills: 20px icons (--spacing-icon-md); concentric responsive pill diameter so
+     the active "contact" capsule never overlaps the wordmark + sparkle across 320px–430px+. */
   .nav-pill-scene {
-    --nav-pill-size: 2.75rem;
+    --nav-pill-size: clamp(2.375rem, 12cqi, 2.75rem);
+    --nav-pill-pad-x: calc((var(--nav-pill-size) - var(--spacing-icon-md) - 2px) / 2);
+    width: auto !important;
+    min-width: var(--nav-pill-size);
+    height: var(--nav-pill-size) !important;
+    max-width: none;
+    padding: 0 var(--nav-pill-pad-x) !important;
+    flex-shrink: 0;
+    font-size: 0.8125rem;
     contain: none;
     clip-path: inset(0 round 9999px);
     -webkit-clip-path: inset(0 round 9999px);
     transition:
-      width 0.32s var(--ease-enter),
-      padding 0.32s var(--ease-enter),
-      border-color 0.25s ease,
-      background-color 0.2s ease,
-      box-shadow 0.25s ease;
+      padding 0.34s var(--ease-enter),
+      border-color 0.28s ease,
+      background-color 0.28s ease,
+      box-shadow 0.28s ease;
   }
 
   .nav-pill-scene::before,
   .nav-pill-scene::after {
     inset: 0 !important;
     transform: none !important;
-    transition: none !important;
+    pointer-events: none;
+    transition: opacity 0.3s ease !important;
   }
 
   .nav-pill-scene:not(.nav-pill-scene--active)::before,
   .nav-pill-scene:not(.nav-pill-scene--active)::after {
     opacity: 0 !important;
-    visibility: hidden;
-  }
-
-  .nav-pill-scene--active::before,
-  .nav-pill-scene--active::after {
-    visibility: visible;
   }
 
   header nav[aria-label="Primary"] {
@@ -1061,37 +1064,39 @@ body:has(dialog[open]) {
     outline: none;
   }
 
-  /* Inactive: fixed circle, icon only */
-  .nav-pill-scene:not(.nav-pill-scene--active) {
-    width: var(--nav-pill-size) !important;
-    height: var(--nav-pill-size) !important;
-    max-width: var(--nav-pill-size);
-    min-width: var(--nav-pill-size);
-    padding: 0 !important;
-    flex-shrink: 0;
+  .nav-pill-scene__inner {
+    gap: 0 !important;
   }
 
-  .nav-pill-scene__inner {
-    transition: gap 0.28s var(--ease-enter);
+  /* Smooth 0fr -> 1fr CSS grid collapse/expand eliminates width:auto snap when navigating left/right. */
+  .nav-pill-scene__label-wrap {
+    display: inline-grid;
+    grid-template-columns: 0fr;
+    align-items: center;
+    margin-left: 0;
+    transition:
+      grid-template-columns 0.34s var(--ease-enter),
+      margin-left 0.34s var(--ease-enter);
+  }
+
+  .nav-pill-scene--active .nav-pill-scene__label-wrap {
+    grid-template-columns: 1fr;
+    margin-left: 0.3125rem;
   }
 
   .nav-pill-scene__label {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
     overflow: hidden;
     white-space: nowrap;
-    transition:
-      max-width 0.32s var(--ease-enter),
-      opacity 0.24s ease;
-  }
-
-  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__label {
-    max-width: 0;
     opacity: 0;
-    margin: 0;
-    padding: 0;
+    transition: opacity 0.2s ease;
   }
 
-  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__inner {
-    gap: 0;
+  .nav-pill-scene--active .nav-pill-scene__label {
+    opacity: 1;
+    transition: opacity 0.28s ease 0.06s;
   }
 
   .nav-pill-scene .nav-pill-scene__icon {
@@ -1120,23 +1125,11 @@ body:has(dialog[open]) {
 
   /* Active: capsule + label + scene mesh (clipped inside pill) */
   .nav-pill-scene.nav-pill-scene--active {
-    width: auto !important;
-    min-width: var(--nav-pill-size);
-    height: var(--nav-pill-size) !important;
-    max-width: min(100%, 9.5rem);
-    padding: 0 0.75rem !important;
+    padding-left: var(--nav-pill-pad-x) !important;
+    padding-right: calc(var(--nav-pill-pad-x) + 0.125rem) !important;
     background-color: transparent !important;
     border-color: rgb(255 255 255 / 0.4);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35) !important;
-  }
-
-  .nav-pill-scene--active .nav-pill-scene__label {
-    max-width: 5.5rem;
-    opacity: 1;
-  }
-
-  .nav-pill-scene--active .nav-pill-scene__inner {
-    gap: 0.375rem;
   }
 
   .nav-pill-scene--active::before {
@@ -1152,7 +1145,6 @@ body:has(dialog[open]) {
   .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible)::before,
   .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible)::after {
     opacity: 0 !important;
-    visibility: hidden !important;
   }
 }
 
@@ -1230,7 +1222,10 @@ body:has(dialog[open]) {
   @media (hover: none), (max-width: 47.999rem) {
     .nav-pill-scene,
     .nav-pill-scene__inner,
-    .nav-pill-scene__label {
+    .nav-pill-scene__label-wrap,
+    .nav-pill-scene__label,
+    .nav-pill-scene::before,
+    .nav-pill-scene::after {
       transition-duration: 0.01ms !important;
     }
   }
@@ -1278,12 +1273,13 @@ body:has(dialog[open]) {
 /* ---------- Home landing: Florian-style hero snap + tight work handoff ---------- */
 
 /*
- * Default grid (fallback). Touch row + desktop row overridden in media queries.
+ * Default grid (tablet fallback). Mobile (hover: none / <48rem) and desktop (lg+)
+ * override in their respective media queries.
  */
 .landing-hero-grid {
   display: grid;
   align-content: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
   grid-template-areas:
     "headline headline"
@@ -1316,19 +1312,17 @@ body:has(dialog[open]) {
   max-width: 100%;
 }
 
-/* Touch / no-hover: tagline row 1; portrait + subtext row 2 (reserved from frame 0). */
-@media (hover: none) {
+/* Mobile + Touch: centered portrait SVG → 24px → tagline → 24px → centered subtext. */
+@media (hover: none), (max-width: 47.999rem) {
   main.home-landing .home-hero-viewport {
-    justify-content: flex-start;
+    justify-content: center;
     align-items: stretch;
-    /* Hero-only first paint: tune inner spacing so work stays below the fold. */
     min-height: 100svh;
     height: auto;
     max-height: none;
     box-sizing: border-box;
-    /* ≥160px from viewport top to hero copy (clears floating nav + breathing room). */
-    padding-top: calc(env(safe-area-inset-top, 0px) + 10rem);
-    padding-bottom: 0.75rem;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6.5rem);
+    padding-bottom: 2rem;
     scroll-snap-align: none;
     overflow: clip;
   }
@@ -1348,16 +1342,16 @@ body:has(dialog[open]) {
 
   main.home-landing .home-hero-viewport > .landing-hero {
     flex: 0 1 auto;
-    justify-content: flex-start;
+    justify-content: center;
     width: 100%;
-    padding-block: 0.25rem 0;
-    margin-block: auto 0;
+    padding-block: 0;
+    margin-block: auto;
   }
 
   .landing-hero-grid {
-    align-content: start;
+    align-content: center;
     justify-items: center;
-    gap: 1.125rem;
+    gap: 1.5rem;
     padding-block: 0;
     width: 100%;
     max-width: 100%;
@@ -1370,7 +1364,6 @@ body:has(dialog[open]) {
       "bio";
   }
 
-  /* Intro: keep 2-row grid; row 2 stays in layout while portrait/subtext fade in */
   .landing-hero-portrait-slot.home-touch-fade--wait,
   .landing-hero-bio-slot:has(.home-touch-fade--wait) {
     min-height: 0;
@@ -1391,7 +1384,7 @@ body:has(dialog[open]) {
 
   .landing-hero-headline-slot {
     padding-inline: 0;
-    align-self: start;
+    align-self: center;
     margin-bottom: 0;
   }
 
@@ -1405,14 +1398,14 @@ body:has(dialog[open]) {
   }
 
   .landing-hero-portrait-slot {
-    max-width: 3.25rem;
-    width: 3.25rem;
+    max-width: 4rem;
+    width: 4rem;
     align-self: center;
     justify-self: center;
   }
 
   .landing-hero-portrait-slot > div {
-    max-height: 4.5rem;
+    max-height: 5.625rem;
     width: 100%;
     aspect-ratio: 194 / 272;
     height: auto;
@@ -1453,7 +1446,7 @@ body:has(dialog[open]) {
     justify-content: center;
   }
 
-  .landing-hero-bio-slot .landing-hero-bio.hero-subtext-touch {
+  .landing-hero-bio-slot .landing-hero-bio {
     font-size: var(--text-base);
     line-height: 1.6;
     color: var(--color-landing-bio);
@@ -1479,26 +1472,28 @@ body:has(dialog[open]) {
       var(--text-h1),
       max(1rem, calc((100cqi - 0.5rem) / 12.5))
     );
+    line-height: 1.22;
     text-align: center;
   }
 }
 
 @media (hover: none) and (max-height: 40rem) {
   .landing-hero-grid {
-    gap: 0.75rem;
+    gap: 1.5rem;
   }
 
   main.home-landing .home-hero-viewport {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 8.5rem);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+    padding-bottom: 1.5rem;
   }
 
   .landing-hero-portrait-slot {
-    max-width: 2.5rem;
-    width: 2.5rem;
+    max-width: 3rem;
+    width: 3rem;
   }
 
   .landing-hero-portrait-slot > div {
-    max-height: 3.5rem;
+    max-height: 4.25rem;
   }
 
   .landing-hero-headline-slot .hero-touch-intro {
@@ -1592,7 +1587,7 @@ body:has(dialog[open]) {
   }
 }
 
-@media not ((hover: none)) {
+@media (hover: hover) and (min-width: 48rem) {
   .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
     text-align: left;
     margin-inline: auto;
@@ -1605,7 +1600,7 @@ body:has(dialog[open]) {
   white-space: normal;
 }
 
-@media (min-width: 64rem) {
+@media (hover: hover) and (min-width: 64rem) {
   .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro, h1) {
     margin-inline: 0;
     text-align: left;
@@ -1624,11 +1619,6 @@ body:has(dialog[open]) {
 
 /* Touch: natural scroll — no full-viewport hero snap. */
 @media (hover: none) {
-  .site-nav-logo svg {
-    width: var(--spacing-icon-md);
-    height: var(--spacing-icon-md);
-  }
-
   @supports (scroll-snap-type: y) {
     html:has(main.home-landing) {
       scroll-snap-type: none;

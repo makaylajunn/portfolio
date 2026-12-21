@@ -69,14 +69,14 @@ const TOUCH_INTRO_SPEED = 0.8;
 const touchMs = (ms: number) => Math.round(ms * TOUCH_INTRO_SPEED);
 const INTRO_STEP_MS = touchMs(520);
 const COMPLEX_RECEDE_MS = touchMs(560);
-const READ_FADE_MS = touchMs(850);
 /** Matches `.hero-touch-intro .hero-emoji-pop--anim` (0.576s, no stagger). */
 const TOUCH_EMOJI_POP_MS = 576;
 /** Faces start with “emotionally attuned”; the next phrase waits until the pop finishes. */
 const PSYCH_AFTER_ATTUNED_MS = TOUCH_EMOJI_POP_MS + touchMs(80);
 const TOUCH_MARKER_DRAW_MS = touchMs(920);
-const COMPLEX_INTRO_MS = touchMs(1200);
-/** Portrait is visible before the six-line tagline intro begins. */
+/** Full 30-char jump wave finishes at ~1157ms (29 * 24ms + 461ms); hold 1200ms before receding. */
+const COMPLEX_INTRO_MS = 1200;
+/** Portrait is visible before the tagline intro begins. */
 const PORTRAIT_LEAD_MS = touchMs(520);
 
 let heroTouchIntroComplete = false;
@@ -561,31 +561,32 @@ function ComplexCareJumpLetters({
 }
 
 function useComplexCareIntroPhase(playOnce: boolean, visible: boolean) {
-  const [phase, setPhase] = useState<"idle" | "engaged" | "receding">("idle");
-  const played = useRef(false);
-  const recedeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [afterEngage, setAfterEngage] = useState<"none" | "receding" | "idle">("none");
+  const started = useRef(false);
 
   useEffect(() => {
-    if (!playOnce || !visible || played.current) return;
-    played.current = true;
-    setPhase("engaged");
-    recedeTimer.current = setTimeout(() => setPhase("receding"), COMPLEX_INTRO_MS);
+    if (!playOnce || !visible || started.current) return;
+    started.current = true;
+    const recedeTimer = setTimeout(
+      () => setAfterEngage("receding"),
+      COMPLEX_INTRO_MS,
+    );
     const idleTimer = setTimeout(
-      () => setPhase("idle"),
+      () => setAfterEngage("idle"),
       COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS,
     );
     return () => {
-      clearTimeout(recedeTimer.current ?? undefined);
+      clearTimeout(recedeTimer);
       clearTimeout(idleTimer);
     };
   }, [playOnce, visible]);
 
-  useEffect(
-    () => () => {
-      if (recedeTimer.current) clearTimeout(recedeTimer.current);
-    },
-    [],
-  );
+  const active = playOnce && visible;
+  const phase: "idle" | "engaged" | "receding" = !active
+    ? "idle"
+    : afterEngage === "none"
+      ? "engaged"
+      : afterEngage;
 
   const strongClass = `hero-complex relative inline-block font-semibold ${phase === "engaged" ? "hero-complex--engaged" : ""} ${phase === "receding" ? "hero-complex--receding" : ""}`;
 
@@ -688,18 +689,16 @@ function ComplexCarePhraseHover({
   );
 }
 
-/** Touch lines 5–6: separate reveal steps; jump/shine runs across full phrase at line 6. */
+/** Touch lines 5–6: reveal and animate "complex, trust-driven" + "systems." together with zero delay. */
 function TouchComplexSystemsIntro({
-  line5Visible,
-  line6Visible,
+  visible,
   playOnce,
 }: {
-  line5Visible: boolean;
-  line6Visible: boolean;
+  visible: boolean;
   playOnce: boolean;
 }) {
-  const { strongClass } = useComplexCareIntroPhase(playOnce, line5Visible);
-  const animating = playOnce && line5Visible;
+  const { strongClass } = useComplexCareIntroPhase(playOnce, visible);
+  const animating = playOnce && visible;
   const strongIdle = "hero-complex relative inline-block font-semibold";
 
   const shine = (
@@ -714,7 +713,7 @@ function TouchComplexSystemsIntro({
   return (
     <>
       <TouchPhraseLine>
-        <ReadChunk visible={line5Visible}>
+        <ReadChunk visible={visible}>
           <strong className={animating ? strongClass : strongIdle}>
             {animating ? (
               <>
@@ -728,13 +727,16 @@ function TouchComplexSystemsIntro({
         </ReadChunk>
       </TouchPhraseLine>
       <TouchPhraseLine>
-        <ReadChunk visible={line6Visible}>
+        <ReadChunk visible={visible}>
           <strong className={animating ? strongClass : strongIdle}>
             {animating ? (
-              <ComplexCareJumpLetters
-                text={COMPLEX_CARE_LINE_B}
-                indexOffset={COMPLEX_CARE_B_START}
-              />
+              <>
+                {shine}
+                <ComplexCareJumpLetters
+                  text={COMPLEX_CARE_LINE_B}
+                  indexOffset={COMPLEX_CARE_B_START}
+                />
+              </>
             ) : (
               TOUCH_SYSTEMS_LINE
             )}
@@ -876,11 +878,10 @@ function HeroHeadlineTouchIntro({
 }: {
   landingLayout?: boolean;
 }) {
-  /** 1–6: one full tagline line per stage. */
+  /** 1–5: one phrase per stage (lines 5–6 reveal and animate together as one phrase). */
   const [stage, setStage] = useState(0);
   const [emojiPinned, setEmojiPinned] = useState(false);
   const [playComplex, setPlayComplex] = useState(false);
-  const [introStarted, setIntroStarted] = useState(false);
 
   useEffect(() => {
     heroTouchIntroComplete = false;
@@ -899,8 +900,7 @@ function HeroHeadlineTouchIntro({
 
     if (skipIntro) {
       schedule(0, () => {
-        setIntroStarted(true);
-        setStage(6);
+        setStage(5);
         setEmojiPinned(true);
         setPlayComplex(true);
       });
@@ -916,10 +916,7 @@ function HeroHeadlineTouchIntro({
     const afterLine3Ms = Math.max(INTRO_STEP_MS, TOUCH_MARKER_DRAW_MS);
 
     let t = PORTRAIT_LEAD_MS;
-    schedule(t, () => {
-      setIntroStarted(true);
-      setStage(1);
-    });
+    schedule(t, () => setStage(1));
     t += INTRO_STEP_MS;
     schedule(t, () => {
       setStage(2);
@@ -934,24 +931,19 @@ function HeroHeadlineTouchIntro({
       setStage(5);
       setPlayComplex(true);
     });
-    t += INTRO_STEP_MS;
-    schedule(t, () => setStage(6));
-    t += READ_FADE_MS;
     t += COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS;
     schedule(t, () => dispatchHeroTouchIntroComplete());
 
     return () => timers.forEach(clearTimeout);
   }, []);
 
-  const showLine = (line: 1 | 2 | 3 | 4 | 5 | 6) => stage >= line;
+  const showLine = (line: 1 | 2 | 3 | 4 | 5) => stage >= line;
 
   return (
     <div
       className={`landing-hero-headline @container w-full max-w-full ${landingLayout ? "max-w-none pl-0 lg:pl-0" : "mx-auto"}`}
     >
-      <h1
-        className={`${h1TouchClass} hero-touch-intro w-full max-w-full ${introStarted ? "" : "rise"}`}
-      >
+      <h1 className={`${h1TouchClass} hero-touch-intro w-full max-w-full`}>
         <TouchPhraseLine>
           <span className="relative inline-block">
             <ReadChunk visible={showLine(1)}>I design</ReadChunk>
@@ -971,8 +963,7 @@ function HeroHeadlineTouchIntro({
           <ReadChunk visible={showLine(4)}>{TOUCH_SOLUTIONS_LINE}</ReadChunk>
         </TouchPhraseLine>
         <TouchComplexSystemsIntro
-          line5Visible={showLine(5)}
-          line6Visible={showLine(6)}
+          visible={showLine(5)}
           playOnce={playComplex}
         />
       </h1>
