@@ -15,17 +15,17 @@ export const ABOUT_HERO = {
   titleStart: "I love creating something",
   titleEm: "out of nothing.",
   creativeBlurb:
-    "Whether through product design, drawing, painting, singing, or writing, I love expressing myself creatively—bringing clarity, warmth, and structure to blank canvases and complex systems alike. Grounded in science and psychology, I apply systems-level thinking to craft products that solve both real human needs and meaningful business problems.",
+    "Whether I create through product design, drawing, painting, singing, or writing, I love expressing myself creatively. I bring clarity, warmth, and structure to blank canvases and complex systems.",
   storyBlurb:
-    "I believe every product tells a story through its experience. When design aligns with people's mental models and resonates emotionally, a product starts to feel personal—turning everyday usability into lasting trust, loyalty, and business growth.",
+    "My science and psychology background has given me a unique foundation in systems-level thinking and emotional design which enables me to create products that feel personal. I believe that when we lead with empathy, this personal connection is what transforms everyday usability into deep trust, loyalty, and business growth.",
   photo: {
-    src: undefined as string | undefined,
-    alt: "Portrait of Makayla Jun",
+    src: "/images/about/portrait.jpg",
+    alt: "Portrait of Makayla Jun smiling outdoors in a light blazer",
     label: "Pro portrait · 1200 × 1500",
   },
   photoSecondary: {
-    src: undefined as string | undefined,
-    alt: "Makayla Jun at work",
+    src: "/images/about/candid.jpg",
+    alt: "Candid portrait of Makayla Jun smiling in a denim jacket",
     label: "Candid · 1:1",
   },
 };
