@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, type KeyboardEvent } from "react";
 import type { MemorySlide } from "@/lib/home/landing";
+import { CONTAINER_IMAGE_SIZES } from "@/components/case-study/shared";
 import { MediaPlaceholder } from "@/components/home/MediaPlaceholder";
 
 type MemoriesCarouselDialogProps = {
@@ -61,7 +62,7 @@ export function MemoriesCarouselDialog({
       onKeyDown={onKeyDown}
       aria-labelledby="memories-dialog-title"
       aria-describedby="memories-dialog-caption"
-      className="m-auto w-[min(1040px,calc(100vw-32px))] overflow-hidden rounded-card bg-oatmeal p-0 text-ink shadow-dialog backdrop:bg-ink/30 backdrop:backdrop-blur-md"
+      className="m-auto w-[calc(100vw-32px)] max-w-layout-landing overflow-hidden rounded-card bg-oatmeal p-0 text-ink shadow-dialog backdrop:bg-ink/30 backdrop:backdrop-blur-md"
     >
       <div className="relative p-3 md:p-4">
         <button
@@ -94,7 +95,7 @@ export function MemoriesCarouselDialog({
             ratio: "16/10",
           }}
           className="rounded-image"
-          sizes="1040px"
+          sizes={CONTAINER_IMAGE_SIZES}
         />
 
         <div className="mt-6 flex flex-col gap-6 px-2 pb-2 md:px-4 md:pb-4">
