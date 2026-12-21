@@ -42,7 +42,7 @@ function Hero() {
         </h1>
 
         <div
-          className="rise relative mx-auto w-[calc(100%-2rem)] max-w-[16.5rem] min-w-0 pb-8 sm:col-start-2 sm:row-start-1 sm:row-span-2 sm:mx-0 sm:w-full sm:max-w-none sm:self-start sm:pb-0"
+          className="rise relative mx-auto w-[calc(100%-2rem)] max-w-[16.5rem] min-w-0 pb-8 sm:col-start-2 sm:row-start-1 sm:row-span-2 sm:mx-0 sm:w-full sm:max-w-none sm:self-center sm:pb-6 md:pb-8 lg:pb-9"
           style={d(200)}
         >
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-card bg-[#e6e3de] shadow-card">
@@ -53,7 +53,7 @@ function Hero() {
               priority
             />
           </div>
-          <div className="absolute bottom-0 -left-3 w-[52%] -rotate-3 rounded-image bg-white p-1.5 shadow-card-hover sm:-bottom-6 sm:-left-2 sm:p-2 md:-bottom-8 md:-left-3 md:w-[54%] lg:-bottom-9 lg:-left-6">
+          <div className="absolute bottom-0 -left-3 w-[52%] -rotate-3 rounded-image bg-white p-1.5 shadow-card-hover sm:-left-2 sm:p-2 md:-left-3 md:w-[54%] lg:-left-6">
             <div className="relative aspect-square overflow-hidden rounded-control bg-[#e6e3de]">
               <ImageSlot
                 image={ABOUT_HERO.photoSecondary}
