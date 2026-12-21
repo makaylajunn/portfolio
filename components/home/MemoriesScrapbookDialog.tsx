@@ -14,7 +14,6 @@ import {
   ScrapbookBackCover,
   ScrapbookContentPage,
   ScrapbookFrontCover,
-  ScrapbookInsideBackBoard,
 } from "@/components/home/ScrapbookPages";
 
 type MemoriesScrapbookDialogProps = {
@@ -23,8 +22,8 @@ type MemoriesScrapbookDialogProps = {
   scrapbook: ScrapbookConfig;
 };
 
-// Desktop spreads: 0=Front Cover, 1=p1+p2, 2=p3+p4, 3=p5+InsideBackBoard, 4=Back Cover
-const DESKTOP_MAX_SPREAD = 4;
+// Desktop spreads: 0=Front Cover, 1=p1+p2, 2=p3+p4, 3=p5+Back Cover
+const DESKTOP_MAX_SPREAD = 3;
 // Mobile single pages: 0=Front Cover, 1..5=p1..p5, 6=Back Cover
 const MOBILE_MAX_PAGE = 6;
 const FLIP_DURATION_MS = 780;
@@ -48,15 +47,13 @@ function spreadToMobilePage(spread: number): number {
   if (spread <= 0) return 0;
   if (spread === 1) return 1;
   if (spread === 2) return 3;
-  if (spread === 3) return 5;
-  return MOBILE_MAX_PAGE;
+  return 5;
 }
 
 function mobilePageToSpread(page: number): number {
   if (page <= 0) return 0;
   if (page <= 2) return 1;
   if (page <= 4) return 2;
-  if (page === 5) return 3;
   return DESKTOP_MAX_SPREAD;
 }
 
@@ -202,15 +199,10 @@ export function MemoriesScrapbookDialog({
     if (delta < -45) goMobileTo(mobileIndex - 1);
   };
 
-  const bookPosition: "cover" | "open" | "back" =
-    spreadIndex === 0
-      ? "cover"
-      : spreadIndex === DESKTOP_MAX_SPREAD
-        ? "back"
-        : "open";
+  const bookPosition: "cover" | "open" = spreadIndex === 0 ? "cover" : "open";
 
-  // Chronological 2-page spreads with zero blank opening page:
-  // Cover → [Page 1 | Page 2] → [Page 3 | Page 4] → [Page 5 | Inside Back Board] → Back Cover
+  // Chronological 2-page spreads with zero blank pages:
+  // Cover → [Page 1 | Page 2] → [Page 3 | Page 4] → [Page 5 | Back Cover]
   const desktopSheets = [
     {
       id: "sheet-0",
@@ -264,13 +256,14 @@ export function MemoriesScrapbookDialog({
     },
     {
       id: "sheet-3",
-      front: <ScrapbookInsideBackBoard onNext={() => goDesktopTo(4)} />,
-      back: (
+      front: (
         <ScrapbookBackCover
           scrapbook={scrapbook}
           onRestart={() => goDesktopTo(0)}
+          variant="spread-right"
         />
       ),
+      back: null,
     },
   ];
 
@@ -316,8 +309,7 @@ export function MemoriesScrapbookDialog({
     `Front Cover — ${scrapbook.coverTitle}`,
     `${p1.location} ${p1.year} and ${p2.location} ${p2.year}`,
     `${p3.location} ${p3.year} and ${p4.location} ${p4.year}`,
-    `${p5.location} ${p5.year}`,
-    `Back Cover — ${scrapbook.backCoverFooter}`,
+    `${p5.location} ${p5.year} and Back Cover — ${scrapbook.backCoverFooter}`,
   ];
 
   const activeAnnouncement = isDesktop
