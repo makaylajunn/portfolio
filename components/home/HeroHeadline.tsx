@@ -11,9 +11,6 @@ import {
   type ReactNode,
 } from "react";
 
-const useIsomorphicLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
 import { LANDING_HERO } from "@/lib/home/landing";
 import {
   HERO_TOUCH_INTRO_COMPLETE,

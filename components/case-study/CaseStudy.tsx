@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ContactFooter } from "@/components/ContactFooter";
+import { TextLink } from "@/components/TextLink";
 import type {
   CaseStudyContent,
   ChangeMedia,
@@ -140,15 +141,9 @@ function HeroSection({ hero }: { hero: Hero }) {
       {hero.links?.length ? (
         <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
           {hero.links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noreferrer"
-              className="font-mono text-label uppercase underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
-            >
-              {l.label} →
-            </a>
+            <TextLink key={l.label} href={l.href}>
+              {l.label}
+            </TextLink>
           ))}
         </div>
       ) : null}

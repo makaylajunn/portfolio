@@ -5,31 +5,8 @@ import Link from "next/link";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { CarePortalMark } from "@/components/home/CarePortalMark";
 import { MemoriesScrapbookDialog } from "@/components/home/MemoriesScrapbookDialog";
+import { TextLink } from "@/components/TextLink";
 import type { LandingWorkProject } from "@/lib/home/landing";
-
-function ExternalArrowLink({
-  label,
-  href,
-  className = "",
-}: {
-  label: string;
-  href: string;
-  className?: string;
-}) {
-  const isExternal = href.startsWith("http");
-
-  return (
-    <a
-      href={href}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noreferrer" : undefined}
-      className={`inline-flex items-center font-mono text-base font-medium leading-normal uppercase text-landing-bio underline decoration-from-font underline-offset-4 transition-colors duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep ${className}`.trim()}
-    >
-      {label} →
-      {isExternal ? <span className="sr-only"> (opens in a new tab)</span> : null}
-    </a>
-  );
-}
 
 function CompanyMark({
   company,
@@ -191,11 +168,9 @@ export function WorkProjectCard({
         {/* Left col bottom: Press links pinned to align with description bottom */}
         <div className="work-project-card__press-links flex flex-col items-start gap-2 lg:col-start-1 lg:row-start-3 lg:mt-8 lg:self-end">
           {project.headerPressLinks.map((link) => (
-            <ExternalArrowLink
-              key={link.label}
-              label={link.label}
-              href={link.href}
-            />
+            <TextLink key={link.label} href={link.href}>
+              {link.label}
+            </TextLink>
           ))}
         </div>
       </div>
@@ -285,11 +260,9 @@ export function WorkProjectCard({
             <SpecRow label="Links" isLast>
               <div className="work-project-card__footer-links flex w-fit flex-col items-start gap-2.5">
                 {project.footerLinks.map((link) => (
-                  <ExternalArrowLink
-                    key={`footer-${link.label}`}
-                    label={link.label}
-                    href={link.href}
-                  />
+                  <TextLink key={`footer-${link.label}`} href={link.href}>
+                    {link.label}
+                  </TextLink>
                 ))}
               </div>
             </SpecRow>

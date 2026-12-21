@@ -24,7 +24,7 @@ Tokens live in `app/globals.css` (`@theme inline`). This file is the written sta
 |---|---|---|---|
 | Primary | Lora (serif) | `font-primary` | Headings, display, pull quotes, case-study titles |
 | Secondary | Plus Jakarta Sans | `font-secondary` | Body copy, UI text, buttons, nav |
-| Mono | DM Mono | `font-mono` | Labels, metadata, timelines, eyebrows (uppercase, tracked) |
+| Mono | DM Mono | `font-mono` | Labels, metadata, timelines, eyebrows, and underlined text links (`TextLink`, 14px medium) |
 | Logo | Vibur | `font-logo` | The wordmark only. MUST NOT be used anywhere else. |
 
 - Limit each family to two weights.
@@ -102,8 +102,9 @@ Rules:
 
 ## 4. Color
 
-- Layers, from raw to specific: (1) primitives (`oatmeal #faf9f7`, `ink #403a3a`, `sand #f1ece4`, `slate-deep #1f2a33`, plus `ink-muted` and `ink-muted-soft`), (2) semantic (`background`, `foreground`), (3) component-level (build these only when a component needs its own).
+- Layers, from raw to specific: (1) primitives (`oatmeal #faf9f7`, `ink #403a3a`, `sand #f1ece4`, `slate-deep #1f2a33`, `link #0082b2`, `link-hover #006388`, plus `ink-muted` and `ink-muted-soft`), (2) semantic (`background`, `foreground`, `link`), (3) component-level (build these only when a component needs its own).
 - Components use semantic or named tokens. Do not introduce new raw hex values in components.
+- Text links use `TextLink` (`components/TextLink.tsx`): DM Mono Medium (`font-mono font-medium`), 14px (`text-sm`), underlined, `text-link` (`#0082b2`) with `hover:text-link-hover` (`#006388`) and `active:text-slate-deep`.
 - Measured contrast (approximate): `ink` on `oatmeal` is about 10.6:1, `ink-muted` about 7:1, `ink-muted-soft` about 5.4:1. All pass 4.5:1 for small text.
 - Define hover, active, focus, and disabled colors for every interactive element.
 - Dark mode is a project decision. If added, the code MUST NOT assume light mode.
