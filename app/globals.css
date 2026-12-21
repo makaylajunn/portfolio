@@ -1566,7 +1566,7 @@ body:has(dialog[open]) {
     border-radius: 0.25rem;
   }
 
-  /* Bunny lightbox: panel hugs image + 1.5rem padding on all sides (500px art). */
+  /* Bunny lightbox: panel hugs image + close button above (no overlap, 500px art). */
   .hero-subtext-illustration-dialog {
     width: fit-content;
     max-width: calc(100vw - 3rem);

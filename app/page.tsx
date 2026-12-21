@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ContactFooter } from "@/components/ContactFooter";
 import { PETALTIMER } from "@/lib/fun/petaltimer";
-import { CONTAINER } from "@/components/case-study/shared";
+import { CONTAINER, CONTAINER_IMAGE_SIZES } from "@/components/case-study/shared";
 import { LandingHero } from "@/components/home/LandingHero";
 import { LandingWorkSection } from "@/components/home/LandingWorkSection";
 import { usePageEnterReplay } from "@/lib/pageEnterReplay";
@@ -424,7 +424,7 @@ function ProjectDialog({
         if (e.target === e.currentTarget) onClose();
       }}
       aria-labelledby="project-dialog-title"
-      className="m-auto w-[min(1040px,calc(100vw-32px))] overflow-hidden rounded-card bg-oatmeal p-0 text-ink shadow-dialog backdrop:bg-ink/30 backdrop:backdrop-blur-md"
+      className="m-auto w-[calc(100vw-32px)] max-w-layout-landing overflow-hidden rounded-card bg-oatmeal p-0 text-ink shadow-dialog backdrop:bg-ink/30 backdrop:backdrop-blur-md"
     >
       {project ? (
         <>
@@ -451,7 +451,7 @@ function ProjectDialog({
                 label={`${project.title} · image`}
                 glyph={project.glyph}
                 tone={project.tone}
-                sizes="1040px"
+                sizes={CONTAINER_IMAGE_SIZES}
               />
             </div>
 
