@@ -22,7 +22,7 @@
   /** Text link blue from design system and darkened hover state. */
   --color-link: #0082b2;
   --color-link-hover: #006388;
-  /** Figma divider & scope chip fill (2645:162). */
+  /** Figma divider line (2645:162). */
   --color-divider: #cfd0d1;
   /** Figma case-study media placeholder fill (2645:148). */
   --color-placeholder: #d9d9d9;

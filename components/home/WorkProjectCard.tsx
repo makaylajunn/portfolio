@@ -60,7 +60,7 @@ function ScopeChips({ tags }: { tags: readonly string[] }) {
     <ul className="flex flex-wrap items-center gap-2">
       {tags.map((tag) => (
         <li key={tag}>
-          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-divider px-2.5 py-1 font-secondary text-sm font-normal leading-normal text-ink">
+          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-sand px-2.5 py-1 font-secondary text-sm font-normal leading-normal text-ink">
             {tag}
           </span>
         </li>
