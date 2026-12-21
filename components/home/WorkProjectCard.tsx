@@ -16,14 +16,17 @@ function ExternalArrowLink({
   href: string;
   className?: string;
 }) {
+  const isExternal = href.startsWith("http");
+
   return (
     <a
       href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel={href.startsWith("http") ? "noreferrer" : undefined}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noreferrer" : undefined}
       className={`inline-flex items-center font-mono text-base font-medium leading-normal uppercase text-landing-bio underline decoration-from-font underline-offset-4 transition-colors duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep ${className}`.trim()}
     >
       {label} →
+      {isExternal ? <span className="sr-only"> (opens in a new tab)</span> : null}
     </a>
   );
 }
@@ -99,7 +102,7 @@ type WorkProjectCardProps = {
  * Mobile stack preserves landing-spec order: logo → title/dates → description → memories → press → case card.
  * Desktop (lg+): logo row above; two-column tenure summary (480px left / 425px right) aligned on top baseline
  * with press links pinned to bottom-left; 100px gap to the 1px bordered case study card (2645:130) with
- * custom "read more" circle hover cursor.
+ * custom "read more" circle hover cursor and spec rows (Duration, Role, Scope chips, Links).
  */
 export function WorkProjectCard({
   project,
@@ -249,7 +252,7 @@ export function WorkProjectCard({
           )}
         </div>
 
-        {/* Title, subline, specs, and right-aligned footer links — Figma 2645:131 */}
+        {/* Title, subline, and spec rows — Figma 2645:131 */}
         <div className="flex flex-col gap-6">
           <div className="work-project-card__outcome flex flex-col gap-4">
             <h3 className="work-project-card__outcome-headline font-primary text-xl leading-[1.35] font-normal text-ink text-balance md:text-2xl md:leading-[1.35]">
@@ -265,39 +268,38 @@ export function WorkProjectCard({
             </p>
           </div>
 
-          <div className="flex flex-col gap-9 sm:items-end">
-            <div className="work-project-card__specs w-full">
-              <SpecRow label="Duration">
-                {project.specs.durationDetail ? (
-                  <>
-                    {project.specs.duration}{" "}
-                    <span className="text-landing-bio">
-                      {project.specs.durationDetail}
-                    </span>
-                  </>
-                ) : (
-                  project.specs.duration
-                )}
-              </SpecRow>
-              <SpecRow label="Role">{project.specs.role}</SpecRow>
-              <SpecRow label="Scope" isLast>
-                <ScopeChips tags={project.specs.scopeTags} />
-              </SpecRow>
-            </div>
-
-            <div
-              onPointerEnter={() => setOverFooterLinks(true)}
-              onPointerLeave={() => setOverFooterLinks(false)}
-              className="work-project-card__footer-links relative z-10 flex w-full flex-col items-start gap-2 sm:w-auto sm:items-end sm:text-right"
-            >
-              {project.footerLinks.map((link) => (
-                <ExternalArrowLink
-                  key={`footer-${link.label}`}
-                  label={link.label}
-                  href={link.href}
-                />
-              ))}
-            </div>
+          <div className="work-project-card__specs w-full">
+            <SpecRow label="Duration">
+              {project.specs.durationDetail ? (
+                <>
+                  {project.specs.duration}{" "}
+                  <span className="text-landing-bio">
+                    {project.specs.durationDetail}
+                  </span>
+                </>
+              ) : (
+                project.specs.duration
+              )}
+            </SpecRow>
+            <SpecRow label="Role">{project.specs.role}</SpecRow>
+            <SpecRow label="Scope">
+              <ScopeChips tags={project.specs.scopeTags} />
+            </SpecRow>
+            <SpecRow label="Links" isLast>
+              <div
+                onPointerEnter={() => setOverFooterLinks(true)}
+                onPointerLeave={() => setOverFooterLinks(false)}
+                className="work-project-card__footer-links relative z-10 flex w-fit flex-col items-start gap-2.5"
+              >
+                {project.footerLinks.map((link) => (
+                  <ExternalArrowLink
+                    key={`footer-${link.label}`}
+                    label={link.label}
+                    href={link.href}
+                  />
+                ))}
+              </div>
+            </SpecRow>
           </div>
         </div>
       </div>
