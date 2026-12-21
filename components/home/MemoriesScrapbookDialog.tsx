@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
   type KeyboardEvent,
   type TouchEvent,
 } from "react";
@@ -27,6 +28,7 @@ const DESKTOP_MAX_SPREAD = 3;
 // Mobile single pages: 0=Front Cover, 1..5=p1..p5, 6=Back Cover
 const MOBILE_MAX_PAGE = 6;
 const FLIP_DURATION_MS = 780;
+const MOBILE_CLOSE_DURATION_MS = 650;
 const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
 
 function subscribeDesktopViewport(onChange: () => void) {
@@ -80,13 +82,14 @@ export function MemoriesScrapbookDialog({
 }: MemoriesScrapbookDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const turningTimerRef = useRef<number | null>(null);
+  const mobileCloseTimerRef = useRef<number | null>(null);
   const touchStartXRef = useRef<number | null>(null);
 
   const [spreadIndex, setSpreadIndex] = useState(0);
   const [mobileIndex, setMobileIndex] = useState(0);
   const [turningSheets, setTurningSheets] = useState<number[]>([]);
-  const [flipDirection, setFlipDirection] = useState<"forward" | "backward">(
-    "forward",
+  const [mobileClosingFrom, setMobileClosingFrom] = useState<number | null>(
+    null,
   );
   const isDesktop = useSyncExternalStore(
     subscribeDesktopViewport,
@@ -112,6 +115,9 @@ export function MemoriesScrapbookDialog({
       if (turningTimerRef.current !== null) {
         window.clearTimeout(turningTimerRef.current);
       }
+      if (mobileCloseTimerRef.current !== null) {
+        window.clearTimeout(mobileCloseTimerRef.current);
+      }
     };
   }, []);
 
@@ -120,9 +126,14 @@ export function MemoriesScrapbookDialog({
       window.clearTimeout(turningTimerRef.current);
       turningTimerRef.current = null;
     }
+    if (mobileCloseTimerRef.current !== null) {
+      window.clearTimeout(mobileCloseTimerRef.current);
+      mobileCloseTimerRef.current = null;
+    }
     setSpreadIndex(0);
     setMobileIndex(0);
     setTurningSheets([]);
+    setMobileClosingFrom(null);
     onClose();
   }, [onClose]);
 
@@ -138,10 +149,10 @@ export function MemoriesScrapbookDialog({
         affected.push(i);
       }
 
-      setFlipDirection(clamped > spreadIndex ? "forward" : "backward");
       setTurningSheets(affected);
       setSpreadIndex(clamped);
       setMobileIndex(spreadToMobilePage(clamped));
+      setMobileClosingFrom(null);
 
       if (turningTimerRef.current !== null) {
         window.clearTimeout(turningTimerRef.current);
@@ -153,11 +164,33 @@ export function MemoriesScrapbookDialog({
     [spreadIndex],
   );
 
-  const goMobileTo = useCallback((next: number) => {
-    const clamped = Math.max(0, Math.min(MOBILE_MAX_PAGE, next));
-    setMobileIndex(clamped);
-    setSpreadIndex(mobilePageToSpread(clamped));
-  }, []);
+  const goMobileTo = useCallback(
+    (next: number) => {
+      const clamped = Math.max(0, Math.min(MOBILE_MAX_PAGE, next));
+      if (clamped === mobileIndex) return;
+
+      if (mobileCloseTimerRef.current !== null) {
+        window.clearTimeout(mobileCloseTimerRef.current);
+        mobileCloseTimerRef.current = null;
+      }
+
+      if (clamped === 0 && mobileIndex > 1) {
+        // Closing directly back to cover: keep the origin page underneath while
+        // the cover swings shut so intermediate interior pages never flash.
+        setMobileClosingFrom(mobileIndex);
+        mobileCloseTimerRef.current = window.setTimeout(() => {
+          setMobileClosingFrom(null);
+          mobileCloseTimerRef.current = null;
+        }, MOBILE_CLOSE_DURATION_MS);
+      } else {
+        setMobileClosingFrom(null);
+      }
+
+      setMobileIndex(clamped);
+      setSpreadIndex(mobilePageToSpread(clamped));
+    },
+    [mobileIndex],
+  );
 
   const stepForward = useCallback(() => {
     if (isDesktop) {
@@ -359,14 +392,12 @@ export function MemoriesScrapbookDialog({
                 const isTurning = turningSheets.includes(idx);
                 const isFrontActive = idx === spreadIndex;
                 const isBackActive = idx === spreadIndex - 1;
-                const restingZ = flipped
-                  ? idx + 1
-                  : desktopSheets.length - idx;
-                const turningZ =
-                  flipDirection === "forward"
-                    ? 20 + (desktopSheets.length - idx)
-                    : 20 + idx;
-                const zIndex = isTurning ? turningZ : restingZ;
+                // Real physical sheet order in 3D space (+3px frontmost → -3px backmost):
+                // at 0deg sheet-0 (Front Cover) is closest to the camera; at -180deg
+                // rotateY inverts Z so the topmost flipped page is closest automatically,
+                // and closing multiple sheets together smoothly transitions from Page 5
+                // to the Front Cover at -90deg with zero interior page flash.
+                const sheetZ = `${desktopSheets.length - 1 - idx * 2}px`;
 
                 return (
                   <div
@@ -374,7 +405,7 @@ export function MemoriesScrapbookDialog({
                     className="scrapbook-sheet"
                     data-flipped={flipped ? "true" : "false"}
                     data-turning={isTurning ? "true" : "false"}
-                    style={{ zIndex }}
+                    style={{ "--sheet-z": sheetZ } as CSSProperties}
                   >
                     <div
                       className="scrapbook-face scrapbook-face--front"
@@ -406,13 +437,29 @@ export function MemoriesScrapbookDialog({
         >
           <div className="scrapbook-mobile-stage relative h-[min(550px,calc(100dvh-9rem))] w-[min(350px,calc(100vw-3.5rem))]">
             {mobilePages.map((page, idx) => {
-              const state =
+              let state: "past" | "current" | "future" | "hidden" =
                 idx < mobileIndex
                   ? "past"
                   : idx === mobileIndex
                     ? "current"
                     : "future";
-              const zIndex = mobilePages.length - idx;
+
+              if (mobileClosingFrom !== null && mobileIndex === 0) {
+                if (idx === 0) {
+                  state = "current";
+                } else if (idx === mobileClosingFrom) {
+                  state = "future";
+                } else {
+                  state = "hidden";
+                }
+              }
+
+              const zIndex =
+                mobileClosingFrom !== null &&
+                mobileIndex === 0 &&
+                idx === mobileClosingFrom
+                  ? mobilePages.length - 1
+                  : mobilePages.length - idx;
 
               return (
                 <div
