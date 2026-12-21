@@ -515,22 +515,24 @@ function SideQuests() {
   const [open, setOpen] = useState<FunProject | null>(null);
 
   return (
-    <section id="play" className={`${CONTAINER} pb-48`}>
-      <SectionLabel icon={<FrogIcon className="size-icon-md md:size-icon-section touch:size-icon-md" />}>
-        Fun
-      </SectionLabel>
+    <section id="play" className="px-6 pb-48 md:px-10">
+      <div className="mx-auto w-full max-w-layout-landing">
+        <SectionLabel icon={<FrogIcon className="size-icon-md md:size-icon-section touch:size-icon-md" />}>
+          Fun
+        </SectionLabel>
 
-      <h2 className="reveal mt-10 mb-16 max-w-[720px] font-primary text-h2 text-balance">
-        Things I’ve done that <em>spark joy</em>
-      </h2>
+        <h2 className="reveal mt-10 mb-16 max-w-[720px] font-primary text-h2 text-balance">
+          Things I’ve done that <em>spark joy</em>
+        </h2>
 
-      <div className="grid grid-cols-1 gap-6 md:auto-rows-[88px] md:grid-cols-12">
-        {FUN_PROJECTS.map((p) => (
-          <FunTile key={p.id} project={p} onOpen={setOpen} />
-        ))}
+        <div className="grid grid-cols-1 gap-6 md:auto-rows-[88px] md:grid-cols-12">
+          {FUN_PROJECTS.map((p) => (
+            <FunTile key={p.id} project={p} onOpen={setOpen} />
+          ))}
+        </div>
+
+        <ProjectDialog project={open} onClose={() => setOpen(null)} />
       </div>
-
-      <ProjectDialog project={open} onClose={() => setOpen(null)} />
     </section>
   );
 }
