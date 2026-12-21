@@ -1904,6 +1904,10 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
+.scrapbook-face[aria-hidden="true"] {
+  pointer-events: none;
+}
+
 .scrapbook-face--front {
   border-radius: 4px 18px 18px 4px;
 }

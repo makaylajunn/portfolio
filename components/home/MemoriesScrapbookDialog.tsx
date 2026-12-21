@@ -60,33 +60,6 @@ function mobilePageToSpread(page: number): number {
   return DESKTOP_MAX_SPREAD;
 }
 
-function ArrowIcon({
-  direction,
-  className = "",
-}: {
-  direction: "left" | "right";
-  className?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      className={className}
-    >
-      {direction === "left" ? (
-        <path d="M19 12H5M11 6l-6 6 6 6" />
-      ) : (
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      )}
-    </svg>
-  );
-}
-
 function CloseIcon({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -247,21 +220,51 @@ export function MemoriesScrapbookDialog({
           onOpenClick={() => goDesktopTo(1)}
         />
       ),
-      back: <ScrapbookContentPage page={p1} side="left" />,
+      back: (
+        <ScrapbookContentPage
+          page={p1}
+          side="left"
+          onPrev={() => goDesktopTo(0)}
+        />
+      ),
     },
     {
       id: "sheet-1",
-      front: <ScrapbookContentPage page={p2} side="right" />,
-      back: <ScrapbookContentPage page={p3} side="left" />,
+      front: (
+        <ScrapbookContentPage
+          page={p2}
+          side="right"
+          onNext={() => goDesktopTo(2)}
+        />
+      ),
+      back: (
+        <ScrapbookContentPage
+          page={p3}
+          side="left"
+          onPrev={() => goDesktopTo(1)}
+        />
+      ),
     },
     {
       id: "sheet-2",
-      front: <ScrapbookContentPage page={p4} side="right" />,
-      back: <ScrapbookContentPage page={p5} side="left" />,
+      front: (
+        <ScrapbookContentPage
+          page={p4}
+          side="right"
+          onNext={() => goDesktopTo(3)}
+        />
+      ),
+      back: (
+        <ScrapbookContentPage
+          page={p5}
+          side="left"
+          onPrev={() => goDesktopTo(2)}
+        />
+      ),
     },
     {
       id: "sheet-3",
-      front: <ScrapbookInsideBackBoard />,
+      front: <ScrapbookInsideBackBoard onNext={() => goDesktopTo(4)} />,
       back: (
         <ScrapbookBackCover
           scrapbook={scrapbook}
@@ -282,11 +285,21 @@ export function MemoriesScrapbookDialog({
         />
       ),
     },
-    ...scrapbook.pages.map((page) => ({
-      id: `mobile-${page.id}`,
-      label: `${page.location} ${page.year}`,
-      content: <ScrapbookContentPage page={page} side="right" />,
-    })),
+    ...scrapbook.pages.map((page, i) => {
+      const pageIdx = i + 1;
+      return {
+        id: `mobile-${page.id}`,
+        label: `${page.location} ${page.year}`,
+        content: (
+          <ScrapbookContentPage
+            page={page}
+            side="right"
+            onPrev={() => goMobileTo(pageIdx - 1)}
+            onNext={() => goMobileTo(pageIdx + 1)}
+          />
+        ),
+      };
+    }),
     {
       id: "mobile-back",
       label: `Back Cover — ${scrapbook.backCoverFooter}`,
@@ -310,12 +323,6 @@ export function MemoriesScrapbookDialog({
   const activeAnnouncement = isDesktop
     ? desktopAnnouncements[spreadIndex]
     : mobilePages[mobileIndex]?.label ?? "";
-
-  const showBottomNavDesktop = spreadIndex > 0;
-  const showBottomNavMobile = mobileIndex > 0;
-
-  const navButtonClass =
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/90 px-4 py-2 font-secondary text-sm font-medium text-ink shadow-xs transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep disabled:pointer-events-none disabled:opacity-35";
 
   return (
     <dialog
@@ -349,26 +356,17 @@ export function MemoriesScrapbookDialog({
         {/* ================================================================
             DESKTOP TWO-PAGE 3D BOOK (md and above)
             ================================================================ */}
-        <div className="hidden flex-col items-center px-2 pb-1 md:flex md:px-4">
-          <div className="scrapbook-stage relative h-[min(560px,calc(100dvh-14rem))] w-[min(860px,calc(100vw-7rem))]">
+        <div className="hidden flex-col items-center px-2 pb-2 md:flex md:px-4">
+          <div className="scrapbook-stage relative h-[min(600px,calc(100dvh-9rem))] w-[min(860px,calc(100vw-7rem))]">
             <div
               className="scrapbook-book h-full w-full"
               data-position={bookPosition}
             >
-              {/* Subtle ribbon bookmark peeking below the center spine when open */}
-              <div
-                aria-hidden
-                className={`pointer-events-none absolute -bottom-5 left-1/2 z-0 h-7 w-3 -translate-x-1/2 bg-careportal-brand/85 transition-opacity duration-500 ${
-                  bookPosition === "open" ? "opacity-100" : "opacity-0"
-                }`}
-                style={{
-                  clipPath: "polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%)",
-                }}
-              />
-
               {desktopSheets.map((sheet, idx) => {
                 const flipped = idx < spreadIndex;
                 const isTurning = turningSheets.includes(idx);
+                const isFrontActive = idx === spreadIndex;
+                const isBackActive = idx === spreadIndex - 1;
                 const restingZ = flipped
                   ? idx + 1
                   : desktopSheets.length - idx;
@@ -388,13 +386,13 @@ export function MemoriesScrapbookDialog({
                   >
                     <div
                       className="scrapbook-face scrapbook-face--front"
-                      aria-hidden={flipped}
+                      aria-hidden={!isFrontActive}
                     >
                       {sheet.front}
                     </div>
                     <div
                       className="scrapbook-face scrapbook-face--back"
-                      aria-hidden={!flipped}
+                      aria-hidden={!isBackActive}
                     >
                       {sheet.back}
                     </div>
@@ -403,49 +401,18 @@ export function MemoriesScrapbookDialog({
               })}
             </div>
           </div>
-
-          {/* Bottom Previous / Next CTAs below the book (shown once opened) */}
-          <div className="mt-6 flex min-h-11 items-center justify-center gap-3">
-            {showBottomNavDesktop ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => goDesktopTo(spreadIndex - 1)}
-                  aria-label="Previous page"
-                  className={navButtonClass}
-                >
-                  <ArrowIcon direction="left" className="size-icon-sm shrink-0" />
-                  <span>Previous</span>
-                </button>
-                {spreadIndex < DESKTOP_MAX_SPREAD ? (
-                  <button
-                    type="button"
-                    onClick={() => goDesktopTo(spreadIndex + 1)}
-                    aria-label="Next page"
-                    className={navButtonClass}
-                  >
-                    <span>Next</span>
-                    <ArrowIcon
-                      direction="right"
-                      className="size-icon-sm shrink-0"
-                    />
-                  </button>
-                ) : null}
-              </>
-            ) : null}
-          </div>
         </div>
 
         {/* ================================================================
             MOBILE SINGLE-PAGE 3D BOOK (below md)
-            Crisp single-page 3D flip (no horizontal camera slide) + bottom CTAs
+            Crisp single-page 3D flip (no horizontal camera slide) with on-page arrows
             ================================================================ */}
         <div
-          className="flex flex-col items-center pb-1 md:hidden"
+          className="flex flex-col items-center pb-2 md:hidden"
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          <div className="scrapbook-mobile-stage relative h-[min(510px,calc(100dvh-14.5rem))] w-[min(350px,calc(100vw-3.5rem))]">
+          <div className="scrapbook-mobile-stage relative h-[min(550px,calc(100dvh-9rem))] w-[min(350px,calc(100vw-3.5rem))]">
             {mobilePages.map((page, idx) => {
               const state =
                 idx < mobileIndex
@@ -467,37 +434,6 @@ export function MemoriesScrapbookDialog({
                 </div>
               );
             })}
-          </div>
-
-          {/* Bottom Previous / Next CTAs below the book (shown once opened) */}
-          <div className="mt-5 flex min-h-11 items-center justify-center gap-3">
-            {showBottomNavMobile ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => goMobileTo(mobileIndex - 1)}
-                  aria-label="Previous page"
-                  className={navButtonClass}
-                >
-                  <ArrowIcon direction="left" className="size-icon-sm shrink-0" />
-                  <span>Previous</span>
-                </button>
-                {mobileIndex < MOBILE_MAX_PAGE ? (
-                  <button
-                    type="button"
-                    onClick={() => goMobileTo(mobileIndex + 1)}
-                    aria-label="Next page"
-                    className={navButtonClass}
-                  >
-                    <span>Next</span>
-                    <ArrowIcon
-                      direction="right"
-                      className="size-icon-sm shrink-0"
-                    />
-                  </button>
-                ) : null}
-              </>
-            ) : null}
           </div>
         </div>
       </div>
