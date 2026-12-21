@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { CarePortalMark } from "@/components/home/CarePortalMark";
 import { MemoriesScrapbookDialog } from "@/components/home/MemoriesScrapbookDialog";
 import { TextLink } from "@/components/TextLink";
@@ -79,26 +79,16 @@ type WorkProjectCardProps = {
  * Mobile stack: logo → title/dates + view memories CTA (16px below dates) → description → press → case card.
  * Desktop (lg+): logo row above; two-column tenure summary (480px left / 425px right) aligned on top baseline
  * with view memories 16px below dates and press links pinned to bottom-left; 100px gap to the 1px bordered
- * case study card (2645:130) with custom "read more" hover cursor scoped to title, subtext, duration, role, and scope.
+ * case study card (2645:130) with standard clickable pointer over image, title, subtext, duration, role, and scope.
  */
 export function WorkProjectCard({
   project,
   className = "",
 }: WorkProjectCardProps) {
   const [memoriesOpen, setMemoriesOpen] = useState(false);
-  const [showReadMoreCursor, setShowReadMoreCursor] = useState(false);
-  const readMoreZoneRef = useRef<HTMLDivElement>(null);
 
   function openMemories() {
     setMemoriesOpen(true);
-  }
-
-  function updateReadMorePosition(e: PointerEvent<HTMLDivElement>) {
-    const el = readMoreZoneRef.current;
-    if (!el || e.pointerType !== "mouse") return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--cursor-x", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--cursor-y", `${e.clientY - rect.top}px`);
   }
 
   return (
@@ -176,97 +166,73 @@ export function WorkProjectCard({
       </div>
 
       {/* Case Study Card — Figma 2645:130 (100px below tenure summary on desktop) */}
-      <div className="work-case-card work-project-card__impact relative mt-14 flex flex-col gap-6 rounded-2xl border border-ink p-4 transition-shadow duration-300 ease-out hover:shadow-card sm:p-6 lg:mt-[6.25rem]">
-        {/* Media frame — Figma 2645:148 (496px tall on desktop, 10px radius, #d9d9d9) */}
-        <div className="work-project-card__media relative h-56 w-full overflow-hidden rounded-[0.625rem] bg-placeholder sm:h-80 lg:h-[31rem]">
-          {project.media.src ? (
-            <Image
-              src={project.media.src}
-              alt={project.media.alt}
-              fill
-              sizes="(min-width: 62.5rem) 62.5rem, 100vw"
-              className="object-cover"
-            />
-          ) : (
-            <div
-              role="img"
-              aria-label={project.media.alt}
-              className="size-full bg-placeholder"
-            />
-          )}
-        </div>
+      <div className="work-case-card work-project-card__impact relative mt-14 flex flex-col rounded-2xl border border-ink p-4 transition-shadow duration-300 ease-out hover:shadow-card sm:p-6 lg:mt-[6.25rem]">
+        {/* Clickable card zone: image, title, subtext, duration, role, and scope */}
+        <div className="work-case-card__clickable-area relative flex flex-col gap-6">
+          {/* Media frame — Figma 2645:148 (496px tall on desktop, 10px radius, #d9d9d9) */}
+          <div className="work-project-card__media relative h-56 w-full overflow-hidden rounded-[0.625rem] bg-placeholder sm:h-80 lg:h-[31rem]">
+            {project.media.src ? (
+              <Image
+                src={project.media.src}
+                alt={project.media.alt}
+                fill
+                sizes="(min-width: 62.5rem) 62.5rem, 100vw"
+                className="object-cover"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={project.media.alt}
+                className="size-full bg-placeholder"
+              />
+            )}
+          </div>
 
-        {/* Title, subline, and spec rows — Figma 2645:131 */}
-        <div className="flex flex-col">
-          {/* Scoped hover/click zone: title, subtext, duration, role, and scope only */}
-          <div
-            ref={readMoreZoneRef}
-            data-read-more-cursor={showReadMoreCursor ? "active" : "idle"}
-            onPointerEnter={(e) => {
-              if (e.pointerType !== "mouse") return;
-              updateReadMorePosition(e);
-              setShowReadMoreCursor(true);
-            }}
-            onPointerMove={updateReadMorePosition}
-            onPointerLeave={() => setShowReadMoreCursor(false)}
-            onPointerCancel={() => setShowReadMoreCursor(false)}
-            className="work-case-card__read-more-zone relative flex flex-col gap-6"
-          >
-            {/* Pointer-following 'read more' circle cursor (scoped to this zone only) */}
-            <span
-              aria-hidden
-              className="work-case-card__cursor pointer-events-none absolute top-0 left-0 z-30"
-            >
-              <span className="work-case-card__cursor-bubble flex size-[5.5rem] items-center justify-center rounded-full bg-slate-deep px-2 text-center font-mono text-label leading-tight uppercase text-oatmeal shadow-pill">
-                read more
-              </span>
-            </span>
-
-            <div className="work-project-card__outcome flex flex-col gap-4">
-              <h3 className="work-project-card__outcome-headline font-primary text-xl leading-[1.35] font-normal text-ink text-balance md:text-2xl md:leading-[1.35]">
-                <Link
-                  href={project.caseStudyHref}
-                  className="work-case-card__stretch-link after:absolute after:inset-0 after:z-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
-                >
-                  {project.outcomeHeadline}
-                </Link>
-              </h3>
-              <p className="font-secondary text-base font-normal leading-normal text-ink text-pretty md:text-body-lg">
-                {project.outcomeLead}
-              </p>
-            </div>
-
-            <div className="work-project-card__specs w-full">
-              <SpecRow label="Duration">
-                {project.specs.durationDetail ? (
-                  <>
-                    {project.specs.duration}{" "}
-                    <span className="text-landing-bio">
-                      {project.specs.durationDetail}
-                    </span>
-                  </>
-                ) : (
-                  project.specs.duration
-                )}
-              </SpecRow>
-              <SpecRow label="Role">{project.specs.role}</SpecRow>
-              <SpecRow label="Scope">
-                <ScopeChips tags={project.specs.scopeTags} />
-              </SpecRow>
-            </div>
+          {/* Title, subline, and spec rows — Figma 2645:131 */}
+          <div className="work-project-card__outcome flex flex-col gap-4">
+            <h3 className="work-project-card__outcome-headline font-primary text-xl leading-[1.35] font-normal text-ink text-balance md:text-2xl md:leading-[1.35]">
+              <Link
+                href={project.caseStudyHref}
+                className="work-case-card__stretch-link cursor-pointer after:absolute after:inset-0 after:z-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
+              >
+                {project.outcomeHeadline}
+              </Link>
+            </h3>
+            <p className="font-secondary text-base font-normal leading-normal text-ink text-pretty md:text-body-lg">
+              {project.outcomeLead}
+            </p>
           </div>
 
           <div className="work-project-card__specs w-full">
-            <SpecRow label="Links" isLast>
-              <div className="work-project-card__footer-links flex w-fit flex-col items-start gap-2.5">
-                {project.footerLinks.map((link) => (
-                  <TextLink key={`footer-${link.label}`} href={link.href}>
-                    {link.label}
-                  </TextLink>
-                ))}
-              </div>
+            <SpecRow label="Duration">
+              {project.specs.durationDetail ? (
+                <>
+                  {project.specs.duration}{" "}
+                  <span className="text-landing-bio">
+                    {project.specs.durationDetail}
+                  </span>
+                </>
+              ) : (
+                project.specs.duration
+              )}
+            </SpecRow>
+            <SpecRow label="Role">{project.specs.role}</SpecRow>
+            <SpecRow label="Scope">
+              <ScopeChips tags={project.specs.scopeTags} />
             </SpecRow>
           </div>
+        </div>
+
+        <div className="work-project-card__specs w-full">
+          <SpecRow label="Links" isLast>
+            <div className="work-project-card__footer-links flex w-fit flex-col items-start gap-2.5">
+              {project.footerLinks.map((link) => (
+                <TextLink key={`footer-${link.label}`} href={link.href}>
+                  {link.label}
+                </TextLink>
+              ))}
+            </div>
+          </SpecRow>
         </div>
       </div>
 
