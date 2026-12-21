@@ -90,8 +90,8 @@ Reference: `media/hero-touch-layout-mobile.png` — centered stack: portrait, ta
 1. Logo  
 2. Title  
 3. Duration / dates  
-4. Subtext (org + what I did)  
-5. View memories CTA  
+4. View memories CTA (16px directly below duration/dates)  
+5. Subtext (org + what I did)  
 6. Three press links  
 
 ---
