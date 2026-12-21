@@ -751,10 +751,10 @@ function interactionBlocked(target: EventTarget | null): boolean {
     document.body.style.overflow === "hidden" ||
     document.documentElement.style.overflow === "hidden" ||
     !!document.querySelector(
-      '[role="dialog"][data-state="open"], [aria-modal="true"]',
+      'dialog[open], [role="dialog"][data-state="open"], [aria-modal="true"]',
     ) ||
     !!el?.closest(
-      "input, textarea, select, [contenteditable='true'], [role='dialog']",
+      "input, textarea, select, [contenteditable='true'], dialog, [role='dialog']",
     )
   );
 }

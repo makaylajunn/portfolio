@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { CarePortalMark } from "@/components/home/CarePortalMark";
-import { MemoriesCarouselDialog } from "@/components/home/MemoriesCarouselDialog";
+import { MemoriesScrapbookDialog } from "@/components/home/MemoriesScrapbookDialog";
 import type { LandingWorkProject } from "@/lib/home/landing";
 
 function ExternalArrowLink({
@@ -109,13 +109,11 @@ export function WorkProjectCard({
   className = "",
 }: WorkProjectCardProps) {
   const [memoriesOpen, setMemoriesOpen] = useState(false);
-  const [memoryIndex, setMemoryIndex] = useState(0);
   const [showReadMoreCursor, setShowReadMoreCursor] = useState(false);
   const [overFooterLinks, setOverFooterLinks] = useState(false);
   const caseCardRef = useRef<HTMLDivElement>(null);
 
   function openMemories() {
-    setMemoryIndex(0);
     setMemoriesOpen(true);
   }
 
@@ -304,13 +302,10 @@ export function WorkProjectCard({
         </div>
       </div>
 
-      <MemoriesCarouselDialog
+      <MemoriesScrapbookDialog
         open={memoriesOpen}
         onClose={() => setMemoriesOpen(false)}
-        title={project.headline}
-        slides={project.memories}
-        index={memoryIndex}
-        onIndexChange={setMemoryIndex}
+        scrapbook={project.scrapbook}
       />
     </article>
   );
