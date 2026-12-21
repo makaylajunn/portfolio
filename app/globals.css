@@ -1894,18 +1894,19 @@ body:has(dialog[open]) {
   position: relative;
   transform-style: preserve-3d;
   transition: transform 720ms cubic-bezier(0.26, 0.84, 0.28, 1);
+  pointer-events: none;
 }
 
 .scrapbook-book[data-position="cover"] {
-  transform: translateX(-25%);
+  transform: translateX(-25%) translateZ(10px);
 }
 
 .scrapbook-book[data-position="open"] {
-  transform: translateX(0%);
+  transform: translateX(0%) translateZ(10px);
 }
 
 .scrapbook-book[data-position="back"] {
-  transform: translateX(25%);
+  transform: translateX(25%) translateZ(10px);
 }
 
 .scrapbook-sheet {
@@ -1918,14 +1919,15 @@ body:has(dialog[open]) {
   transform-style: preserve-3d;
   transition: transform 760ms cubic-bezier(0.32, 0.72, 0.2, 1);
   will-change: transform;
+  pointer-events: none;
 }
 
 .scrapbook-sheet[data-flipped="false"] {
-  transform: rotateY(0deg);
+  transform: rotateY(0deg) translateZ(var(--sheet-z, 0px));
 }
 
 .scrapbook-sheet[data-flipped="true"] {
-  transform: rotateY(-180deg);
+  transform: rotateY(-180deg) translateZ(var(--sheet-z, 0px));
 }
 
 .scrapbook-face {
@@ -1934,18 +1936,20 @@ body:has(dialog[open]) {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
-}
-
-.scrapbook-face[aria-hidden="true"] {
   pointer-events: none;
 }
 
+.scrapbook-face[aria-hidden="false"] {
+  pointer-events: auto;
+}
+
 .scrapbook-face--front {
+  transform: translateZ(0.2px);
   border-radius: 4px 18px 18px 4px;
 }
 
 .scrapbook-face--back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(0.2px);
   border-radius: 18px 4px 4px 18px;
 }
 
@@ -2018,6 +2022,13 @@ body:has(dialog[open]) {
   opacity: 1;
   pointer-events: none;
   transition: transform 640ms cubic-bezier(0.32, 0.72, 0.2, 1);
+}
+
+.scrapbook-mobile-leaf[data-state="hidden"] {
+  transform: rotateY(0deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
 }
 
 /* Hardcover woven slate-linen texture */
