@@ -19,6 +19,8 @@
   --color-ink-muted-soft: #6b6565;
   --color-slate-deep: #1f2a33;
   --color-sand: #f1ece4;
+  /** One shade deeper than sand for subtle surfaces like Scope pills. */
+  --color-sand-deep: #e6ddd0;
   /** Text link blue from design system and darkened hover state. */
   --color-link: #0082b2;
   --color-link-hover: #006388;
