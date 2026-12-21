@@ -1,21 +1,20 @@
 "use client";
 
-import {
-  DESKTOP_HERO_LOCK_CLASS,
-  attachDesktopLandingSplitListeners,
-} from "@/lib/home/desktopLandingSplit";
-import { useEffect } from "react";
+import { attachDesktopLandingSplitListeners } from "@/lib/home/desktopLandingSplit";
+import { useEffect, useLayoutEffect } from "react";
 
 const DESKTOP_SPLIT_MQ = "(hover: hover) and (min-width: 48rem)";
 
 export function DesktopLandingSplit() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     return attachDesktopLandingSplitListeners();
   }, []);
 
   useEffect(() => {
     if (window.matchMedia(DESKTOP_SPLIT_MQ).matches) return;
-    document.querySelector("main.home-landing")?.classList.remove(DESKTOP_HERO_LOCK_CLASS);
+    const main = document.querySelector("main.home-landing");
+    main?.removeAttribute("data-scene");
+    main?.classList.remove("home-landing--hero-lock");
   }, []);
 
   return null;

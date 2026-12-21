@@ -1628,6 +1628,7 @@ body:has(dialog[open]) {
     scroll-behavior: auto;
     scroll-padding-top: 5rem;
     overflow-anchor: none;
+    scrollbar-gutter: stable;
   }
 
   main.home-landing .home-hero-viewport,
@@ -1661,10 +1662,67 @@ body:has(dialog[open]) {
     justify-content: center;
     align-items: stretch;
     border-bottom-width: 0;
+    overflow-anchor: none;
+    transition: min-height 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  html:has(main.home-landing.home-landing--split-animating) {
+  main.home-landing[data-scene="intro"] .home-hero-viewport,
+  main.home-landing[data-scene="exiting"] .home-hero-viewport {
+    min-height: 100svh;
+  }
+
+  main.home-landing .home-landing-body {
+    overflow-anchor: none;
+    transition:
+      opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  main.home-landing[data-scene="intro"] .home-landing-body,
+  main.home-landing[data-scene="exiting"] .home-landing-body {
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     overflow: hidden;
+    transition:
+      opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-height 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 600ms;
+  }
+
+  main.home-landing[data-scene="entering"] .home-landing-body,
+  main.home-landing[data-scene="active"] .home-landing-body {
+    max-height: 500vh;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  main.home-landing .home-work-viewport {
+    position: relative;
+    top: 0;
+    opacity: 1;
+    transition:
+      opacity 450ms cubic-bezier(0.22, 1, 0.36, 1) 150ms,
+      transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+  }
+
+  main.home-landing[data-scene="intro"] .home-work-viewport,
+  main.home-landing[data-scene="exiting"] .home-work-viewport {
+    opacity: 0;
+    transform: translate3d(0, 2.75rem, 0);
+    transition-delay: 0s, 0s;
+  }
+
+  main.home-landing[data-scene-instant] :is(
+      .home-hero-viewport,
+      .home-landing-body,
+      .home-work-viewport,
+      .home-work-handoff
+    ) {
+    transition: none !important;
   }
 
   main.home-landing .home-hero-viewport > .landing-hero {
@@ -1685,12 +1743,16 @@ body:has(dialog[open]) {
     padding-top: 6rem;
   }
 
-  main.home-landing.home-landing--hero-lock .home-work-handoff {
+  main.home-landing[data-scene="intro"] .home-work-handoff,
+  main.home-landing[data-scene="exiting"] .home-work-handoff {
     padding-top: 2rem;
+    transition: padding-top 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  main.home-landing.home-landing--hero-lock .home-hero-viewport {
-    min-height: 100svh;
+  main.home-landing[data-scene="entering"] .home-work-handoff,
+  main.home-landing[data-scene="active"] .home-work-handoff {
+    padding-top: 6rem;
+    transition: padding-top 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   main.home-landing .home-landing-work-divider {
