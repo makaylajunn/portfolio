@@ -2,11 +2,46 @@
 
 import type { ImageSpec } from "@/lib/case-studies/types";
 
-export type MemorySlide = {
+export type ScrapbookCallout = {
   id: string;
+  label: string;
+  /** Semantic anchor slot for positioning the hand-drawn arrow around the photo. */
+  position: "top-left" | "bottom-right" | "top-right";
+};
+
+export type ScrapbookPhoto = {
+  id: string;
+  /** Optional real image path under /public; falls back to a tactile placeholder. */
+  src?: string;
   alt: string;
   placeholderLabel: string;
-  caption: string;
+  caption?: string;
+  callouts?: readonly ScrapbookCallout[];
+};
+
+export type ScrapbookPageLayout =
+  | "conference-2024"
+  | "conference-2025-left"
+  | "conference-2025-right"
+  | "uxdx-left"
+  | "uxdx-right";
+
+export type ScrapbookPageData = {
+  id: string;
+  pageNumber: number;
+  location: string;
+  year: string;
+  layout: ScrapbookPageLayout;
+  groupCaption?: string;
+  photos: readonly ScrapbookPhoto[];
+};
+
+export type ScrapbookConfig = {
+  coverTitle: string;
+  coverCtaLabel: string;
+  backCoverCtaLabel: string;
+  backCoverFooter: string;
+  pages: readonly ScrapbookPageData[];
 };
 
 export type TextSegment = {
@@ -34,7 +69,7 @@ export type LandingWorkProject = {
   };
   memoriesLabel: string;
   memoriesIconSrc?: string;
-  memories: readonly MemorySlide[];
+  scrapbook: ScrapbookConfig;
   headerPressLinks: readonly { label: string; href: string }[];
   footerLinks: readonly { label: string; href: string }[];
   logoSrc?: string;
@@ -60,48 +95,141 @@ export const LANDING_HERO = {
   } satisfies ImageSpec,
 };
 
-const CAREPORTAL_MEMORIES: MemorySlide[] = [
-  {
-    id: "cp-01",
-    alt: "Early responder flow sketches",
-    placeholderLabel: "Memory · sketches",
-    caption:
-      "First responder journey maps — mapping where confidence dropped before we rebuilt the flow.",
-  },
-  {
-    id: "cp-02",
-    alt: "Legacy UI audit board",
-    placeholderLabel: "Memory · audit",
-    caption:
-      "Auditing the legacy shell feature-by-feature before the 22-feature overhaul.",
-  },
-  {
-    id: "cp-03",
-    alt: "Beta launch war room",
-    placeholderLabel: "Memory · beta",
-    caption: "Dec ’24 beta launch week with engineering and customer success.",
-  },
-  {
-    id: "cp-04",
-    alt: "Responder conversion dashboard",
-    placeholderLabel: "Memory · metrics",
-    caption:
-      "Watching responder conversion lift after the new response process shipped.",
-  },
-  {
-    id: "cp-05",
-    alt: "GA release celebration",
-    placeholderLabel: "Memory · GA",
-    caption: "Mar ’25 GA — the experience leaders and responders run on today.",
-  },
-  {
-    id: "cp-06",
-    alt: "Team design critique",
-    placeholderLabel: "Memory · critique",
-    caption:
-      "Weekly critiques that kept accessibility and system patterns consistent across launches.",
-  },
-];
+const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
+  coverTitle: "my time at CarePortal",
+  coverCtaLabel: "Flip Through My Memories",
+  backCoverCtaLabel: "Revisit Memories",
+  backCoverFooter: "est. 2022",
+  pages: [
+    {
+      id: "cp-conf-2024",
+      pageNumber: 1,
+      location: "CarePortal Conference",
+      year: "2024",
+      layout: "conference-2024",
+      groupCaption: "CarePortal’s founding designers",
+      photos: [
+        {
+          id: "p1-photo-1",
+          alt: "CarePortal’s founding designers at CarePortal Conference 2024",
+          placeholderLabel: "Photo 1 · Founding designers",
+        },
+        {
+          id: "p1-photo-2",
+          alt: "CarePortal Founder & President beside the redesigned Yes, I Can Help CTA",
+          placeholderLabel: "Photo 2 · Conference stage",
+          callouts: [
+            {
+              id: "founder",
+              label: "CP’s Founder & President",
+              position: "top-left",
+            },
+            {
+              id: "cta",
+              label: "Our redesigned ‘Yes, I Can Help!’ CTA",
+              position: "bottom-right",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "cp-conf-2025-p2",
+      pageNumber: 2,
+      location: "CarePortal Conference",
+      year: "2025",
+      layout: "conference-2025-left",
+      groupCaption: "platform team! (some of us at least)",
+      photos: [
+        {
+          id: "p2-photo-1",
+          alt: "CarePortal platform team photo 1 at CarePortal Conference 2025",
+          placeholderLabel: "Photo 1 · Platform team",
+        },
+        {
+          id: "p2-photo-2",
+          alt: "CarePortal platform team photo 2 at CarePortal Conference 2025",
+          placeholderLabel: "Photo 2 · Platform team",
+        },
+      ],
+    },
+    {
+      id: "cp-conf-2025-p3",
+      pageNumber: 3,
+      location: "CarePortal Conference",
+      year: "2025",
+      layout: "conference-2025-right",
+      photos: [
+        {
+          id: "p3-photo-3",
+          alt: "Meeting live needs at the CarePortal Conference 2025 featuring the request page design",
+          placeholderLabel: "Photo 3 · Live needs",
+          caption:
+            "meeting live needs at the conference (ft. request page design)",
+        },
+        {
+          id: "p3-photo-4",
+          alt: "Chris Tomlin & his wife (Lauren Bricken Tomlin) at CarePortal Conference 2025",
+          placeholderLabel: "Photo 4 · Conference moment",
+          callouts: [
+            {
+              id: "chris-tomlin",
+              label: "Chris Tomlin & his wife (Lauren Bricken Tomlin)",
+              position: "top-right",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "uxdx-ny-2025-p4",
+      pageNumber: 4,
+      location: "UXDX NY Conference",
+      year: "2025",
+      layout: "uxdx-left",
+      groupCaption: "design team!",
+      photos: [
+        {
+          id: "p4-photo-1",
+          alt: "CarePortal design team photo 1 at UXDX NY Conference 2025",
+          placeholderLabel: "Photo 1 · Design team",
+        },
+        {
+          id: "p4-photo-2",
+          alt: "CarePortal design team photo 2 at UXDX NY Conference 2025",
+          placeholderLabel: "Photo 2 · Design team",
+        },
+        {
+          id: "p4-photo-3",
+          alt: "CarePortal design team photo 3 at UXDX NY Conference 2025",
+          placeholderLabel: "Photo 3 · Design team",
+        },
+      ],
+    },
+    {
+      id: "uxdx-ny-2025-p5",
+      pageNumber: 5,
+      location: "UXDX NY Conference",
+      year: "2025",
+      layout: "uxdx-right",
+      photos: [
+        {
+          id: "p5-photo-2",
+          alt: "Trying Vegemite for the first time at Askable's booth at UXDX NY 2025",
+          placeholderLabel: "Photo 2 · Askable’s booth",
+          caption: "Trying Vegemite for the first time at Askable's booth",
+        },
+        {
+          id: "p5-photo-3",
+          alt: "Getting design inspiration from Mercer Labs interactive art museum in New York",
+          placeholderLabel: "Photo 3 · Mercer Labs",
+          caption:
+            "Getting design inspo from Mercer Labs interactive art museum",
+        },
+      ],
+    },
+  ],
+};
 
 export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
   {
@@ -152,9 +280,9 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         "WCAG Accessibility",
       ],
     },
-    memoriesLabel: "view memories",
+    memoriesLabel: "view my memories",
     memoriesIconSrc: "/images/landing/memories-icon.svg",
-    memories: CAREPORTAL_MEMORIES,
+    scrapbook: CAREPORTAL_SCRAPBOOK,
     headerPressLinks: [
       {
         label: "white house convening",

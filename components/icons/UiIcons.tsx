@@ -1,8 +1,14 @@
 import cursorSvg from "./cursor.svg";
 import emailSvg from "./email.svg";
 import frogSvg from "./frog.svg";
+import heartSvg from "./heart.svg";
+import linkedinSvg from "./linkedin.svg";
+import readSvg from "./read.svg";
 import smileySvg from "./smiley.svg";
 import sparklesSvg from "./sparkles.svg";
+import starSvg from "./star.svg";
+import thumbtackSvg from "./thumbtack.svg";
+import tulipSvg from "./tulip.svg";
 
 /**
  * Icons from this folder. The exported files use fill="white", which would
@@ -29,7 +35,7 @@ function asSvgSource(source: unknown): string {
   throw new Error(`SVG import was not text (${typeof source} ${detail})`);
 }
 
-function readSvg(source: unknown) {
+function readSvgPaths(source: unknown) {
   const text = asSvgSource(source);
   const viewBox = text.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 21 20";
   const paths = [...text.matchAll(/<path\b[^>]*\sd="([^"]+)"/g)].map(
@@ -38,11 +44,17 @@ function readSvg(source: unknown) {
   return { viewBox, paths };
 }
 
-const cursor = readSvg(cursorSvg);
-const email = readSvg(emailSvg);
-const frog = readSvg(frogSvg);
-const smiley = readSvg(smileySvg);
-const sparkles = readSvg(sparklesSvg);
+const cursor = readSvgPaths(cursorSvg);
+const email = readSvgPaths(emailSvg);
+const frog = readSvgPaths(frogSvg);
+const heart = readSvgPaths(heartSvg);
+const linkedin = readSvgPaths(linkedinSvg);
+const readIconData = readSvgPaths(readSvg);
+const smiley = readSvgPaths(smileySvg);
+const sparkles = readSvgPaths(sparklesSvg);
+const star = readSvgPaths(starSvg);
+const thumbtack = readSvgPaths(thumbtackSvg);
+const tulip = readSvgPaths(tulipSvg);
 
 /** Sparkles geometry, shared with the animated logo mark (`LogoSparkle`). */
 export const SPARKLES_VIEWBOX = sparkles.viewBox;
@@ -125,6 +137,72 @@ export function SparklesIcon({ className = "" }: IconProps) {
         SPARKLES_PATHS.plusBottom,
         SPARKLES_PATHS.plusTop,
       ]}
+      className={className}
+    />
+  );
+}
+
+/** Open book icon (`read.svg`) used for the "Flip Through My Memories" cover CTA. */
+export function ReadIcon({ className = "" }: IconProps) {
+  return (
+    <PixelIcon
+      viewBox={readIconData.viewBox}
+      paths={readIconData.paths}
+      className={className}
+    />
+  );
+}
+
+/** Framed portrait icon (`linkedin.svg`) used for the "view my memories" CTA. */
+export function MemoriesIcon({ className = "" }: IconProps) {
+  return (
+    <PixelIcon
+      viewBox={linkedin.viewBox}
+      paths={linkedin.paths}
+      className={className}
+    />
+  );
+}
+
+/** Hand-drawn star icon (`star.svg`), used as a decorative scrapbook sticker. */
+export function StarDoodleIcon({ className = "" }: IconProps) {
+  return (
+    <PixelIcon
+      viewBox={star.viewBox}
+      paths={star.paths}
+      className={className}
+    />
+  );
+}
+
+/** Hand-drawn heart icon (`heart.svg`), used as a decorative scrapbook sticker. */
+export function HeartDoodleIcon({ className = "" }: IconProps) {
+  return (
+    <PixelIcon
+      viewBox={heart.viewBox}
+      paths={heart.paths}
+      className={className}
+    />
+  );
+}
+
+/** Hand-drawn tulip icon (`tulip.svg`), used as a decorative scrapbook sticker. */
+export function TulipDoodleIcon({ className = "" }: IconProps) {
+  return (
+    <PixelIcon
+      viewBox={tulip.viewBox}
+      paths={tulip.paths}
+      className={className}
+    />
+  );
+}
+
+/** Hand-drawn thumbtack icon (`thumbtack.svg`), used as a decorative scrapbook sticker. */
+export function ThumbtackDoodleIcon({ className = "" }: IconProps) {
+  return (
+    <PixelIcon
+      viewBox={thumbtack.viewBox}
+      paths={thumbtack.paths}
       className={className}
     />
   );
