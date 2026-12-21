@@ -3,8 +3,9 @@
 import { useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
-  Media,
+  ImageSlot,
   MONO_LABEL,
+  ratioClass,
 } from "@/components/case-study/shared";
 import { CarePortalMark } from "@/components/home/CarePortalMark";
 import { MemoriesCarouselDialog } from "@/components/home/MemoriesCarouselDialog";
@@ -46,19 +47,21 @@ function PressLink({
   className?: string;
   footer?: boolean;
 }) {
+  const isExternal = href.startsWith("http");
   const footerClass = footer
-    ? "font-mono text-base font-medium uppercase text-ink-muted decoration-ink-muted/40"
+    ? "font-mono text-sm sm:text-base font-medium uppercase text-ink decoration-ink/35"
     : "font-mono text-label uppercase text-ink decoration-ink/30";
 
   return (
     <a
       href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel={href.startsWith("http") ? "noreferrer" : undefined}
-      className={`inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors hover:text-slate-deep hover:decoration-ink ${footerClass} ${className}`.trim()}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noreferrer" : undefined}
+      className={`inline-flex max-w-full items-center gap-1.5 rounded-xs underline underline-offset-4 transition-colors hover:text-slate-deep hover:decoration-slate-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep ${footerClass} ${className}`.trim()}
     >
       {label}
       {!footer ? <ArrowUpRight className="size-icon-sm shrink-0" /> : null}
+      {isExternal ? <span className="sr-only"> (opens in a new tab)</span> : null}
     </a>
   );
 }
@@ -85,10 +88,10 @@ function CompanyMark({
 
 function SpecRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="work-project-card__spec-row border-t border-ink/10">
-      <div className="grid grid-cols-1 gap-3 py-6 md:py-8 lg:grid-cols-[5.125rem_minmax(0,1fr)] lg:items-start lg:gap-6">
-        <p className={`${MONO_LABEL} lg:pt-0.5`}>{label}</p>
-        <div className="min-w-0 font-secondary text-base leading-7 text-ink">{children}</div>
+    <div className="work-project-card__spec-row grid grid-cols-1 gap-3 border-t border-ink/15 py-6 last:pb-0 md:grid-cols-[5.125rem_minmax(0,1fr)] md:items-start md:gap-6">
+      <p className={`${MONO_LABEL} md:pt-1`}>{label}</p>
+      <div className="min-w-0 font-secondary text-base leading-relaxed text-ink">
+        {children}
       </div>
     </div>
   );
@@ -116,7 +119,8 @@ type WorkProjectCardProps = {
 /**
  * Mobile / touch stack: logo → title → dates → description → memories → press.
  * Desktop (lg+): Figma two-column — meta + CTA in col 1, description in col 2.
- * Impact block (Figma 2645:130): media → quote → specs rows → footer links bottom-right.
+ * Impact card (Figma 2645:130): bordered card with media → headline + lead →
+ * spec rows (Duration, Role, Scope chips, Links).
  */
 export function WorkProjectCard({ project, className = "" }: WorkProjectCardProps) {
   const [memoriesOpen, setMemoriesOpen] = useState(false);
@@ -169,21 +173,28 @@ export function WorkProjectCard({ project, className = "" }: WorkProjectCardProp
         ))}
       </div>
 
-      <div className="work-project-card__impact lg:col-span-2">
+      <div className="work-project-card__impact flex flex-col gap-6 rounded-2xl border border-ink p-4 sm:p-6 lg:col-span-2">
         <div className="work-project-card__media">
-          <Media framed image={project.media} sizes="(min-width: 62.5rem) 62.5rem, 100vw" />
+          <div
+            className={`relative overflow-hidden rounded-control bg-[#e6e3de] ${ratioClass(project.media.ratio)}`}
+          >
+            <ImageSlot
+              image={project.media}
+              sizes="(min-width: 62.5rem) 59.5rem, 100vw"
+            />
+          </div>
         </div>
 
-        <div className="work-project-card__outcome mt-6 space-y-4 md:mt-8">
-          <p className="work-project-card__outcome-headline font-primary text-xl leading-snug text-balance md:text-2xl md:leading-normal">
-            {project.outcomeHeadline}
-          </p>
-          <p className="max-w-[52ch] font-secondary text-base leading-7 text-ink-muted text-pretty lg:text-body-lg lg:leading-normal">
-            {project.outcomeLead}
-          </p>
-        </div>
+        <div className="flex flex-col gap-6">
+          <div className="work-project-card__outcome flex flex-col gap-4">
+            <h3 className="work-project-card__outcome-headline font-primary text-xl leading-snug text-ink text-balance md:text-2xl md:leading-snug">
+              {project.outcomeHeadline}
+            </h3>
+            <p className="font-secondary text-base text-ink text-pretty md:text-body-lg">
+              {project.outcomeLead}
+            </p>
+          </div>
 
-        <div className="mt-6 flex flex-col gap-8 md:mt-9 lg:items-end lg:gap-9">
           <div className="work-project-card__specs w-full">
             <SpecRow label="Duration">
               {project.specs.durationDetail ? (
@@ -199,17 +210,18 @@ export function WorkProjectCard({ project, className = "" }: WorkProjectCardProp
             <SpecRow label="Scope">
               <ScopeChips tags={project.specs.scopeTags} />
             </SpecRow>
-          </div>
-
-          <div className="work-project-card__footer-links flex w-full flex-col items-start gap-2 lg:w-auto lg:items-end lg:text-right">
-            {project.footerLinks.map((link) => (
-              <PressLink
-                key={`footer-${link.label}`}
-                label={`${link.label} →`}
-                href={link.href}
-                footer
-              />
-            ))}
+            <SpecRow label="Links">
+              <div className="work-project-card__footer-links flex flex-col items-start gap-2.5">
+                {project.footerLinks.map((link) => (
+                  <PressLink
+                    key={`footer-${link.label}`}
+                    label={`${link.label} →`}
+                    href={link.href}
+                    footer
+                  />
+                ))}
+              </div>
+            </SpecRow>
           </div>
         </div>
       </div>

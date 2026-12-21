@@ -110,9 +110,9 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
     descriptionMetrics:
       "Together, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
     outcomeHeadline:
-      "Redesigning the core product experience, nearly doubling response completion for families in need (30%→58%)",
+      "Designing the “Uber of Foster Care”: A core product redesign that nearly doubled response completion for families in need (30%→58%)",
     outcomeLead:
-      "A 22-feature initiative for CarePortal’s core experience meeting real needs in local communities.",
+      "I led the 22-feature core redesign that transformed a confusing, legacy workflow into a modern, user-focused platform. The redesign made it easier for anyone to aid the foster care crisis and enabled CarePortal Network Leaders to focus more on cultivating connections to grow the platform.",
     media: {
       alt: "CarePortal product UI",
       label: "Hero UI · 2400 × 1030",
