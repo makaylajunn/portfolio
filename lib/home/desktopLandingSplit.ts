@@ -18,23 +18,28 @@ export type LandingScenePhase = "intro" | "entering" | "exiting" | "active";
 
 const DESKTOP_SPLIT_MQ = "(hover: hover) and (min-width: 48rem)";
 const SCENE_STORAGE_PREFIX = "mj-landing-scene:";
-const SCENE_GUARD_TAIL_MS = 120;
+const ENTER_RELEASE_EXTRA_DELTA = 75;
+const ENTER_RELEASE_FRESH_GAP_MS = 110;
+const ENTER_RELEASE_MAX_HOLD_MS = 160;
+const ENTER_FAST_PLAYBACK_RATE = 2.4;
 
 type LegacyPhase = "split" | "collapsed";
 
 let scene: LandingScenePhase = "intro";
 let transitionTimer = 0;
-let guardUntil = 0;
 let pendingAfterActivate: Array<() => void> = [];
 let activeAnimations: Animation[] = [];
 let topScrollRaf = 0;
 let topScrollCleanup: (() => void) | null = null;
 let wheelAccum = 0;
 let lastWheelEventAt = -Infinity;
-let lastMomentumWheelAt = -Infinity;
-let lastWheelMag = 0;
 let lastReturnedToTopAt = -Infinity;
 let scrolledFromTop = false;
+let enterStartedAt = -Infinity;
+let lastEnterWheelAt = -Infinity;
+let enterExtraDelta = 0;
+let enterReleased = false;
+let exitStartedAt = -Infinity;
 
 export function isDesktopLandingSplitContext(): boolean {
   if (typeof window === "undefined") return false;
@@ -148,15 +153,16 @@ function applyScene(main: HTMLElement, next: LandingScenePhase, instant = false)
   }
 }
 
-function guardActive(): boolean {
-  return performance.now() < guardUntil;
-}
-
-function beginTransition(kind: "enter" | "exit") {
-  guardUntil =
-    performance.now() +
-    (kind === "enter" ? LANDING_SCENE_ENTER_MS : LANDING_SCENE_EXIT_MS) +
-    SCENE_GUARD_TAIL_MS;
+function releaseEnterToNativeScroll() {
+  if (enterReleased) return;
+  enterReleased = true;
+  for (const anim of activeAnimations) {
+    try {
+      anim.playbackRate = ENTER_FAST_PLAYBACK_RATE;
+    } catch {
+      /* ignore */
+    }
+  }
 }
 
 function flushPendingActivate() {
@@ -167,6 +173,22 @@ function flushPendingActivate() {
 
 function runActivate(main: HTMLElement) {
   if (scene === "active" || scene === "entering") return;
+
+  const hero = main.querySelector<HTMLElement>(
+    ".home-hero-viewport > .landing-hero",
+  );
+  const body = main.querySelector<HTMLElement>(".home-landing-body");
+
+  // FIRST: measure hero & body visual state BEFORE canceling animations (handles intro & mid-exit).
+  const wasExiting = scene === "exiting";
+  const heroBefore = hero ? hero.getBoundingClientRect().top : 0;
+  const bodyVisualBefore =
+    wasExiting && body ? body.getBoundingClientRect().top : null;
+  const bodyStartOpacity =
+    wasExiting && body
+      ? Number.parseFloat(getComputedStyle(body).opacity) || 0
+      : 0;
+
   cancelTopScroll();
   cancelActiveAnimations();
   clearTimeout(transitionTimer);
@@ -177,24 +199,17 @@ function runActivate(main: HTMLElement) {
     return;
   }
 
-  const hero = main.querySelector<HTMLElement>(
-    ".home-hero-viewport > .landing-hero",
-  );
-  const body = main.querySelector<HTMLElement>(".home-landing-body");
   if (!hero || !body) {
     applyScene(main, "active", true);
     flushPendingActivate();
     return;
   }
 
-  // FIRST: measure hero's visual position while centered in intro (or mid-exit)
-  const heroBefore = hero.getBoundingClientRect().top;
   const vh = document.documentElement.clientHeight;
 
   // LAST: commit active layout synchronously before the browser paints
   applyScene(main, "entering");
   main.classList.add(DESKTOP_SPLIT_ANIMATING_CLASS);
-  beginTransition("enter");
 
   const heroAfter = hero.getBoundingClientRect().top;
   const bodyAfter = body.getBoundingClientRect().top;
@@ -206,10 +221,13 @@ function runActivate(main: HTMLElement) {
   // INVERT: hero starts from its exact prior position; body starts smoothly below
   // so both rise together in one unified GPU-composited motion.
   const heroDeltaY = heroBefore - heroAfter;
-  const bodyDeltaY = Math.max(
-    Math.max(0, heroDeltaY) + 64,
-    Math.min(Math.max(0, vh - dividerAfter) + 32, 260),
-  );
+  const bodyDeltaY =
+    bodyVisualBefore !== null
+      ? bodyVisualBefore - bodyAfter
+      : Math.max(
+          Math.max(0, heroDeltaY) + 64,
+          Math.min(Math.max(0, vh - dividerAfter) + 32, 260),
+        );
 
   const animations: Animation[] = [];
 
@@ -229,24 +247,31 @@ function runActivate(main: HTMLElement) {
     );
   }
 
-  animations.push(
-    body.animate(
-      [
-        { transform: `translate3d(0, ${bodyDeltaY}px, 0)` },
-        { transform: "translate3d(0, 0, 0)" },
-      ],
-      {
-        duration: LANDING_SCENE_ENTER_MS,
-        easing: LANDING_SPLIT_EASE,
+  if (Math.abs(bodyDeltaY) > 0.5) {
+    animations.push(
+      body.animate(
+        [
+          { transform: `translate3d(0, ${bodyDeltaY}px, 0)` },
+          { transform: "translate3d(0, 0, 0)" },
+        ],
+        {
+          duration: LANDING_SCENE_ENTER_MS,
+          easing: LANDING_SPLIT_EASE,
+          fill: "both",
+        },
+      ),
+    );
+  }
+
+  if (bodyStartOpacity < 0.99) {
+    animations.push(
+      body.animate([{ opacity: bodyStartOpacity }, { opacity: 1 }], {
+        duration: Math.round(LANDING_SCENE_ENTER_MS * 0.8),
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "both",
-      },
-    ),
-    body.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: Math.round(LANDING_SCENE_ENTER_MS * 0.8),
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-      fill: "both",
-    }),
-  );
+      }),
+    );
+  }
 
   activeAnimations = animations;
 
@@ -327,7 +352,7 @@ function runIntro(main: HTMLElement) {
   //    while hero glides down to exact center and body glides down & fades out.
   applyScene(main, "exiting");
   main.classList.add(DESKTOP_SPLIT_ANIMATING_CLASS);
-  beginTransition("exit");
+  exitStartedAt = performance.now();
 
   const heroStartY =
     heroVisualBefore !== null ? heroVisualBefore - heroBefore : 0;
@@ -460,7 +485,6 @@ export function scrollToTopAndExpandSplit() {
   const startY = window.scrollY;
   if (startY <= 2) {
     pendingAfterActivate = [];
-    guardUntil = 0;
     window.scrollTo(0, 0);
     runIntro(main);
     return;
@@ -469,7 +493,6 @@ export function scrollToTopAndExpandSplit() {
   cancelActiveAnimations();
   clearTimeout(transitionTimer);
   pendingAfterActivate = [];
-  guardUntil = 0;
 
   if (prefersReducedMotion()) {
     window.scrollTo(0, 0);
@@ -555,7 +578,6 @@ export function scrollToTopAndExpandSplit() {
     // hero already sits at exact `heroIntroTop` (0px jump) and body is opacity 0.
     applyScene(main, "intro", true);
     clearStyles();
-    guardUntil = 0;
   };
 
   function frame(now: number) {
@@ -603,7 +625,6 @@ export function ensureDesktopLandingCollapsed(fn: () => void) {
 
   cancelTopScroll();
   pendingAfterActivate = [];
-  guardUntil = 0;
 
   if (!main || !isDesktopLandingSplitContext()) {
     fn();
@@ -773,18 +794,6 @@ export function handleLandingWheel(event: WheelEvent) {
     cancelTopScroll();
   }
 
-  const now = performance.now();
-  const delta = wheelPixels(event);
-  const mag = Math.abs(delta);
-
-  if (guardActive() || isTransitioning()) {
-    event.preventDefault();
-    event.stopPropagation();
-    lastMomentumWheelAt = now;
-    lastWheelMag = mag;
-    return;
-  }
-
   if (
     event.ctrlKey ||
     interactionBlocked(event.target) ||
@@ -793,32 +802,79 @@ export function handleLandingWheel(event: WheelEvent) {
     return;
   }
 
+  const now = performance.now();
+  const delta = wheelPixels(event);
+  const mag = Math.abs(delta);
+  const sign = Math.sign(delta);
   const prev = lastWheelEventAt;
+  lastWheelEventAt = now;
 
-  // Absorb decaying trackpad inertia tails immediately after a scene transition,
-  // while letting fresh wheel ticks or intentional swipes scroll right away.
-  const momentumBlock =
-    now - lastMomentumWheelAt < 100 &&
-    mag <= lastWheelMag * 1.1 + 1 &&
-    now - guardUntil < 1400;
+  // During `entering` (centered intro -> active):
+  // - One gentle tick or light nudge stays at scrollY = 0 so the full reveal plays cleanly.
+  // - Any fast swipe, continued downward scrolling, or fresh downward gesture immediately
+  //   hands off to native document scroll (0 delay) while briskly finishing the GPU reveal.
+  if (scene === "entering") {
+    if (sign > 0) {
+      if (enterReleased || window.scrollY > 2) {
+        releaseEnterToNativeScroll();
+        return;
+      }
+      const isFreshGesture =
+        now - lastEnterWheelAt > ENTER_RELEASE_FRESH_GAP_MS;
+      enterExtraDelta += mag;
+      lastEnterWheelAt = now;
+      if (
+        isFreshGesture ||
+        enterExtraDelta > ENTER_RELEASE_EXTRA_DELTA ||
+        now - enterStartedAt > ENTER_RELEASE_MAX_HOLD_MS
+      ) {
+        releaseEnterToNativeScroll();
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
 
-  if (momentumBlock) {
-    event.preventDefault();
-    event.stopPropagation();
-    lastMomentumWheelAt = now;
-    lastWheelMag = mag;
+    if (sign < 0) {
+      if (window.scrollY > 2) {
+        releaseEnterToNativeScroll();
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      if (now - enterStartedAt > 180) {
+        exitStartedAt = now;
+        triggerScene(false);
+      }
+      return;
+    }
+
     return;
   }
 
-  lastWheelEventAt = now;
-  lastMomentumWheelAt = -Infinity;
+  // During `exiting` (active -> centered intro):
+  // Keep upward inertia absorbed while hero settles into center,
+  // but allow a deliberate downward scroll to smoothly reverse back into active.
+  if (scene === "exiting") {
+    event.preventDefault();
+    event.stopPropagation();
+    if (sign > 0 && now - exitStartedAt > 140 && mag >= 6) {
+      enterStartedAt = now;
+      lastEnterWheelAt = now;
+      enterExtraDelta = Math.max(0, mag - 60);
+      enterReleased = false;
+      triggerScene(true);
+    }
+    return;
+  }
 
+  // Never block native scrolling once scrolled down the page.
   if (window.scrollY > 2) {
     wheelAccum = 0;
     return;
   }
 
-  const sign = Math.sign(delta);
   const wantActivate = scene === "intro" && sign > 0;
   // Avoid accidental bounce into intro from continuous trackpad momentum arriving at y=0,
   // while allowing any discrete upward wheel tick or fresh swipe to smoothly re-center.
@@ -840,18 +896,20 @@ export function handleLandingWheel(event: WheelEvent) {
       : wheelAccum + delta;
   if (Math.abs(wheelAccum) < 4) return;
 
-  lastWheelMag = mag;
-  lastMomentumWheelAt = now;
   wheelAccum = 0;
+  if (wantActivate) {
+    enterStartedAt = now;
+    lastEnterWheelAt = now;
+    enterExtraDelta = Math.max(0, mag - 60);
+    enterReleased = false;
+  } else {
+    exitStartedAt = now;
+  }
   triggerScene(wantActivate);
 }
 
 export function handleLandingKeydown(event: KeyboardEvent) {
-  if (!isDesktopLandingSplitContext() || isTransitioning()) return;
-  if (guardActive()) {
-    event.preventDefault();
-    return;
-  }
+  if (!isDesktopLandingSplitContext()) return;
 
   const down =
     event.key === "ArrowDown" ||
@@ -868,17 +926,53 @@ export function handleLandingKeydown(event: KeyboardEvent) {
     cancelTopScroll();
   }
 
-  if (window.scrollY > 2) return;
   if (interactionBlocked(event.target)) return;
+
+  // Release immediately to native scroll if the user keeps scrolling down with keys.
+  if (scene === "entering") {
+    if (down) {
+      releaseEnterToNativeScroll();
+      return;
+    }
+    if (up && window.scrollY <= 2) {
+      event.preventDefault();
+      if (!event.repeat) {
+        exitStartedAt = performance.now();
+        triggerScene(false);
+      }
+    }
+    return;
+  }
+
+  if (scene === "exiting") {
+    event.preventDefault();
+    if (down && !event.repeat) {
+      const now = performance.now();
+      enterStartedAt = now;
+      lastEnterWheelAt = now;
+      enterExtraDelta = 0;
+      enterReleased = false;
+      triggerScene(true);
+    }
+    return;
+  }
+
+  if (window.scrollY > 2) return;
 
   if (scene === "intro" && down && !event.repeat) {
     event.preventDefault();
+    const now = performance.now();
+    enterStartedAt = now;
+    lastEnterWheelAt = now;
+    enterExtraDelta = 0;
+    enterReleased = false;
     triggerScene(true);
     return;
   }
 
   if (scene === "active" && up && !event.repeat) {
     event.preventDefault();
+    exitStartedAt = performance.now();
     triggerScene(false);
   }
 }
