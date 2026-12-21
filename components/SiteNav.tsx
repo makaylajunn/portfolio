@@ -99,7 +99,7 @@ export function SiteNav() {
   const [logoSparklePlay, setLogoSparklePlay] = useState(0);
 
   const logoClass =
-    "site-nav-logo group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-logo text-[clamp(1.25rem,6.71cqi,1.875rem)] leading-none lowercase [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent]";
+    "site-nav-logo group flex shrink-0 items-center gap-0.5 whitespace-nowrap font-logo text-[clamp(1.5rem,7.2cqi,1.875rem)] leading-none lowercase [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent]";
 
   function playLogoSparkle() {
     setLogoSparklePlay((n) => n + 1);
@@ -109,7 +109,7 @@ export function SiteNav() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 w-full max-w-full overflow-x-clip px-4 pt-4 sm:px-6 md:px-10">
       <nav
         aria-label="Primary"
-        className={`@container pointer-events-auto mx-auto flex h-14 w-full min-w-0 items-center justify-between gap-2 rounded-full border border-white/70 bg-white/40 pr-5 pl-3 shadow-glass backdrop-blur-xl backdrop-saturate-150 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent] @min-[36rem]:pr-3 @min-[36rem]:pl-5 max-w-layout-landing`}
+        className={`@container pointer-events-auto mx-auto flex h-14 w-full min-w-0 items-center justify-between gap-2 rounded-full border border-white/70 bg-white/40 pr-1.5 pl-4 shadow-glass backdrop-blur-xl backdrop-saturate-150 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent] @min-[36rem]:pr-3 @min-[36rem]:pl-5 max-w-layout-landing`}
       >
         {onHome ? (
           <a
@@ -127,7 +127,7 @@ export function SiteNav() {
           >
             <LogoWordmark />
             <LogoSparkle
-              className="size-[clamp(1rem,5.37cqi,1.5rem)] shrink-0 touch:size-icon-md"
+              className="size-icon-section shrink-0 @min-[36rem]:size-icon-lg"
               playToken={logoSparklePlay}
             />
           </a>
@@ -146,13 +146,13 @@ export function SiteNav() {
           >
             <LogoWordmark />
             <LogoSparkle
-              className="size-[clamp(1rem,5.37cqi,1.5rem)] shrink-0 touch:size-icon-md"
+              className="size-icon-section shrink-0 @min-[36rem]:size-icon-lg"
               playToken={logoSparklePlay}
             />
           </a>
         )}
 
-        <div className="site-nav-pills flex min-w-0 shrink items-center gap-1 @min-[36rem]:shrink-0 @min-[36rem]:gap-2 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent]">
+        <div className="site-nav-pills flex shrink-0 items-center gap-1 @min-[36rem]:gap-2 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent]">
           <NavPill
             href={workHref}
             scene="work"

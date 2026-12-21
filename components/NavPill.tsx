@@ -90,19 +90,15 @@ export function NavPill({
       {icon ? (
         <span
           aria-hidden
-          className="nav-pill-scene__icon inline-flex size-[clamp(1rem,4.47cqi,1.25rem)] shrink-0 items-center justify-center overflow-hidden transition-[width,opacity] duration-300 ease-out [&_svg]:size-full [&_svg]:shrink-0 @min-[36rem]:w-0 @min-[36rem]:opacity-0 @min-[36rem]:group-hover/pill:w-icon-md @min-[36rem]:group-hover/pill:opacity-100 @min-[36rem]:group-focus-visible/pill:w-icon-md @min-[36rem]:group-focus-visible/pill:opacity-100 [.nav-pill-scene--active_&]:w-[clamp(1rem,4.47cqi,1.25rem)] [.nav-pill-scene--active_&]:opacity-100"
+          className="nav-pill-scene__icon inline-flex size-icon-md shrink-0 items-center justify-center overflow-hidden transition-[width,opacity] duration-300 ease-out [&_svg]:size-full [&_svg]:shrink-0 @min-[36rem]:w-0 @min-[36rem]:opacity-0 @min-[36rem]:group-hover/pill:w-icon-md @min-[36rem]:group-hover/pill:opacity-100 @min-[36rem]:group-focus-visible/pill:w-icon-md @min-[36rem]:group-focus-visible/pill:opacity-100 [.nav-pill-scene--active_&]:w-icon-md [.nav-pill-scene--active_&]:opacity-100"
         >
           {icon}
         </span>
       ) : null}
-      <span
-        className={
-          active
-            ? "nav-pill-scene__label inline-flex items-center leading-none"
-            : "nav-pill-scene__label hidden items-center leading-none touch:inline-flex @min-[36rem]:inline-flex"
-        }
-      >
-        {children}
+      <span className="nav-pill-scene__label-wrap inline-flex items-center">
+        <span className="nav-pill-scene__label inline-flex items-center leading-none">
+          {children}
+        </span>
       </span>
     </span>
   );

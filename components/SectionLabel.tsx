@@ -19,7 +19,7 @@ export function SectionLabel({
     >
       <span
         aria-hidden
-        className="inline-flex size-icon-section shrink-0 items-center justify-center leading-none touch:size-icon-md [&_svg]:block [&_svg]:size-full"
+        className="inline-flex size-icon-md shrink-0 items-center justify-center leading-none md:size-icon-section touch:size-icon-md [&_svg]:block [&_svg]:size-full"
       >
         {icon}
       </span>

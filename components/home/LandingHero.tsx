@@ -65,7 +65,7 @@ export function LandingHero({
       className={`${LANDING_CONTAINER} landing-hero landing-hero-grid @container flex min-h-0 w-full flex-col justify-center py-4 lg:flex-1 lg:py-8`}
     >
       <div
-        className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 touch:max-w-[3.5rem] touch:w-[3.5rem] sm:max-w-[6.5rem] lg:max-w-[9.75rem] ${portraitTouchClass}`.trim()}
+        className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 sm:max-w-[6.5rem] lg:max-w-[9.75rem] ${portraitTouchClass}`.trim()}
       >
         {portrait.src ? (
           <div className="relative aspect-[194/272] w-full overflow-hidden">
