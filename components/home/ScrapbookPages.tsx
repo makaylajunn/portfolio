@@ -240,23 +240,16 @@ function PageArrowIcon({
 function PageTurnArrowButton({
   direction,
   onClick,
-  tone = "paper",
 }: {
   direction: "left" | "right";
   onClick: () => void;
-  tone?: "paper" | "linen";
 }) {
-  const toneClass =
-    tone === "linen"
-      ? "border-sand/35 bg-oatmeal/12 text-oatmeal backdrop-blur-xs hover:bg-oatmeal/22 focus-visible:outline-oatmeal"
-      : "border-ink/15 bg-white/85 text-ink shadow-xs hover:bg-sand focus-visible:outline-slate-deep";
-
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={direction === "left" ? "Previous page" : "Next page"}
-      className={`inline-flex size-9 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 touch:size-10 ${toneClass}`}
+      className="inline-flex size-9 items-center justify-center rounded-full border border-ink/15 bg-white/85 text-ink shadow-xs transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:size-10"
     >
       <PageArrowIcon direction={direction} className="size-icon-sm" />
     </button>
@@ -402,56 +395,42 @@ export function ScrapbookFrontCover({
 }
 
 /* ==========================================================================
-   INSIDE BACK BOARD (Hardcover inside board opposite Page 5 on desktop)
-   ========================================================================== */
-
-export function ScrapbookInsideBackBoard({
-  onNext,
-}: {
-  onNext?: () => void;
-}) {
-  return (
-    <div
-      aria-hidden={!onNext}
-      className="scrapbook-cover-linen relative h-full w-full p-5 sm:p-7"
-    >
-      <div className="scrapbook-gutter-right pointer-events-none absolute inset-y-0 left-0 z-20 w-9" />
-      <div className="relative flex h-full w-full flex-col justify-end rounded-[12px] border border-dashed border-sand/20 p-4 sm:p-5">
-        {onNext ? (
-          <div className="flex items-center justify-end">
-            <PageTurnArrowButton
-              direction="right"
-              onClick={onNext}
-              tone="linen"
-            />
-          </div>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-/* ==========================================================================
    BACK COVER
    ========================================================================== */
 
 export function ScrapbookBackCover({
   scrapbook,
   onRestart,
+  variant = "standalone",
 }: {
   scrapbook: ScrapbookConfig;
   onRestart: () => void;
+  variant?: "spread-right" | "standalone";
 }) {
+  const isSpreadRight = variant === "spread-right";
+
   return (
-    <div className="scrapbook-cover-linen scrapbook-cover-linen--back relative flex h-full w-full flex-col justify-between p-5 text-oatmeal sm:p-7">
-      {/* Subtle spine ridge on the right when closed to back */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-3.5 w-px bg-oatmeal/15 sm:right-4.5"
-      />
+    <div
+      className={`scrapbook-cover-linen relative flex h-full w-full flex-col justify-between p-5 text-oatmeal sm:p-7 ${
+        isSpreadRight ? "" : "scrapbook-cover-linen--back"
+      }`.trim()}
+    >
+      {isSpreadRight ? (
+        /* Center spine crease shadow when displayed opposite Page 5 on desktop */
+        <div
+          aria-hidden
+          className="scrapbook-gutter-right pointer-events-none absolute inset-y-0 left-0 z-20 w-9"
+        />
+      ) : (
+        /* Subtle spine ridge on the right when displayed standalone on mobile */
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-3.5 w-px bg-oatmeal/15 sm:right-4.5"
+        />
+      )}
 
       <div className="relative flex h-full w-full flex-col items-center justify-between rounded-[12px] border border-dashed border-sand/30 p-6 text-center">
-        {/* Center restart CTA only (all lowercase, no previous button) */}
+        {/* Center restart CTA only (all lowercase, no arrows) */}
         <div className="my-auto flex flex-col items-center">
           <button
             type="button"
