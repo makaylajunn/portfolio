@@ -1329,15 +1329,15 @@ body:has(dialog[open]) {
 
   main.home-landing .home-work-viewport {
     scroll-snap-align: none;
-    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
   }
 
   main.home-landing #work {
-    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+    margin-top: 2rem;
+    scroll-margin-top: 0;
   }
 
   main.home-landing .home-work-handoff {
-    padding-top: 2rem;
+    padding-top: 0;
   }
 
   main.home-landing .home-hero-viewport > .landing-hero {
@@ -1580,6 +1580,7 @@ body:has(dialog[open]) {
     max-width: 100%;
   }
 
+  .landing-hero-headline.hero-hover-stack,
   .landing-hero-headline .hero-hover-stack {
     font-size: var(--text-landing-tagline);
     line-height: var(--text-landing-tagline--line-height);
@@ -1622,7 +1623,7 @@ body:has(dialog[open]) {
   @supports (scroll-snap-type: y) {
     html:has(main.home-landing) {
       scroll-snap-type: none;
-      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
     }
 
     main.home-landing .home-hero-viewport {
@@ -1646,7 +1647,7 @@ body:has(dialog[open]) {
   html:has(main.home-landing) {
     scroll-snap-type: none;
     scroll-behavior: auto;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     overflow-anchor: none;
     scrollbar-gutter: stable;
   }
@@ -1660,7 +1661,7 @@ body:has(dialog[open]) {
 
   main.home-landing #work,
   main.home-landing #contact {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 0;
   }
 
   main.home-landing .home-landing-snaps {
@@ -1751,9 +1752,14 @@ body:has(dialog[open]) {
     margin-block: 0;
   }
 
-  /* Scrolled spacing (Figma 2645:159): 96px between hero bio and work divider. */
+  /* Scrolled spacing (Figma 2645:159): 96px between hero bio and work divider.
+     Placed on #work's top margin so anchor scrolling aligns directly to the Work divider & title. */
+  main.home-landing #work {
+    margin-top: 6rem;
+  }
+
   main.home-landing .home-work-handoff {
-    padding-top: 6rem;
+    padding-top: 0;
   }
 
   main.home-landing .home-landing-work-divider {

@@ -3,12 +3,16 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type AnimationEvent,
   type CSSProperties,
   type ReactNode,
 } from "react";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 import { LANDING_HERO } from "@/lib/home/landing";
 import happySvg from "./happy.svg";
@@ -100,7 +104,7 @@ export function subscribeHeroTouchIntroComplete(listener: () => void) {
 export function usePrefersNoHover() {
   const [noHover, setNoHover] = useState<boolean | null>(null);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(hover: none)");
     const apply = () => setNoHover(mq.matches);
     apply();
@@ -114,7 +118,7 @@ export function usePrefersNoHover() {
 export function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState<boolean | null>(null);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const apply = () => setReduced(mq.matches);
     apply();
@@ -198,7 +202,7 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
 function useHeroPhraseStacked() {
   const [stacked, setStacked] = useState(false);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(max-width: 47.999rem)");
     const apply = () => setStacked(mq.matches);
     apply();

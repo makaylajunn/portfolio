@@ -23,8 +23,14 @@ const USER_SCROLL_KEYS = new Set([
 ]);
 
 let activeScrollCancel: (() => void) | null = null;
+let activeHashAlignCancel: (() => void) | null = null;
 
 export function cancelSmoothScroll() {
+  if (activeHashAlignCancel) {
+    const cancelAlign = activeHashAlignCancel;
+    activeHashAlignCancel = null;
+    cancelAlign();
+  }
   if (!activeScrollCancel) return;
   const cancel = activeScrollCancel;
   activeScrollCancel = null;
@@ -35,8 +41,37 @@ function easeOutQuart(t: number) {
   return 1 - (1 - t) ** 4;
 }
 
+function clampScrollTarget(rawTop: number): number {
+  const maxScroll = Math.max(
+    0,
+    document.documentElement.scrollHeight - window.innerHeight,
+  );
+  return Math.max(0, Math.min(rawTop, maxScroll));
+}
+
+function resolveScrollTarget(top: number | (() => number)): number {
+  return clampScrollTarget(typeof top === "function" ? top() : top);
+}
+
+export function getSectionScrollTop(el: HTMLElement): number {
+  const pad =
+    Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
+    96;
+  const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  return clampScrollTarget(
+    el.getBoundingClientRect().top + window.scrollY - pad - margin,
+  );
+}
+
+export function getContactScrollTop(el: HTMLElement): number {
+  const elTop = el.getBoundingClientRect().top + window.scrollY;
+  const elHeight = el.offsetHeight;
+  const viewport = window.innerHeight;
+  return clampScrollTarget(elTop - (viewport - elHeight) / 2);
+}
+
 export function smoothScrollTo(
-  top: number,
+  top: number | (() => number),
   durationMs = NAV_SCROLL_DURATION_MS,
   onComplete?: () => void,
   onCancel?: () => void,
@@ -44,22 +79,18 @@ export function smoothScrollTo(
   cancelSmoothScroll();
   cancelDesktopTopScroll();
 
-  const maxScroll = Math.max(
-    0,
-    document.documentElement.scrollHeight - window.innerHeight,
-  );
-  const target = Math.max(0, Math.min(top, maxScroll));
+  const initialTarget = resolveScrollTarget(top);
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.scrollTo(0, target);
+    window.scrollTo(0, initialTarget);
     onComplete?.();
     return;
   }
 
   const startY = window.scrollY;
-  const delta = target - startY;
-  if (Math.abs(delta) < 1) {
-    if (delta !== 0) window.scrollTo(0, target);
+  const initialDelta = initialTarget - startY;
+  if (Math.abs(initialDelta) < 1) {
+    if (initialDelta !== 0) window.scrollTo(0, initialTarget);
     onComplete?.();
     return;
   }
@@ -118,7 +149,8 @@ export function smoothScrollTo(
   function frame(now: number) {
     if (stopped) return;
     const t = Math.min(1, (now - start) / durationMs);
-    window.scrollTo(0, startY + delta * easeOutQuart(t));
+    const currentTarget = resolveScrollTarget(top);
+    window.scrollTo(0, startY + (currentTarget - startY) * easeOutQuart(t));
     if (t < 1) rafId = requestAnimationFrame(frame);
     else stop(true);
   }
@@ -127,11 +159,7 @@ export function smoothScrollTo(
 }
 
 function scrollElementToNavTarget(el: HTMLElement, onComplete?: () => void) {
-  const pad =
-    Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
-    96;
-  const top = el.getBoundingClientRect().top + window.scrollY - pad;
-  smoothScrollTo(top, NAV_SCROLL_DURATION_MS, onComplete);
+  smoothScrollTo(() => getSectionScrollTop(el), NAV_SCROLL_DURATION_MS, onComplete);
 }
 
 export function scrollToSectionId(id: string) {
@@ -156,16 +184,6 @@ export function scrollContactIntoView(onComplete?: () => void) {
     const el = document.getElementById("contact");
     if (!el) return;
 
-    const elTop = el.getBoundingClientRect().top + window.scrollY;
-    const elHeight = el.offsetHeight;
-    const viewport = window.innerHeight;
-    let target = elTop - (viewport - elHeight) / 2;
-    const maxScroll = Math.max(
-      0,
-      document.documentElement.scrollHeight - viewport,
-    );
-    target = Math.max(0, Math.min(target, maxScroll));
-
     document.documentElement.classList.add(CONTACT_SCROLL_LOCK_CLASS);
     window.dispatchEvent(new Event(CONTACT_SECTION_ENTER));
 
@@ -180,13 +198,144 @@ export function scrollContactIntoView(onComplete?: () => void) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       cancelSmoothScroll();
       cancelDesktopTopScroll();
-      window.scrollTo(0, target);
+      window.scrollTo(0, getContactScrollTop(el));
       done();
       return;
     }
 
-    smoothScrollTo(target, NAV_SCROLL_DURATION_MS, done, unlock);
+    smoothScrollTo(
+      () => getContactScrollTop(el),
+      NAV_SCROLL_DURATION_MS,
+      done,
+      unlock,
+    );
   });
+}
+
+/**
+ * Align immediately to a hash target when landing on `/` from another route
+ * (e.g. About → Work), and keep it locked across initial hydration/font/image
+ * layout shifts until settled or the user interacts.
+ */
+export function alignSectionToHashOnLoad(id: string): () => void {
+  cancelSmoothScroll();
+  cancelDesktopTopScroll();
+
+  let cancelled = false;
+  let rafId = 0;
+  let settleTimer = 0;
+  let resizeObserver: ResizeObserver | null = null;
+
+  const isContact = id === "contact";
+
+  const alignNow = () => {
+    if (cancelled) return false;
+    const el = document.getElementById(id);
+    if (!el) return false;
+    const target = isContact ? getContactScrollTop(el) : getSectionScrollTop(el);
+    if (Math.abs(window.scrollY - target) >= 0.5) {
+      window.scrollTo(0, target);
+    }
+    return true;
+  };
+
+  const detach = () => {
+    if (cancelled) return;
+    cancelled = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (settleTimer) {
+      window.clearTimeout(settleTimer);
+      settleTimer = 0;
+    }
+    resizeObserver?.disconnect();
+    resizeObserver = null;
+    window.removeEventListener("load", onLoad);
+    window.removeEventListener("wheel", detach, true);
+    window.removeEventListener("touchstart", detach, true);
+    window.removeEventListener("pointerdown", detach, true);
+    window.removeEventListener("keydown", onKeyInterrupt, true);
+    if (isContact) {
+      document.documentElement.classList.remove(CONTACT_SCROLL_LOCK_CLASS);
+    }
+    if (activeHashAlignCancel === detach) {
+      activeHashAlignCancel = null;
+    }
+  };
+
+  const onLoad = () => {
+    alignNow();
+  };
+
+  const onKeyInterrupt = (event: KeyboardEvent) => {
+    if (USER_SCROLL_KEYS.has(event.key)) {
+      detach();
+    }
+  };
+
+  activeHashAlignCancel = detach;
+  window.addEventListener("wheel", detach, { passive: true, capture: true });
+  window.addEventListener("touchstart", detach, { passive: true, capture: true });
+  window.addEventListener("pointerdown", detach, { passive: true, capture: true });
+  window.addEventListener("keydown", onKeyInterrupt, {
+    passive: true,
+    capture: true,
+  });
+
+  revealTouchLandingImmediately();
+  ensureDesktopLandingCollapsed(() => {
+    if (cancelled) return;
+
+    if (isContact) {
+      document.documentElement.classList.add(CONTACT_SCROLL_LOCK_CLASS);
+      window.dispatchEvent(new Event(CONTACT_SECTION_ENTER));
+    }
+
+    let attempts = 0;
+    const tryAlign = () => {
+      if (cancelled) return;
+      if (alignNow()) {
+        // Re-align one frame later to catch any post-paint font/grid adjustment.
+        rafId = requestAnimationFrame(() => {
+          alignNow();
+        });
+        return;
+      }
+      if (attempts++ < 24) {
+        rafId = requestAnimationFrame(tryAlign);
+      }
+    };
+
+    tryAlign();
+
+    if (typeof ResizeObserver !== "undefined") {
+      const heroViewport = document.querySelector(".home-hero-viewport");
+      const targetEl = document.getElementById(id);
+      if (heroViewport || targetEl) {
+        resizeObserver = new ResizeObserver(() => {
+          alignNow();
+        });
+        if (heroViewport) resizeObserver.observe(heroViewport);
+        if (targetEl) resizeObserver.observe(targetEl);
+      }
+    }
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) alignNow();
+      });
+    }
+
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", onLoad, { once: true });
+    }
+
+    settleTimer = window.setTimeout(detach, 1200);
+  });
+
+  return detach;
 }
 
 export function scrollToPageTop(event?: { preventDefault: () => void }) {

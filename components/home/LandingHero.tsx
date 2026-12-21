@@ -1,18 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import { LANDING_CONTAINER } from "@/components/case-study/shared";
 import { HeroHeadline, usePrefersNoHover } from "@/components/home/HeroHeadline";
 import { HeroSubtextIllustration } from "@/components/home/HeroSubtextIllustration";
 import { MediaPlaceholder } from "@/components/home/MediaPlaceholder";
 import { LANDING_HERO } from "@/lib/home/landing";
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 /** Matches `.landing-hero-grid` pointer layout in globals.css */
 function useLandingHeroDesktopPointer() {
   const [desktopPointer, setDesktopPointer] = useState(false);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(hover: hover) and (min-width: 64rem)");
     const apply = () => setDesktopPointer(mq.matches);
     apply();

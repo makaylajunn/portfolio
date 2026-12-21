@@ -13,6 +13,7 @@ import {
 } from "@/components/icons/UiIcons";
 import { useActiveNavSection } from "@/components/useActiveNavSection";
 import {
+  alignSectionToHashOnLoad,
   scrollContactIntoView,
   scrollToSectionId,
   scrollToPageTop,
@@ -72,22 +73,7 @@ export function SiteNav() {
     const hash = window.location.hash.replace(/^#/, "");
     if (!hash) return;
 
-    let attempts = 0;
-    let frame = 0;
-
-    function tryScroll() {
-      if (document.getElementById(hash)) {
-        if (hash === "contact") scrollContactIntoView();
-        else scrollToSectionId(hash);
-        return;
-      }
-      if (attempts++ < 24) {
-        frame = requestAnimationFrame(tryScroll);
-      }
-    }
-
-    frame = requestAnimationFrame(tryScroll);
-    return () => cancelAnimationFrame(frame);
+    return alignSectionToHashOnLoad(hash);
   }, [pathname]);
 
   function goToTop(event: MouseEvent<HTMLAnchorElement>) {
