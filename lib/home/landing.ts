@@ -49,29 +49,31 @@ export type TextSegment = {
   strong?: boolean;
 };
 
+export type CaseStudySnapshot = {
+  id: string;
+  /** Case study route when published; omit for placeholder cards. */
+  href?: string;
+  title: string;
+  subtext: string;
+  media: ImageSpec;
+  topics: readonly string[];
+  /** Marks an upcoming placeholder card slot. */
+  placeholder?: boolean;
+};
+
 export type LandingWorkProject = {
   slug: string;
-  caseStudyHref: string;
   company: string;
   headline: string;
   period: string;
   descriptionParagraphs: readonly string[];
   descriptionMetrics?: string;
   descriptionMetricsSegments?: readonly TextSegment[];
-  outcomeHeadline: string;
-  outcomeLead: string;
-  media: ImageSpec;
-  specs: {
-    duration: string;
-    durationDetail?: string;
-    role: string;
-    scopeTags: readonly string[];
-  };
+  snapshots: readonly CaseStudySnapshot[];
   memoriesLabel: string;
   memoriesIconSrc?: string;
   scrapbook: ScrapbookConfig;
   headerPressLinks: readonly { label: string; href: string }[];
-  footerLinks: readonly { label: string; href: string }[];
   logoSrc?: string;
 };
 
@@ -234,7 +236,6 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
 export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
   {
     slug: "careportal-core-experience",
-    caseStudyHref: "/work/carepotal-core-experience",
     company: "CarePortal",
     logoSrc: "/images/landing/careportal-logo.svg",
     headline:
@@ -255,31 +256,42 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       { text: "$47.5M in 2025", strong: true },
       { text: "." },
     ],
-    outcomeHeadline:
-      "Designing the “Uber of Foster Care”: A core product redesign that nearly doubled response completion for families in need (30%→58%)",
-    outcomeLead:
-      "I led the 22-feature core redesign that transformed a confusing, legacy workflow into a modern, user-focused platform. The redesign made it easier for anyone to aid the foster care crisis and enabled CarePortal Network Leaders to focus more on cultivating connections to grow the platform.",
-    media: {
-      alt: "CarePortal product UI",
-      label: "Hero UI · 2400 × 1030",
-      ratio: "21/9",
-    },
-    specs: {
-      duration: "July 2022–March 2025",
-      durationDetail: "(2 years 9 months)",
-      role: "Founding Product Designer → Product Design Manager",
-      scopeTags: [
-        "Legacy Modernization",
-        "0→1",
-        "Trust & Safety",
-        "Checkout & Payments",
-        "Social & Community",
-        "Search & Discovery",
-        "Multi-Role Workflows",
-        "Design Systems",
-        "WCAG Accessibility",
-      ],
-    },
+    snapshots: [
+      {
+        id: "redesigning-core-experience",
+        href: "/work/carepotal-core-experience",
+        title:
+          "Designing the “Uber of Foster Care”: A core experience redesign that nearly doubled response completion for families in need (30%→58%)",
+        subtext:
+          "I led the designs for our 22-feature initiative to transform a confusing, legacy workflow into a modern, user-focused platform. The redesign made it easier for anyone to aid the foster care crisis and enabled CarePortal Network Leaders to focus more on cultivating connections to grow the platform.",
+        media: {
+          alt: "CarePortal core experience redesign preview",
+          label: "Core experience UI",
+          ratio: "16/10",
+        },
+        topics: [
+          "Legacy Modernization",
+          "0→1",
+          "Trust & Safety",
+          "Checkout & Payments",
+          "Social & Community",
+          "Search & Discovery",
+          "Multi-Role Workflows",
+        ],
+      },
+      {
+        id: "careportal-next-case-study",
+        title: "Title",
+        subtext: "Subtext",
+        media: {
+          alt: "Upcoming CarePortal case study preview placeholder",
+          label: "Upcoming case study",
+          ratio: "16/10",
+        },
+        topics: ["Topic"],
+        placeholder: true,
+      },
+    ],
     memoriesLabel: "view my memories",
     memoriesIconSrc: "/images/landing/memories-icon.svg",
     scrapbook: CAREPORTAL_SCRAPBOOK,
@@ -295,20 +307,6 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       {
         label: "fox news feature",
         href: "https://www.foxnews.com/video/6347390733112",
-      },
-    ],
-    footerLinks: [
-      {
-        label: "Browse requests near you",
-        href: "https://system.careportal.org/request-engagement/requests?search=",
-      },
-      {
-        label: "Beast philanthropy meeting a request",
-        href: "https://system.careportal.org/request-engagement/requests/253524",
-      },
-      {
-        label: "2025 Post-launch impact",
-        href: "https://blog.careportal.org/article/2025-impact-report/",
       },
     ],
   },

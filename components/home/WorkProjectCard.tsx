@@ -2,12 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type PointerEvent, type ReactNode } from "react";
+import { useState, type PointerEvent } from "react";
 import { CarePortalMark } from "@/components/home/CarePortalMark";
 import { MemoriesScrapbookDialog } from "@/components/home/MemoriesScrapbookDialog";
 import { MemoriesIcon } from "@/components/icons/UiIcons";
 import { TextLink } from "@/components/TextLink";
-import type { LandingWorkProject } from "@/lib/home/landing";
+import type {
+  CaseStudySnapshot,
+  LandingWorkProject,
+} from "@/lib/home/landing";
 
 function CompanyMark({
   company,
@@ -29,44 +32,83 @@ function CompanyMark({
   );
 }
 
-function SpecRow({
-  label,
-  isLast = false,
-  children,
-}: {
-  label: string;
-  isLast?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      className={`work-project-card__spec-row border-t border-divider pt-6 ${
-        isLast ? "pb-0" : "pb-6"
-      }`}
-    >
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[5.125rem_minmax(0,1fr)] sm:items-start sm:gap-6">
-        <p className="font-secondary text-base font-normal leading-normal uppercase text-landing-bio">
-          {label}
-        </p>
-        <div className="min-w-0 font-secondary text-base font-normal leading-normal text-ink">
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ScopeChips({ tags }: { tags: readonly string[] }) {
+function TopicChips({ topics }: { topics: readonly string[] }) {
   return (
     <ul className="flex flex-wrap items-center gap-2">
-      {tags.map((tag) => (
-        <li key={tag}>
-          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-sand-deep px-2.5 py-1 font-secondary text-sm font-normal leading-normal text-ink">
-            {tag}
+      {topics.map((topic) => (
+        <li key={topic}>
+          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-sand-deep px-2.5 py-1 font-secondary text-sm font-normal leading-tight text-ink">
+            {topic}
           </span>
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * Compact case-study snapshot card — Figma 2691:916 (2691:911 & 2645:130).
+ * Published snapshots wrap the card in a Next.js Link; upcoming placeholder
+ * slots render as a non-interactive card matching the same height in the grid.
+ */
+function CaseStudySnapshotCard({
+  snapshot,
+}: {
+  snapshot: CaseStudySnapshot;
+}) {
+  const inner = (
+    <>
+      <div className="work-project-card__media relative h-56 w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder lg:h-75">
+        {snapshot.media.src ? (
+          <Image
+            src={snapshot.media.src}
+            alt={snapshot.media.alt}
+            fill
+            sizes="(min-width: 768px) 31rem, 100vw"
+            className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02]"
+          />
+        ) : (
+          <div
+            role="img"
+            aria-label={snapshot.media.alt}
+            className="size-full bg-placeholder"
+          />
+        )}
+      </div>
+
+      <div className="work-project-card__outcome flex min-w-0 flex-col items-start gap-4">
+        <h3 className="work-project-card__outcome-headline font-primary text-base font-medium leading-snug text-ink">
+          {snapshot.title}
+        </h3>
+        <p className="font-secondary text-sm font-normal leading-normal text-landing-bio text-pretty">
+          {snapshot.subtext}
+        </p>
+        <TopicChips topics={snapshot.topics} />
+      </div>
+    </>
+  );
+
+  const cardBase =
+    "work-case-card flex h-full min-w-0 flex-col gap-6 rounded-2xl border border-landing-bio p-6 text-left";
+
+  if (snapshot.href) {
+    return (
+      <Link
+        href={snapshot.href}
+        className={`${cardBase} group transition-[border-color,box-shadow] duration-300 ease-out hover:border-ink hover:shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep`}
+      >
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <div
+      className={cardBase}
+      data-placeholder={snapshot.placeholder ? "true" : undefined}
+    >
+      {inner}
+    </div>
   );
 }
 
@@ -76,11 +118,11 @@ type WorkProjectCardProps = {
 };
 
 /**
- * Figma 2645:162 (CarePortal tenure summary + Redesigning Core Experience card).
- * Mobile stack: logo → title/dates + view memories CTA (16px below dates) → description → press → case card.
+ * Figma 2645:162 (CarePortal tenure summary) + 2691:916 (two-column case study snapshots).
+ * Mobile stack: logo → title/dates + view memories CTA (16px below dates) → description → press → snapshots.
  * Desktop (lg+): logo row above; two-column tenure summary (480px left / 425px right) aligned on top baseline
- * with view memories 16px below dates and press links pinned to bottom-left; 100px gap to the 1px bordered
- * case study card (2645:130) where only the media image (and bottom external links) are clickable.
+ * with view memories 16px below dates and press links pinned to bottom-left; 56px gap to the 2-column
+ * case study snapshots row (2691:916).
  */
 export function WorkProjectCard({
   project,
@@ -186,68 +228,11 @@ export function WorkProjectCard({
         </div>
       </div>
 
-      {/* Case Study Card — Figma 2645:130 (100px below tenure summary on desktop) */}
-      <div className="work-case-card work-project-card__impact relative mt-14 flex flex-col gap-6 rounded-2xl border border-ink p-4 sm:p-6 lg:mt-[6.25rem]">
-        {/* Media frame — Figma 2645:148 (496px tall on desktop, 10px radius, #d9d9d9); only clickable case-study entry */}
-        <Link
-          href={project.caseStudyHref}
-          aria-label={`Read case study: ${project.outcomeHeadline}`}
-          className="work-project-card__media group relative block h-56 w-full cursor-pointer overflow-hidden rounded-[0.625rem] bg-placeholder transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep sm:h-80 lg:h-[31rem]"
-        >
-          {project.media.src ? (
-            <Image
-              src={project.media.src}
-              alt={project.media.alt}
-              fill
-              sizes="(min-width: 62.5rem) 62.5rem, 100vw"
-              className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.01]"
-            />
-          ) : (
-            <div
-              role="img"
-              aria-label={project.media.alt}
-              className="size-full bg-placeholder"
-            />
-          )}
-        </Link>
-
-        {/* Title, subline, and spec rows — Figma 2645:131 */}
-        <div className="work-project-card__outcome flex flex-col gap-4">
-          <h3 className="work-project-card__outcome-headline font-primary text-xl leading-[1.35] font-normal text-ink text-balance md:text-2xl md:leading-[1.35]">
-            {project.outcomeHeadline}
-          </h3>
-          <p className="font-secondary text-base font-normal leading-normal text-ink text-pretty md:text-body-lg">
-            {project.outcomeLead}
-          </p>
-        </div>
-
-        <div className="work-project-card__specs w-full">
-          <SpecRow label="Duration">
-            {project.specs.durationDetail ? (
-              <>
-                {project.specs.duration}{" "}
-                <span className="text-landing-bio">
-                  {project.specs.durationDetail}
-                </span>
-              </>
-            ) : (
-              project.specs.duration
-            )}
-          </SpecRow>
-          <SpecRow label="Role">{project.specs.role}</SpecRow>
-          <SpecRow label="Scope">
-            <ScopeChips tags={project.specs.scopeTags} />
-          </SpecRow>
-          <SpecRow label="Links" isLast>
-            <div className="work-project-card__footer-links flex w-fit flex-col items-start gap-2.5">
-              {project.footerLinks.map((link) => (
-                <TextLink key={`footer-${link.label}`} href={link.href}>
-                  {link.label}
-                </TextLink>
-              ))}
-            </div>
-          </SpecRow>
-        </div>
+      {/* Case Study Snapshots — Figma 2691:916 (56px below tenure summary) */}
+      <div className="work-case-snapshots mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {project.snapshots.map((snapshot) => (
+          <CaseStudySnapshotCard key={snapshot.id} snapshot={snapshot} />
+        ))}
       </div>
 
       <MemoriesScrapbookDialog
