@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useState, type PointerEvent, type ReactNode } from "react";
 import { CarePortalMark } from "@/components/home/CarePortalMark";
 import { MemoriesScrapbookDialog } from "@/components/home/MemoriesScrapbookDialog";
+import { MemoriesIcon } from "@/components/icons/UiIcons";
 import { TextLink } from "@/components/TextLink";
 import type { LandingWorkProject } from "@/lib/home/landing";
 
@@ -91,6 +92,28 @@ export function WorkProjectCard({
     setMemoriesOpen(true);
   }
 
+  function setCtaPointer(el: HTMLElement, clientX: number, clientY: number) {
+    const r = el.getBoundingClientRect();
+    const x = ((clientX - r.left) / r.width) * 100;
+    const y = ((clientY - r.top) / r.height) * 100;
+    el.style.setProperty("--cta-x", String(x));
+    el.style.setProperty("--cta-y", String(y));
+  }
+
+  function handleCtaPointerEnter(e: PointerEvent<HTMLButtonElement>) {
+    setCtaPointer(e.currentTarget, e.clientX, e.clientY);
+  }
+
+  function handleCtaPointerMove(e: PointerEvent<HTMLButtonElement>) {
+    if (e.pointerType === "touch") return;
+    setCtaPointer(e.currentTarget, e.clientX, e.clientY);
+  }
+
+  function handleCtaPointerLeave(e: PointerEvent<HTMLButtonElement>) {
+    e.currentTarget.style.setProperty("--cta-x", "50");
+    e.currentTarget.style.setProperty("--cta-y", "50");
+  }
+
   return (
     <article
       className={`work-project-card flex flex-col border-t border-ink/10 pt-12 first:border-t-0 first:pt-0 ${className}`.trim()}
@@ -116,20 +139,18 @@ export function WorkProjectCard({
           <button
             type="button"
             onClick={openMemories}
+            onPointerEnter={handleCtaPointerEnter}
+            onPointerMove={handleCtaPointerMove}
+            onPointerLeave={handleCtaPointerLeave}
             aria-haspopup="dialog"
-            className="work-project-card__memories mt-4 inline-flex h-10 w-fit items-center justify-center gap-2 rounded-lg border border-slate-deep bg-transparent px-3 py-2 font-secondary text-base font-medium leading-normal text-slate-deep transition-colors duration-200 hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep touch:min-h-11"
+            className="work-project-card__memories memories-cta-scene mt-4 inline-flex h-10 w-fit items-center justify-center rounded-lg border border-ink/15 bg-white/50 px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink transition-[border-color,box-shadow] duration-300 hover:border-white/50 hover:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11"
           >
-            {project.memoriesIconSrc ? (
-              <Image
-                src={project.memoriesIconSrc}
-                alt=""
-                width={20}
-                height={20}
-                aria-hidden
-                className="size-icon-md shrink-0"
-              />
-            ) : null}
-            <span>{project.memoriesLabel}</span>
+            <span className="relative z-1 inline-flex items-center justify-center gap-2 text-ink">
+              {project.memoriesIconSrc ? (
+                <MemoriesIcon className="size-icon-md shrink-0" />
+              ) : null}
+              <span>{project.memoriesLabel}</span>
+            </span>
           </button>
         </div>
 

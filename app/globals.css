@@ -1239,6 +1239,85 @@ body:has(dialog[open]) {
     radial-gradient(at 88% 38%, #d8a8f0 0px, transparent 42%);
 }
 
+/* ---------- CarePortal memories CTA: nav-matched square button with CarePortal hover mesh ---------- */
+
+.memories-cta-scene {
+  --cta-x: 50;
+  --cta-y: 50;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+  touch-action: manipulation;
+  contain: paint;
+}
+
+.memories-cta-scene::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(1.05)
+    translate(
+      calc((var(--cta-x) - 50) * 0.35%),
+      calc((var(--cta-y) - 50) * 0.35%)
+    );
+  background-color: #fff6f2;
+  background-image:
+    radial-gradient(at 14% 24%, #ff8764 0px, transparent 54%),
+    radial-gradient(at 86% 20%, #5cffdb 0px, transparent 50%),
+    radial-gradient(at 82% 82%, #b381f2 0px, transparent 54%),
+    radial-gradient(at 20% 84%, #5ca8db 0px, transparent 52%),
+    radial-gradient(at 52% 46%, rgb(255 255 255 / 0.58) 0px, transparent 44%);
+  background-size: 165% 165%;
+  background-position: calc(var(--cta-x) * 1%) calc(var(--cta-y) * 1%);
+  transition:
+    opacity 0.45s ease,
+    transform 0.35s ease-out,
+    background-position 0.35s ease-out;
+}
+
+.memories-cta-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+@media (hover: hover) {
+  .memories-cta-scene:hover::before,
+  .memories-cta-scene:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .memories-cta-scene:hover::after,
+  .memories-cta-scene:focus-visible::after {
+    opacity: 0.28;
+  }
+}
+
+@media (hover: none) {
+  .memories-cta-scene:active::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .memories-cta-scene:active::after {
+    opacity: 0.28;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   @media (hover: none), (max-width: 47.999rem) {
     .nav-pill-scene,
@@ -1251,7 +1330,8 @@ body:has(dialog[open]) {
     }
   }
 
-  .nav-pill-scene::before {
+  .nav-pill-scene::before,
+  .memories-cta-scene::before {
     transform: none;
   }
 }
