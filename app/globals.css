@@ -628,10 +628,21 @@ button:disabled,
     transition: opacity 1.15s cubic-bezier(0.25, 0.8, 0.25, 1);
   }
 
+  .hero-subtext-touch.home-touch-fade--ready,
+  .hero-subtext-illustration.home-touch-fade--ready,
+  .landing-hero-portrait-slot.home-touch-fade--ready,
+  .home-touch-fade--ready {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: none;
+  }
+
   /* Scroll-driven .reveal stays at opacity 0 until in-view; while the wrapper
      was hidden that timeline never completes, so reset once we fade the block in. */
   .home-touch-fade--wait .reveal,
-  .home-touch-fade--in .reveal {
+  .home-touch-fade--in .reveal,
+  .home-touch-fade--ready .reveal {
     animation: none;
     animation-timeline: auto;
     opacity: 1;
@@ -721,6 +732,11 @@ button:disabled,
   /* HeroHeadlineTouchIntro — 20% faster than baseline durations */
   .hero-touch-intro .hero-read-chunk--on {
     animation-duration: 0.68s;
+  }
+
+  .hero-touch-intro--settled .hero-read-chunk {
+    opacity: 1;
+    animation: none;
   }
 
   .hero-touch-intro .hero-marker__ink--run,
@@ -1465,6 +1481,13 @@ body:has(dialog[open]) {
     opacity: 1;
     visibility: visible;
     transition: opacity 1.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .landing-hero-portrait-slot.home-touch-fade--ready {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: none;
   }
 
   .landing-hero-headline-slot .hero-hover-stack {

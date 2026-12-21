@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type AnimationEvent,
@@ -11,9 +12,20 @@ import {
 } from "react";
 
 import { LANDING_HERO } from "@/lib/home/landing";
+import {
+  HERO_TOUCH_INTRO_COMPLETE,
+  dispatchHeroTouchIntroComplete,
+  resetHeroTouchIntroComplete,
+  shouldSkipTouchIntro,
+  subscribeHeroTouchIntroComplete,
+  subscribeTouchLandingReveal,
+} from "@/lib/touchIntroState";
 import happySvg from "./happy.svg";
 import nervousSvg from "./nervous.svg";
 import sadSvg from "./sad.svg";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /** Touch / reduced-motion tagline: one centered phrase per line (6 steps). */
 const TOUCH_ATTUNED_LINE = "emotionally-attuned,";
@@ -62,8 +74,11 @@ function HeroEmotionIcon({
 }
 
 export const HERO_READ_STEP_MS = 520;
-/** Fired when touch hero tagline sequence finishes (incl. trust-driven close). */
-export const HERO_TOUCH_INTRO_COMPLETE = "portfolio:hero-touch-intro-complete";
+export {
+  HERO_TOUCH_INTRO_COMPLETE,
+  dispatchHeroTouchIntroComplete,
+  subscribeHeroTouchIntroComplete,
+};
 /** Touch-only headline intro pacing (20% faster than baseline). */
 const TOUCH_INTRO_SPEED = 0.8;
 const touchMs = (ms: number) => Math.round(ms * TOUCH_INTRO_SPEED);
@@ -79,28 +94,10 @@ const COMPLEX_INTRO_MS = 1200;
 /** Portrait is visible before the tagline intro begins. */
 const PORTRAIT_LEAD_MS = touchMs(520);
 
-let heroTouchIntroComplete = false;
-
-export function dispatchHeroTouchIntroComplete() {
-  if (heroTouchIntroComplete) return;
-  heroTouchIntroComplete = true;
-  window.dispatchEvent(new Event(HERO_TOUCH_INTRO_COMPLETE));
-}
-
-/** Runs immediately if the touch hero intro already finished (avoids missed events). */
-export function subscribeHeroTouchIntroComplete(listener: () => void) {
-  if (heroTouchIntroComplete) {
-    requestAnimationFrame(listener);
-  }
-  window.addEventListener(HERO_TOUCH_INTRO_COMPLETE, listener);
-  return () =>
-    window.removeEventListener(HERO_TOUCH_INTRO_COMPLETE, listener);
-}
-
 export function usePrefersNoHover() {
   const [noHover, setNoHover] = useState<boolean | null>(null);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(hover: none)");
     const apply = () => setNoHover(mq.matches);
     apply();
@@ -114,7 +111,7 @@ export function usePrefersNoHover() {
 export function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState<boolean | null>(null);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const apply = () => setReduced(mq.matches);
     apply();
@@ -242,18 +239,20 @@ function EmojiPop({
   className = "",
   popI,
   pinned,
+  animate = true,
   children,
 }: {
   className?: string;
   popI: number;
   pinned: boolean;
+  animate?: boolean;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [play, setPlay] = useState(false);
 
   useEffect(() => {
-    if (!pinned) return;
+    if (!pinned || !animate) return;
     const root = ref.current;
     if (!root) return;
 
@@ -285,13 +284,19 @@ function EmojiPop({
       cancelled = true;
       cancelAnimationFrame(frame);
     };
-  }, [pinned]);
+  }, [pinned, animate]);
+
+  const shownStatic = pinned && !animate;
 
   return (
     <span
       ref={ref}
       className={`hero-emoji-pop relative inline-block ${
-        play ? "hero-emoji-pop--shown hero-emoji-pop--anim" : ""
+        shownStatic
+          ? "hero-emoji-pop--shown"
+          : play
+            ? "hero-emoji-pop--shown hero-emoji-pop--anim"
+            : ""
       } ${className}`}
       style={{ "--pop-i": popI } as CSSProperties}
     >
@@ -404,18 +409,24 @@ function AttunedPhraseIntro({ visible }: { visible: boolean }) {
 }
 
 /** No-hover faces beside "I design": large happy, smaller sad tucked beside it, nervous on the right. */
-function TouchTaglineFaces({ pinned }: { pinned: boolean }) {
+function TouchTaglineFaces({
+  pinned,
+  animate = true,
+}: {
+  pinned: boolean;
+  animate?: boolean;
+}) {
   if (!pinned) return null;
 
   return (
     <span aria-hidden>
       <span className="pointer-events-none absolute right-[calc(100%+0.7em)] bottom-[0.15em] z-10">
         <span className="relative block w-[1.4875em]">
-          <EmojiPop popI={0} pinned={pinned}>
+          <EmojiPop popI={0} pinned={pinned} animate={animate}>
             <HeroEmotionIcon emotion="happy" className={ATTUNED_EMOTION_SIZE_INTRO_HAPPY} />
           </EmojiPop>
           <span className="absolute top-[50%] left-[50%]">
-            <EmojiPop popI={1} pinned={pinned}>
+            <EmojiPop popI={1} pinned={pinned} animate={animate}>
               <HeroEmotionIcon emotion="sad" className={ATTUNED_EMOTION_SIZE_INTRO_SAD} />
             </EmojiPop>
           </span>
@@ -423,7 +434,7 @@ function TouchTaglineFaces({ pinned }: { pinned: boolean }) {
       </span>
       {/* Sad hangs 0.174em below the happy box; match that bottom. */}
       <span className="pointer-events-none absolute bottom-[calc(0.15em-0.174em)] left-[calc(100%+0.55em)] z-10">
-        <EmojiPop popI={2} pinned={pinned}>
+        <EmojiPop popI={2} pinned={pinned} animate={animate}>
           <HeroEmotionIcon emotion="nervous" className={ATTUNED_EMOTION_SIZE_INTRO_NERVOUS} />
         </EmojiPop>
       </span>
@@ -492,42 +503,43 @@ function PsychologyPhraseHover({ index, reading }: { index: number; reading: boo
 function PsychologyPhraseIntro({
   visible,
   highlightPinned,
+  animate = true,
 }: {
   visible: boolean;
   highlightPinned: boolean;
+  animate?: boolean;
 }) {
   const [run, setRun] = useState(false);
-  const [hold, setHold] = useState(false);
-  const played = useRef(false);
-
-  const playHighlight = useCallback(() => {
-    setRun(false);
-    requestAnimationFrame(() => setRun(true));
-  }, []);
+  const [drawn, setDrawn] = useState(false);
+  const played = useRef(!animate);
 
   useEffect(() => {
+    if (!animate) {
+      played.current = true;
+      return;
+    }
     if (!visible || played.current) return;
     played.current = true;
-    playHighlight();
-  }, [visible, playHighlight]);
-
-  useEffect(() => {
-    if (highlightPinned) setHold(true);
-  }, [highlightPinned]);
+    const frame = requestAnimationFrame(() => setRun(true));
+    return () => cancelAnimationFrame(frame);
+  }, [animate, visible]);
 
   const onInkAnimationEnd = (e: AnimationEvent<HTMLSpanElement>) => {
     if (e.animationName.includes("hero-marker-draw")) {
       setRun(false);
-      setHold(true);
+      setDrawn(true);
     }
   };
+
+  const isRunning = animate && run;
+  const isHeld = (!animate && highlightPinned) || drawn;
 
   return (
     <ReadChunk visible={visible}>
       <span className="hero-marker mx-0.5 inline-block">
         <span
           aria-hidden
-          className={`hero-marker__ink ${run ? "hero-marker__ink--run" : ""} ${hold ? "hero-marker__ink--hold" : ""}`}
+          className={`hero-marker__ink ${isRunning ? "hero-marker__ink--run" : ""} ${isHeld ? "hero-marker__ink--hold" : ""}`}
           onAnimationEnd={onInkAnimationEnd}
         />
         <em className="relative italic">psychology-driven</em>
@@ -878,35 +890,35 @@ function HeroHeadlineTouchIntro({
 }: {
   landingLayout?: boolean;
 }) {
+  const [settled, setSettled] = useState(
+    () => shouldSkipTouchIntro() || window.scrollY > 48,
+  );
   /** 1–5: one phrase per stage (lines 5–6 reveal and animate together as one phrase). */
-  const [stage, setStage] = useState(0);
-  const [emojiPinned, setEmojiPinned] = useState(false);
+  const [stage, setStage] = useState(() => (settled ? 5 : 0));
+  const [emojiPinned, setEmojiPinned] = useState(() => settled);
   const [playComplex, setPlayComplex] = useState(false);
 
   useEffect(() => {
-    heroTouchIntroComplete = false;
-    setStage(0);
-    setEmojiPinned(false);
-    setPlayComplex(false);
+    if (settled) {
+      dispatchHeroTouchIntroComplete();
+      return;
+    }
+
+    resetHeroTouchIntroComplete();
 
     const timers: ReturnType<typeof setTimeout>[] = [];
     const schedule = (ms: number, fn: () => void) => {
       timers.push(setTimeout(fn, ms));
     };
 
-    const skipIntro =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      window.location.hash.replace(/^#/, "") !== "";
-
-    if (skipIntro) {
-      schedule(0, () => {
-        setStage(5);
-        setEmojiPinned(true);
-        setPlayComplex(true);
-      });
-      schedule(touchMs(80), () => dispatchHeroTouchIntroComplete());
-      return () => timers.forEach(clearTimeout);
-    }
+    const unsubReveal = subscribeTouchLandingReveal(() => {
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+      setSettled(true);
+      setStage(5);
+      setEmojiPinned(true);
+      setPlayComplex(false);
+    });
 
     Object.values(HERO_EMOTION_SRC).forEach((src) => {
       const img = new Image();
@@ -934,8 +946,11 @@ function HeroHeadlineTouchIntro({
     t += COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS;
     schedule(t, () => dispatchHeroTouchIntroComplete());
 
-    return () => timers.forEach(clearTimeout);
-  }, []);
+    return () => {
+      unsubReveal();
+      timers.forEach(clearTimeout);
+    };
+  }, [settled]);
 
   const showLine = (line: 1 | 2 | 3 | 4 | 5) => stage >= line;
 
@@ -943,11 +958,13 @@ function HeroHeadlineTouchIntro({
     <div
       className={`landing-hero-headline @container w-full max-w-full ${landingLayout ? "max-w-none pl-0 lg:pl-0" : "mx-auto"}`}
     >
-      <h1 className={`${h1TouchClass} hero-touch-intro w-full max-w-full`}>
+      <h1
+        className={`${h1TouchClass} hero-touch-intro ${settled ? "hero-touch-intro--settled" : ""} w-full max-w-full`}
+      >
         <TouchPhraseLine>
           <span className="relative inline-block">
             <ReadChunk visible={showLine(1)}>I design</ReadChunk>
-            <TouchTaglineFaces pinned={emojiPinned} />
+            <TouchTaglineFaces pinned={emojiPinned} animate={!settled} />
           </span>
         </TouchPhraseLine>
         <TouchPhraseLine>
@@ -957,6 +974,7 @@ function HeroHeadlineTouchIntro({
           <PsychologyPhraseIntro
             visible={showLine(3)}
             highlightPinned={stage >= 3}
+            animate={!settled}
           />
         </TouchPhraseLine>
         <TouchPhraseLine>
