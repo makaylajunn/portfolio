@@ -1852,3 +1852,568 @@ body:has(dialog[open]) {
     scroll-snap-stop: normal;
   }
 }
+
+/* ---------- About physical storybook ---------- */
+
+.storybook-stage {
+  perspective: 2200px;
+}
+
+.storybook-book {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 680ms cubic-bezier(0.4, 0.04, 0.2, 1);
+}
+
+.storybook-book[data-state="front"] {
+  transform: translateX(-25%);
+}
+
+.storybook-book[data-state="open"] {
+  transform: translateX(0%);
+}
+
+.storybook-book[data-state="back"] {
+  transform: translateX(25%);
+}
+
+/* Subtle hardcover board backing visible underneath open paper stacks */
+.storybook-board {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-color: var(--color-slate-deep);
+  transition: opacity 460ms cubic-bezier(0.4, 0.04, 0.2, 1);
+  pointer-events: none;
+}
+
+.storybook-board--left {
+  left: 0;
+  border-radius: 1.25rem 0.25rem 0.25rem 1.25rem;
+  box-shadow:
+    -14px 24px 44px -18px rgb(31 42 51 / 0.32),
+    0 8px 20px -10px rgb(31 42 51 / 0.2);
+}
+
+.storybook-board--right {
+  right: 0;
+  border-radius: 0.25rem 1.25rem 1.25rem 0.25rem;
+  box-shadow:
+    14px 24px 44px -18px rgb(31 42 51 / 0.32),
+    0 8px 20px -10px rgb(31 42 51 / 0.2);
+}
+
+/* Layered paper edge thickness visible along outer edges of the open book */
+.storybook-edge-stack {
+  position: absolute;
+  top: 0.625rem;
+  bottom: 0.625rem;
+  width: 0.5rem;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-sand) 80%, white) 0px,
+    color-mix(in srgb, var(--color-sand) 80%, white) 1px,
+    color-mix(in srgb, var(--color-ink) 12%, var(--color-sand)) 1px,
+    color-mix(in srgb, var(--color-ink) 12%, var(--color-sand)) 2px
+  );
+  transition: opacity 340ms ease;
+}
+
+.storybook-edge-stack--left {
+  left: 0.375rem;
+  border-radius: 0.625rem 0 0 0.625rem;
+}
+
+.storybook-edge-stack--right {
+  right: 0.375rem;
+  border-radius: 0 0.625rem 0.625rem 0;
+}
+
+/* Individual physical turning sheet (front face = right side, back face = left side) */
+.storybook-sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 680ms cubic-bezier(0.4, 0.04, 0.2, 1);
+  transition-delay: var(--flip-delay, 0ms);
+}
+
+.storybook-sheet--flipped {
+  transform: rotateY(-180deg);
+}
+
+/* Scope GPU layer promotion strictly to turning/hovered leaves */
+.storybook-sheet--turning {
+  will-change: transform;
+  transition: transform 680ms cubic-bezier(0.4, 0.04, 0.2, 1);
+  transition-delay: var(--flip-delay, 0ms);
+}
+
+/* Crisp hover page-peek on active clickable sheets (desktop pointer only, never mid-flip) */
+@media (hover: hover) {
+  .storybook-sheet--peek-right:not(.storybook-sheet--flipped):not(
+      .storybook-sheet--turning
+    ):hover {
+    will-change: transform;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: rotateY(-7deg);
+  }
+
+  .storybook-sheet--peek-left.storybook-sheet--flipped:not(
+      .storybook-sheet--turning
+    ):hover {
+    will-change: transform;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: rotateY(-173deg);
+  }
+}
+
+.storybook-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.storybook-face--back {
+  transform: rotateY(180deg);
+}
+
+/* Lightweight GPU-only lighting sweep across a sheet while it turns through 90deg */
+@keyframes storybook-turn-shade {
+  0% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.storybook-turn-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  z-index: 15;
+}
+
+.storybook-turn-shade--front {
+  background: linear-gradient(
+    to left,
+    rgb(64 58 58 / 0.14) 0%,
+    rgb(64 58 58 / 0.06) 42%,
+    transparent 85%
+  );
+}
+
+.storybook-turn-shade--back {
+  background: linear-gradient(
+    to right,
+    rgb(64 58 58 / 0.14) 0%,
+    rgb(64 58 58 / 0.06) 42%,
+    transparent 85%
+  );
+}
+
+.storybook-sheet--turning .storybook-turn-shade {
+  animation: storybook-turn-shade 680ms cubic-bezier(0.4, 0.04, 0.2, 1) both;
+  animation-delay: var(--flip-delay, 0ms);
+}
+
+/* Hardcover bookcloth texture (pure lightweight CSS gradients — no SVG filter stall) */
+.storybook-cover {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-slate-deep);
+  background-image:
+    radial-gradient(
+      circle at 22% 18%,
+      rgb(255 255 255 / 0.07) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 82% 84%,
+      rgb(0 0 0 / 0.22) 0%,
+      transparent 60%
+    );
+  color: var(--color-oatmeal);
+  box-shadow:
+    0 24px 52px -20px rgb(31 42 51 / 0.44),
+    0 6px 18px -8px rgb(31 42 51 / 0.26),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+.storybook-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 0.025) 0px,
+      rgb(255 255 255 / 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.04) 0px,
+      rgb(0 0 0 / 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.storybook-cover--front {
+  border-radius: 0.375rem 1.25rem 1.25rem 0.375rem;
+}
+
+.storybook-cover--front::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.5rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgb(0 0 0 / 0.28) 0%,
+    rgb(255 255 255 / 0.1) 36%,
+    rgb(0 0 0 / 0.2) 56%,
+    rgb(255 255 255 / 0.06) 72%,
+    transparent 100%
+  );
+}
+
+.storybook-cover--back {
+  border-radius: 1.25rem 0.375rem 0.375rem 1.25rem;
+}
+
+.storybook-cover--back::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 1.5rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgb(0 0 0 / 0.28) 0%,
+    rgb(255 255 255 / 0.1) 36%,
+    rgb(0 0 0 / 0.2) 56%,
+    rgb(255 255 255 / 0.06) 72%,
+    transparent 100%
+  );
+}
+
+/* Interior paper page sitting cleanly inside the hardcover board */
+.storybook-paper-wrap {
+  position: absolute;
+  inset: 0.5rem 0.5rem 0.5rem 0;
+}
+
+.storybook-paper-wrap--left {
+  inset: 0.5rem 0 0.5rem 0.5rem;
+}
+
+.storybook-paper {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background-color: color-mix(in srgb, var(--color-oatmeal) 72%, white);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  color: var(--color-ink);
+}
+
+.storybook-paper--right {
+  border-left: 0;
+  border-radius: 0.125rem 0.875rem 0.875rem 0.125rem;
+  background-image: linear-gradient(
+    to right,
+    rgb(64 58 58 / 0.1) 0%,
+    rgb(64 58 58 / 0.03) 4.5%,
+    transparent 14%
+  );
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.7);
+}
+
+.storybook-paper--left {
+  border-right: 0;
+  border-radius: 0.875rem 0.125rem 0.125rem 0.875rem;
+  background-image: linear-gradient(
+    to left,
+    rgb(64 58 58 / 0.1) 0%,
+    rgb(64 58 58 / 0.03) 4.5%,
+    transparent 14%
+  );
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.7);
+}
+
+/* Center spine crease shadow across open spread */
+.storybook-spine-crease {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 50%;
+  width: 2rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(64 58 58 / 0.09) 42%,
+    rgb(64 58 58 / 0.18) 50%,
+    rgb(64 58 58 / 0.09) 58%,
+    transparent 100%
+  );
+  transition: opacity 360ms ease;
+}
+
+/* Mobile two-layer single-page flip (outgoing/incoming leaf turns over revealed page) */
+.storybook-mobile-stage {
+  perspective: 1600px;
+}
+
+@keyframes storybook-mobile-leaf-next {
+  0% {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+  68% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-92deg);
+  }
+}
+
+@keyframes storybook-mobile-leaf-prev {
+  0% {
+    opacity: 0;
+    transform: rotateY(-88deg);
+  }
+  28% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes storybook-mobile-under-reveal {
+  from {
+    opacity: 0.9;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes storybook-lite-fade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.storybook-mobile-leaf {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.storybook-mobile-leaf--next {
+  animation: storybook-mobile-leaf-next 500ms cubic-bezier(0.4, 0.04, 0.2, 1)
+    both;
+}
+
+.storybook-mobile-leaf--prev {
+  animation: storybook-mobile-leaf-prev 500ms cubic-bezier(0.4, 0.04, 0.2, 1)
+    both;
+}
+
+.storybook-mobile-under--reveal {
+  animation: storybook-mobile-under-reveal 440ms cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+.storybook-mobile-page--lite {
+  animation: storybook-lite-fade 220ms ease-out both;
+}
+
+/* Mobile single-page open spread: shows center binding + faded peek of opposite page */
+.storybook-mobile-spread {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background-color: var(--color-slate-deep);
+  box-shadow: 0 22px 44px -20px rgb(31 42 51 / 0.36),
+    0 8px 18px -10px rgb(31 42 51 / 0.22);
+}
+
+.storybook-mobile-spread--left-page {
+  border-radius: 1.125rem 0.25rem 0.25rem 1.125rem;
+  padding: 0.4375rem 0 0.4375rem 0.4375rem;
+}
+
+.storybook-mobile-spread--right-page {
+  border-radius: 0.25rem 1.125rem 1.125rem 0.25rem;
+  padding: 0.4375rem 0.4375rem 0.4375rem 0;
+}
+
+.storybook-mobile-binding {
+  position: relative;
+  width: 2rem;
+  flex-shrink: 0;
+  background-color: color-mix(in srgb, var(--color-oatmeal) 72%, white);
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Spine gutter shadow where the peeking adjacent page meets the active page */
+.storybook-mobile-binding--right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgb(64 58 58 / 0.24) 0%,
+    rgb(64 58 58 / 0.11) 24%,
+    rgb(64 58 58 / 0.03) 58%,
+    transparent 100%
+  );
+}
+
+.storybook-mobile-binding--left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgb(64 58 58 / 0.24) 0%,
+    rgb(64 58 58 / 0.11) 24%,
+    rgb(64 58 58 / 0.03) 58%,
+    transparent 100%
+  );
+}
+
+/* Soft oatmeal fade over the outer binding peek so the open book dissolves naturally */
+.storybook-mobile-fade {
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.5rem;
+  width: 3rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.storybook-mobile-fade--right {
+  right: -0.125rem;
+  background: linear-gradient(
+    to left,
+    var(--color-oatmeal) 0%,
+    color-mix(in srgb, var(--color-oatmeal) 84%, transparent) 34%,
+    color-mix(in srgb, var(--color-oatmeal) 35%, transparent) 68%,
+    transparent 100%
+  );
+}
+
+.storybook-mobile-fade--left {
+  left: -0.125rem;
+  background: linear-gradient(
+    to right,
+    var(--color-oatmeal) 0%,
+    color-mix(in srgb, var(--color-oatmeal) 84%, transparent) 34%,
+    color-mix(in srgb, var(--color-oatmeal) 35%, transparent) 68%,
+    transparent 100%
+  );
+}
+
+/* Lightweight mode for Save-Data / slow (2G) connections or low-core devices:
+   skips heavy 3D perspective & shadows in favor of snappy, zero-jank transitions. */
+.storybook-root[data-motion="lite"] .storybook-stage,
+.storybook-root[data-motion="lite"] .storybook-mobile-stage {
+  perspective: none;
+}
+
+.storybook-root[data-motion="lite"] .storybook-book {
+  transition: transform 240ms ease-out;
+}
+
+.storybook-root[data-motion="lite"] .storybook-sheet {
+  transition: transform 240ms ease-out;
+  transition-delay: 0ms;
+  will-change: auto;
+}
+
+.storybook-root[data-motion="lite"] .storybook-turn-shade {
+  display: none;
+}
+
+@media (hover: hover) {
+  .storybook-root[data-motion="lite"]
+    .storybook-sheet--peek-right:not(.storybook-sheet--flipped):hover {
+    transform: rotateY(0deg);
+  }
+
+  .storybook-root[data-motion="lite"]
+    .storybook-sheet--peek-left.storybook-sheet--flipped:hover {
+    transform: rotateY(-180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storybook-book,
+  .storybook-sheet,
+  .storybook-board,
+  .storybook-edge-stack,
+  .storybook-spine-crease {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .storybook-turn-shade {
+    display: none;
+  }
+
+  .storybook-sheet--peek-right:not(.storybook-sheet--flipped):hover {
+    transform: rotateY(0deg);
+  }
+
+  .storybook-sheet--peek-left.storybook-sheet--flipped:hover {
+    transform: rotateY(-180deg);
+  }
+
+  .storybook-mobile-leaf--next,
+  .storybook-mobile-leaf--prev,
+  .storybook-mobile-under--reveal,
+  .storybook-mobile-page--lite {
+    animation: none;
+  }
+}
+
+

@@ -1,6 +1,8 @@
 import cursorSvg from "./cursor.svg";
 import emailSvg from "./email.svg";
 import frogSvg from "./frog.svg";
+import readBookSvg from "./read.svg";
+import restartSvg from "./restart.svg";
 import smileySvg from "./smiley.svg";
 import sparklesSvg from "./sparkles.svg";
 
@@ -41,6 +43,8 @@ function readSvg(source: unknown) {
 const cursor = readSvg(cursorSvg);
 const email = readSvg(emailSvg);
 const frog = readSvg(frogSvg);
+const read = readSvg(readBookSvg);
+const restart = readSvg(restartSvg);
 const smiley = readSvg(smileySvg);
 const sparkles = readSvg(sparklesSvg);
 
@@ -125,6 +129,28 @@ export function SparklesIcon({ className = "" }: IconProps) {
         SPARKLES_PATHS.plusBottom,
         SPARKLES_PATHS.plusTop,
       ]}
+      className={className}
+    />
+  );
+}
+
+/** Open storybook icon. */
+export function ReadIcon({ className = "" }: IconProps) {
+  return (
+    <PixelIcon
+      viewBox={read.viewBox}
+      paths={read.paths}
+      className={className}
+    />
+  );
+}
+
+/** Counter-clockwise restart arrow icon. */
+export function RestartIcon({ className = "" }: IconProps) {
+  return (
+    <PixelIcon
+      viewBox={restart.viewBox}
+      paths={restart.paths}
       className={className}
     />
   );
