@@ -29,7 +29,7 @@ const vibur = Vibur({
 });
 
 export const metadata: Metadata = {
-  title: "Makayla Jun — Designing for complex care systems",
+  title: "Makayla Jun ✦ Senior Product Designer",
   description:
     "Systems builder with an M.A. in Psychology and 4+ years as a founding player-coach designer. Design systems, accessibility, and 0→1 SaaS.",
 };

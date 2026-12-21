@@ -10,6 +10,14 @@ import { useEffect, useState } from "react";
 /** Keep in sync with `.home-touch-fade--in` transition in globals.css */
 export const TOUCH_BLOCK_FADE_MS = 1150;
 
+const TOUCH_LANDING_REVEAL_EVENT = "portfolio:touch-reveal-now";
+
+/** Immediately complete any pending touch intro fade when the user clicks a nav link. */
+export function revealTouchLandingImmediately() {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(TOUCH_LANDING_REVEAL_EVENT));
+}
+
 /** 0 = tagline intro only; 1 = portrait + subtext; 2 = work and below */
 export type TouchLandingStep = 0 | 1 | 2;
 
@@ -49,6 +57,14 @@ export function useTouchLandingSequence() {
 
     const timers: ReturnType<typeof setTimeout>[] = [];
 
+    const onRevealNow = () => {
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+      setStep(2);
+    };
+
+    window.addEventListener(TOUCH_LANDING_REVEAL_EVENT, onRevealNow);
+
     const unsub = subscribeHeroTouchIntroComplete(() => {
       requestAnimationFrame(() => {
         setStep(1);
@@ -59,6 +75,7 @@ export function useTouchLandingSequence() {
     });
 
     return () => {
+      window.removeEventListener(TOUCH_LANDING_REVEAL_EVENT, onRevealNow);
       unsub();
       timers.forEach(clearTimeout);
     };
@@ -90,7 +107,15 @@ export function useTouchContentReveal(afterHeroMs = PAGE_RISE_MS) {
 
     setStep(0);
     const t = setTimeout(() => setStep(2), afterHeroMs);
-    return () => clearTimeout(t);
+    const onRevealNow = () => {
+      clearTimeout(t);
+      setStep(2);
+    };
+    window.addEventListener(TOUCH_LANDING_REVEAL_EVENT, onRevealNow);
+    return () => {
+      window.removeEventListener(TOUCH_LANDING_REVEAL_EVENT, onRevealNow);
+      clearTimeout(t);
+    };
   }, [noHover, afterHeroMs]);
 
   return touchBlockClass(2, noHover, step);

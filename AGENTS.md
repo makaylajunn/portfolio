@@ -21,6 +21,18 @@ Cloud agents use `.cursor/environment.json`: `npm ci` on build and a shared dev 
 - No `.env` secrets are required for local/cloud dev (Google Analytics ID is in code).
 - Commit paths for case studies live under `public/work/` and components under `components/case-study/`.
 
+## Cloud preview workflow (Vercel)
+
+When running in a remote/cloud Antigravity session (not on the user's local computer):
+
+- **Never** send or bookmark `http://localhost:3000` (`.url.json` or chat link) as a preview for the user—their browser cannot reach the remote VM's `localhost`. Keep `localhost:3000` strictly for internal agent verification (e.g. via the browser subagent).
+- **Always deliver a live Vercel Preview link** after completing and verifying changes so the user can test live in their browser:
+  1. Work on a feature branch (never push directly to `main`), commit your changes, and push (`git push -u origin <branch>`).
+  2. Open a GitHub Pull Request against `main` (or reuse the existing open PR for the current branch).
+  3. Run `.agents/skills/vercel-preview/scripts/vercel-preview.sh` (see `.agents/skills/vercel-preview/SKILL.md`) to wait for Vercel to finish deploying the latest commit and retrieve the exact `https://*.vercel.app` Preview URL.
+  4. Bookmark the live **Vercel Preview URL** (and the PR URL) as user-facing `.url.json` artifacts (`UserFacing: true`) so the user gets a clickable preview card right in chat.
+  5. On follow-up edits in the same conversation, push to the same branch and re-run the script so the user knows when the updated Vercel preview is live.
+
 <!-- BEGIN:nextjs-agent-upgrade -->
 
 ## Next.js upgrade reminders

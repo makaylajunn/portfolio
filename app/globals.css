@@ -19,8 +19,20 @@
   --color-ink-muted-soft: #6b6565;
   --color-slate-deep: #1f2a33;
   --color-sand: #f1ece4;
+  /** Figma divider & scope chip fill (2645:162). */
+  --color-divider: #cfd0d1;
+  /** Figma case-study media placeholder fill (2645:148). */
+  --color-placeholder: #d9d9d9;
   /** CarePortal brand mark (Figma CP logo). */
   --color-careportal-brand: #ff6129;
+  /* Scrapbook memory book tactile palette */
+  --color-scrapbook-paper: #faf7f2;
+  --color-scrapbook-kraft: #d8c3a5;
+  --color-scrapbook-blush: #ecd5d0;
+  --color-scrapbook-sage: #c9d6c5;
+  --color-scrapbook-butter: #f4e2b3;
+  --color-scrapbook-rose: #a95750;
+  --color-scrapbook-olive: #4c634a;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -992,36 +1004,39 @@ body:has(dialog[open]) {
  * clipped inside the pill (no inset -20% bleed or outer drop shadow).
  */
 @media (hover: none), (max-width: 47.999rem) {
-  /* Design system: 44×44 nav pills; 20px icons (--spacing-icon-md). */
+  /* Mobile nav pills: 20px icons (--spacing-icon-md); concentric responsive pill diameter so
+     the active "contact" capsule never overlaps the wordmark + sparkle across 320px–430px+. */
   .nav-pill-scene {
-    --nav-pill-size: 2.75rem;
+    --nav-pill-size: clamp(2.375rem, 12cqi, 2.75rem);
+    --nav-pill-pad-x: calc((var(--nav-pill-size) - var(--spacing-icon-md) - 2px) / 2);
+    width: auto !important;
+    min-width: var(--nav-pill-size);
+    height: var(--nav-pill-size) !important;
+    max-width: none;
+    padding: 0 var(--nav-pill-pad-x) !important;
+    flex-shrink: 0;
+    font-size: 0.8125rem;
     contain: none;
     clip-path: inset(0 round 9999px);
     -webkit-clip-path: inset(0 round 9999px);
     transition:
-      width 0.32s var(--ease-enter),
-      padding 0.32s var(--ease-enter),
-      border-color 0.25s ease,
-      background-color 0.2s ease,
-      box-shadow 0.25s ease;
+      padding 0.34s var(--ease-enter),
+      border-color 0.28s ease,
+      background-color 0.28s ease,
+      box-shadow 0.28s ease;
   }
 
   .nav-pill-scene::before,
   .nav-pill-scene::after {
     inset: 0 !important;
     transform: none !important;
-    transition: none !important;
+    pointer-events: none;
+    transition: opacity 0.3s ease !important;
   }
 
   .nav-pill-scene:not(.nav-pill-scene--active)::before,
   .nav-pill-scene:not(.nav-pill-scene--active)::after {
     opacity: 0 !important;
-    visibility: hidden;
-  }
-
-  .nav-pill-scene--active::before,
-  .nav-pill-scene--active::after {
-    visibility: visible;
   }
 
   header nav[aria-label="Primary"] {
@@ -1049,37 +1064,39 @@ body:has(dialog[open]) {
     outline: none;
   }
 
-  /* Inactive: fixed circle, icon only */
-  .nav-pill-scene:not(.nav-pill-scene--active) {
-    width: var(--nav-pill-size) !important;
-    height: var(--nav-pill-size) !important;
-    max-width: var(--nav-pill-size);
-    min-width: var(--nav-pill-size);
-    padding: 0 !important;
-    flex-shrink: 0;
+  .nav-pill-scene__inner {
+    gap: 0 !important;
   }
 
-  .nav-pill-scene__inner {
-    transition: gap 0.28s var(--ease-enter);
+  /* Smooth 0fr -> 1fr CSS grid collapse/expand eliminates width:auto snap when navigating left/right. */
+  .nav-pill-scene__label-wrap {
+    display: inline-grid;
+    grid-template-columns: 0fr;
+    align-items: center;
+    margin-left: 0;
+    transition:
+      grid-template-columns 0.34s var(--ease-enter),
+      margin-left 0.34s var(--ease-enter);
+  }
+
+  .nav-pill-scene--active .nav-pill-scene__label-wrap {
+    grid-template-columns: 1fr;
+    margin-left: 0.3125rem;
   }
 
   .nav-pill-scene__label {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
     overflow: hidden;
     white-space: nowrap;
-    transition:
-      max-width 0.32s var(--ease-enter),
-      opacity 0.24s ease;
-  }
-
-  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__label {
-    max-width: 0;
     opacity: 0;
-    margin: 0;
-    padding: 0;
+    transition: opacity 0.2s ease;
   }
 
-  .nav-pill-scene:not(.nav-pill-scene--active) .nav-pill-scene__inner {
-    gap: 0;
+  .nav-pill-scene--active .nav-pill-scene__label {
+    opacity: 1;
+    transition: opacity 0.28s ease 0.06s;
   }
 
   .nav-pill-scene .nav-pill-scene__icon {
@@ -1108,23 +1125,11 @@ body:has(dialog[open]) {
 
   /* Active: capsule + label + scene mesh (clipped inside pill) */
   .nav-pill-scene.nav-pill-scene--active {
-    width: auto !important;
-    min-width: var(--nav-pill-size);
-    height: var(--nav-pill-size) !important;
-    max-width: min(100%, 9.5rem);
-    padding: 0 0.75rem !important;
+    padding-left: var(--nav-pill-pad-x) !important;
+    padding-right: calc(var(--nav-pill-pad-x) + 0.125rem) !important;
     background-color: transparent !important;
     border-color: rgb(255 255 255 / 0.4);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35) !important;
-  }
-
-  .nav-pill-scene--active .nav-pill-scene__label {
-    max-width: 5.5rem;
-    opacity: 1;
-  }
-
-  .nav-pill-scene--active .nav-pill-scene__inner {
-    gap: 0.375rem;
   }
 
   .nav-pill-scene--active::before {
@@ -1140,7 +1145,6 @@ body:has(dialog[open]) {
   .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible)::before,
   .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible)::after {
     opacity: 0 !important;
-    visibility: hidden !important;
   }
 }
 
@@ -1218,7 +1222,10 @@ body:has(dialog[open]) {
   @media (hover: none), (max-width: 47.999rem) {
     .nav-pill-scene,
     .nav-pill-scene__inner,
-    .nav-pill-scene__label {
+    .nav-pill-scene__label-wrap,
+    .nav-pill-scene__label,
+    .nav-pill-scene::before,
+    .nav-pill-scene::after {
       transition-duration: 0.01ms !important;
     }
   }
@@ -1266,12 +1273,13 @@ body:has(dialog[open]) {
 /* ---------- Home landing: Florian-style hero snap + tight work handoff ---------- */
 
 /*
- * Default grid (fallback). Touch row + desktop row overridden in media queries.
+ * Default grid (tablet fallback). Mobile (hover: none / <48rem) and desktop (lg+)
+ * override in their respective media queries.
  */
 .landing-hero-grid {
   display: grid;
   align-content: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
   grid-template-areas:
     "headline headline"
@@ -1304,19 +1312,17 @@ body:has(dialog[open]) {
   max-width: 100%;
 }
 
-/* Touch / no-hover: tagline row 1; portrait + subtext row 2 (reserved from frame 0). */
-@media (hover: none) {
+/* Mobile + Touch: centered portrait SVG → 24px → tagline → 24px → centered subtext. */
+@media (hover: none), (max-width: 47.999rem) {
   main.home-landing .home-hero-viewport {
-    justify-content: flex-start;
+    justify-content: center;
     align-items: stretch;
-    /* Hero-only first paint: tune inner spacing so work stays below the fold. */
     min-height: 100svh;
     height: auto;
     max-height: none;
     box-sizing: border-box;
-    /* ≥160px from viewport top to hero copy (clears floating nav + breathing room). */
-    padding-top: calc(env(safe-area-inset-top, 0px) + 10rem);
-    padding-bottom: 0.75rem;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 6.5rem);
+    padding-bottom: 2rem;
     scroll-snap-align: none;
     overflow: clip;
   }
@@ -1336,16 +1342,16 @@ body:has(dialog[open]) {
 
   main.home-landing .home-hero-viewport > .landing-hero {
     flex: 0 1 auto;
-    justify-content: flex-start;
+    justify-content: center;
     width: 100%;
-    padding-block: 0.25rem 0;
-    margin-block: auto 0;
+    padding-block: 0;
+    margin-block: auto;
   }
 
   .landing-hero-grid {
-    align-content: start;
+    align-content: center;
     justify-items: center;
-    gap: 1.125rem;
+    gap: 1.5rem;
     padding-block: 0;
     width: 100%;
     max-width: 100%;
@@ -1358,7 +1364,6 @@ body:has(dialog[open]) {
       "bio";
   }
 
-  /* Intro: keep 2-row grid; row 2 stays in layout while portrait/subtext fade in */
   .landing-hero-portrait-slot.home-touch-fade--wait,
   .landing-hero-bio-slot:has(.home-touch-fade--wait) {
     min-height: 0;
@@ -1379,7 +1384,7 @@ body:has(dialog[open]) {
 
   .landing-hero-headline-slot {
     padding-inline: 0;
-    align-self: start;
+    align-self: center;
     margin-bottom: 0;
   }
 
@@ -1393,14 +1398,14 @@ body:has(dialog[open]) {
   }
 
   .landing-hero-portrait-slot {
-    max-width: 3.25rem;
-    width: 3.25rem;
+    max-width: 4rem;
+    width: 4rem;
     align-self: center;
     justify-self: center;
   }
 
   .landing-hero-portrait-slot > div {
-    max-height: 4.5rem;
+    max-height: 5.625rem;
     width: 100%;
     aspect-ratio: 194 / 272;
     height: auto;
@@ -1441,7 +1446,7 @@ body:has(dialog[open]) {
     justify-content: center;
   }
 
-  .landing-hero-bio-slot .landing-hero-bio.hero-subtext-touch {
+  .landing-hero-bio-slot .landing-hero-bio {
     font-size: var(--text-base);
     line-height: 1.6;
     color: var(--color-landing-bio);
@@ -1467,26 +1472,28 @@ body:has(dialog[open]) {
       var(--text-h1),
       max(1rem, calc((100cqi - 0.5rem) / 12.5))
     );
+    line-height: 1.22;
     text-align: center;
   }
 }
 
 @media (hover: none) and (max-height: 40rem) {
   .landing-hero-grid {
-    gap: 0.75rem;
+    gap: 1.5rem;
   }
 
   main.home-landing .home-hero-viewport {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 8.5rem);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
+    padding-bottom: 1.5rem;
   }
 
   .landing-hero-portrait-slot {
-    max-width: 2.5rem;
-    width: 2.5rem;
+    max-width: 3rem;
+    width: 3rem;
   }
 
   .landing-hero-portrait-slot > div {
-    max-height: 3.5rem;
+    max-height: 4.25rem;
   }
 
   .landing-hero-headline-slot .hero-touch-intro {
@@ -1562,7 +1569,7 @@ body:has(dialog[open]) {
     border-radius: 0.25rem;
   }
 
-  /* Bunny lightbox: panel hugs image + 1.5rem padding on all sides (500px art). */
+  /* Bunny lightbox: panel hugs image + close button above (no overlap, 500px art). */
   .hero-subtext-illustration-dialog {
     width: fit-content;
     max-width: calc(100vw - 3rem);
@@ -1580,7 +1587,7 @@ body:has(dialog[open]) {
   }
 }
 
-@media not ((hover: none)) {
+@media (hover: hover) and (min-width: 48rem) {
   .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro) {
     text-align: left;
     margin-inline: auto;
@@ -1593,7 +1600,7 @@ body:has(dialog[open]) {
   white-space: normal;
 }
 
-@media (min-width: 64rem) {
+@media (hover: hover) and (min-width: 64rem) {
   .landing-hero-headline :is(.hero-hover-stack, .hero-touch-intro, h1) {
     margin-inline: 0;
     text-align: left;
@@ -1612,11 +1619,6 @@ body:has(dialog[open]) {
 
 /* Touch: natural scroll — no full-viewport hero snap. */
 @media (hover: none) {
-  .site-nav-logo svg {
-    width: var(--spacing-icon-md);
-    height: var(--spacing-icon-md);
-  }
-
   @supports (scroll-snap-type: y) {
     html:has(main.home-landing) {
       scroll-snap-type: none;
@@ -1673,74 +1675,67 @@ body:has(dialog[open]) {
   }
 
   main.home-landing .home-hero-viewport {
-    min-height: auto;
+    min-height: 0;
     height: auto;
     max-height: none;
     overflow: visible;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: stretch;
     border-bottom-width: 0;
     overflow-anchor: none;
-    transition: min-height 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    /* Floating nav occupies 0..4.5rem (72px). On ≥900px desktop viewports, 16rem (256px)
+       leaves 184px (≥180px) clear padding between the nav and the hero header; on shorter
+       viewports it scales smoothly so the hero always glides upward from intro center. */
+    padding-top: clamp(11.5rem, calc(50svh - 12rem), 16rem);
+    padding-bottom: 0;
   }
 
-  main.home-landing[data-scene="intro"] .home-hero-viewport,
-  main.home-landing[data-scene="exiting"] .home-hero-viewport {
+  main.home-landing[data-scene="intro"] .home-hero-viewport {
     min-height: 100svh;
+    justify-content: center;
+    /* Account for the fixed 4.5rem (72px) nav bar so the hero is optically centered
+       in the unobstructed viewport and has room to glide upward on first scroll. */
+    padding-top: 4.5rem;
+    padding-bottom: 1.5rem;
   }
 
   main.home-landing .home-landing-body {
     overflow-anchor: none;
-    transition:
-      opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
-      max-height 600ms cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0s linear 0s;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 
-  main.home-landing[data-scene="intro"] .home-landing-body,
-  main.home-landing[data-scene="exiting"] .home-landing-body {
-    max-height: 0;
+  main.home-landing[data-scene="intro"] .home-landing-body {
+    height: 0;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     overflow: hidden;
-    transition:
-      opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
-      max-height 600ms cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0s linear 600ms;
   }
 
+  main.home-landing[data-scene="entering"] .home-hero-viewport > .landing-hero,
+  main.home-landing[data-scene="exiting"] .home-hero-viewport > .landing-hero,
   main.home-landing[data-scene="entering"] .home-landing-body,
-  main.home-landing[data-scene="active"] .home-landing-body {
-    max-height: 500vh;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+  main.home-landing[data-scene="exiting"] .home-landing-body {
+    will-change: transform, opacity;
+  }
+
+  /* During exit (at scrollY === 0), clip the downward-sliding body cleanly to 100svh
+     so it fades out below the fold without adding phantom scroll height. */
+  main.home-landing[data-scene="exiting"] {
+    max-height: 100svh;
+    overflow: clip;
+  }
+
+  main.home-landing[data-scene="exiting"] .home-landing-body {
+    pointer-events: none;
   }
 
   main.home-landing .home-work-viewport {
     position: relative;
     top: 0;
     opacity: 1;
-    transition:
-      opacity 450ms cubic-bezier(0.22, 1, 0.36, 1) 150ms,
-      transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
-  }
-
-  main.home-landing[data-scene="intro"] .home-work-viewport,
-  main.home-landing[data-scene="exiting"] .home-work-viewport {
-    opacity: 0;
-    transform: translate3d(0, 2.75rem, 0);
-    transition-delay: 0s, 0s;
-  }
-
-  main.home-landing[data-scene-instant] :is(
-      .home-hero-viewport,
-      .home-landing-body,
-      .home-work-viewport,
-      .home-work-handoff
-    ) {
-    transition: none !important;
   }
 
   main.home-landing .home-hero-viewport > .landing-hero {
@@ -1748,29 +1743,17 @@ body:has(dialog[open]) {
     width: 100%;
     max-height: none;
     min-height: 0;
-    padding-block: clamp(3.25rem, 10dvh, 5rem) clamp(1.5rem, 6dvh, 3rem);
+    padding-block: 0;
   }
 
   main.home-landing .home-hero-viewport .landing-hero-grid {
     align-content: center;
-    margin-block: auto;
+    margin-block: 0;
   }
 
-  /* Scrolled spacing (Figma 2645:159): 96px after first wheel unlocks hero-lock. */
+  /* Scrolled spacing (Figma 2645:159): 96px between hero bio and work divider. */
   main.home-landing .home-work-handoff {
     padding-top: 6rem;
-  }
-
-  main.home-landing[data-scene="intro"] .home-work-handoff,
-  main.home-landing[data-scene="exiting"] .home-work-handoff {
-    padding-top: 2rem;
-    transition: padding-top 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  main.home-landing[data-scene="entering"] .home-work-handoff,
-  main.home-landing[data-scene="active"] .home-work-handoff {
-    padding-top: 6rem;
-    transition: padding-top 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   main.home-landing .home-landing-work-divider {
@@ -1812,10 +1795,35 @@ body:has(dialog[open]) {
   display: none;
 }
 
-/* Work card impact block — Figma 2645:130 (desktop pointer). */
-@media (hover: hover) and (min-width: 64rem) {
-  .work-project-card__scope-chip {
-    background-color: color-mix(in srgb, var(--color-ink) 18%, var(--color-sand));
+/* Work case-study card custom 'read more' cursor — Figma 2645:130 annotation (pointer fine only). */
+.work-case-card__cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-case-card[data-read-more-cursor="active"],
+  .work-case-card[data-read-more-cursor="active"] .work-case-card__stretch-link {
+    cursor: none;
+  }
+
+  .work-case-card .work-project-card__footer-links a {
+    cursor: pointer;
+  }
+
+  .work-case-card__cursor {
+    display: flex;
+    opacity: 0;
+    transform: translate3d(var(--cursor-x, 0px), var(--cursor-y, 0px), 0)
+      translate(-50%, -50%) scale(0.84);
+    transition:
+      opacity 180ms ease-out,
+      transform 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .work-case-card[data-read-more-cursor="active"] .work-case-card__cursor {
+    opacity: 1;
+    transform: translate3d(var(--cursor-x, 0px), var(--cursor-y, 0px), 0)
+      translate(-50%, -50%) scale(1);
   }
 }
 
@@ -1841,6 +1849,326 @@ body:has(dialog[open]) {
   }
 }
 
+/* ==========================================================================
+   INTERACTIVE MEMORY SCRAPBOOK (3D page-flipping keepsake book)
+   ========================================================================== */
+
+.scrapbook-stage {
+  perspective: 2200px;
+}
+
+.scrapbook-book {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 720ms cubic-bezier(0.26, 0.84, 0.28, 1);
+}
+
+.scrapbook-book[data-position="cover"] {
+  transform: translateX(-25%);
+}
+
+.scrapbook-book[data-position="open"] {
+  transform: translateX(0%);
+}
+
+.scrapbook-book[data-position="back"] {
+  transform: translateX(25%);
+}
+
+.scrapbook-sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(0.32, 0.72, 0.2, 1);
+  will-change: transform;
+}
+
+.scrapbook-sheet[data-flipped="false"] {
+  transform: rotateY(0deg);
+}
+
+.scrapbook-sheet[data-flipped="true"] {
+  transform: rotateY(-180deg);
+}
+
+.scrapbook-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.scrapbook-face--front {
+  border-radius: 4px 18px 18px 4px;
+}
+
+.scrapbook-face--back {
+  transform: rotateY(180deg);
+  border-radius: 18px 4px 4px 18px;
+}
+
+/* Turning shadow overlay for realistic depth while a leaf lifts */
+.scrapbook-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+
+.scrapbook-face--front::after {
+  background: linear-gradient(
+    to left,
+    rgb(31 42 51 / 0.14),
+    transparent 45%
+  );
+}
+
+.scrapbook-face--back::after {
+  background: linear-gradient(
+    to right,
+    rgb(31 42 51 / 0.14),
+    transparent 45%
+  );
+}
+
+.scrapbook-sheet[data-turning="true"] .scrapbook-face::after {
+  opacity: 1;
+}
+
+/* Mobile single-page 3D flip stack (no horizontal sliding — crisp page turn) */
+.scrapbook-mobile-stage {
+  perspective: 1800px;
+}
+
+.scrapbook-mobile-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 6px 18px 18px 6px;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.scrapbook-mobile-leaf[data-state="current"] {
+  transform: rotateY(0deg);
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    transform 640ms cubic-bezier(0.32, 0.72, 0.2, 1),
+    opacity 180ms ease-out 0ms;
+}
+
+.scrapbook-mobile-leaf[data-state="past"] {
+  transform: rotateY(-108deg);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 640ms cubic-bezier(0.32, 0.72, 0.2, 1),
+    opacity 240ms ease-in 320ms;
+}
+
+.scrapbook-mobile-leaf[data-state="future"] {
+  transform: rotateY(0deg);
+  opacity: 1;
+  pointer-events: none;
+  transition: transform 640ms cubic-bezier(0.32, 0.72, 0.2, 1);
+}
+
+/* Hardcover woven slate-linen texture */
+.scrapbook-cover-linen {
+  background-color: var(--color-slate-deep);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 0.025) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.022) 0 1px,
+      transparent 1px 4px
+    ),
+    radial-gradient(
+      circle at 25% 18%,
+      rgb(255 255 255 / 0.06),
+      transparent 55%
+    );
+  box-shadow:
+    inset 14px 0 22px -12px rgb(0 0 0 / 0.45),
+    inset -2px 0 0 rgb(255 255 255 / 0.08),
+    0 24px 48px -18px rgb(15 20 26 / 0.55);
+}
+
+.scrapbook-cover-linen--back {
+  box-shadow:
+    inset -14px 0 22px -12px rgb(0 0 0 / 0.45),
+    inset 2px 0 0 rgb(255 255 255 / 0.08),
+    0 24px 48px -18px rgb(15 20 26 / 0.55);
+}
+
+/* Warm archival scrapbook paper + soft polka-dot craft margin */
+.scrapbook-paper {
+  background-color: var(--color-scrapbook-paper);
+  background-image:
+    radial-gradient(rgb(169 87 80 / 0.1) 1.25px, transparent 1.25px),
+    linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(241 236 228 / 0.28));
+  background-size:
+    18px 18px,
+    100% 100%;
+  box-shadow: 0 20px 44px -20px rgb(31 42 51 / 0.28);
+}
+
+.scrapbook-paper--inner {
+  background-color: var(--color-oatmeal);
+  box-shadow: inset 0 0 0 1px rgb(64 58 58 / 0.06);
+}
+
+/* Center spine gutter shadows */
+.scrapbook-gutter-right {
+  background: linear-gradient(
+    to right,
+    rgb(31 42 51 / 0.24) 0px,
+    rgb(64 58 58 / 0.14) 4px,
+    rgb(64 58 58 / 0.06) 14px,
+    transparent 34px
+  );
+}
+
+.scrapbook-gutter-left {
+  background: linear-gradient(
+    to left,
+    rgb(31 42 51 / 0.24) 0px,
+    rgb(64 58 58 / 0.14) 4px,
+    rgb(64 58 58 / 0.06) 14px,
+    transparent 34px
+  );
+}
+
+/* Subtle stacked page edges along the outer margin */
+.scrapbook-page-stack-right {
+  box-shadow:
+    inset -3px 0 0 rgb(241 236 228 / 0.95),
+    inset -5px 0 0 rgb(64 58 58 / 0.08),
+    inset -7px 0 0 rgb(250 247 242 / 0.95),
+    inset -8px 0 0 rgb(64 58 58 / 0.06);
+}
+
+.scrapbook-page-stack-left {
+  box-shadow:
+    inset 3px 0 0 rgb(241 236 228 / 0.95),
+    inset 5px 0 0 rgb(64 58 58 / 0.08),
+    inset 7px 0 0 rgb(250 247 242 / 0.95),
+    inset 8px 0 0 rgb(64 58 58 / 0.06);
+}
+
+/* Polaroid / tactile printed photo frame */
+.scrapbook-polaroid {
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgb(64 58 58 / 0.08),
+    0 10px 24px -10px rgb(64 58 58 / 0.24);
+}
+
+/* Translucent washi tape strips */
+.scrapbook-washi {
+  opacity: 0.88;
+  box-shadow: 0 1px 2px rgb(64 58 58 / 0.1);
+  clip-path: polygon(
+    2% 0%,
+    98% 2%,
+    100% 24%,
+    97% 50%,
+    100% 78%,
+    97% 100%,
+    2% 98%,
+    0% 74%,
+    3% 48%,
+    0% 20%
+  );
+}
+
+.scrapbook-washi--kraft {
+  background: rgb(216 195 165 / 0.72);
+}
+
+.scrapbook-washi--blush {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgb(236 213 208 / 0.86) 0 4px,
+    rgb(250 247 242 / 0.78) 4px 8px
+  );
+}
+
+.scrapbook-washi--sage {
+  background: rgb(201 214 197 / 0.78);
+}
+
+.scrapbook-washi--grid {
+  background-color: rgb(250 247 242 / 0.86);
+  background-image:
+    linear-gradient(rgb(64 58 58 / 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(64 58 58 / 0.2) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.scrapbook-washi--peach {
+  background: repeating-linear-gradient(
+    45deg,
+    rgb(255 97 41 / 0.24) 0 4px,
+    rgb(244 226 179 / 0.65) 4px 8px
+  );
+}
+
+/* Torn lined notebook paper note */
+.scrapbook-lined-note {
+  background-color: #fffdf8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 19px,
+    rgb(64 58 58 / 0.11) 19px 20px
+  );
+  box-shadow:
+    0 2px 6px -2px rgb(64 58 58 / 0.16),
+    inset 3px 0 0 rgb(201 123 116 / 0.28);
+}
+
+/* Torn kraft paper decorative strip */
+.scrapbook-kraft-scrap {
+  background-color: var(--color-scrapbook-kraft);
+  opacity: 0.7;
+  clip-path: polygon(
+    0% 14%,
+    8% 4%,
+    22% 10%,
+    38% 2%,
+    55% 11%,
+    71% 3%,
+    86% 9%,
+    100% 2%,
+    98% 88%,
+    84% 96%,
+    68% 86%,
+    52% 95%,
+    34% 88%,
+    18% 97%,
+    4% 89%
+  );
+}
+
+/* Die-cut sticker border */
+.scrapbook-sticker {
+  filter: drop-shadow(0 2px 3px rgb(64 58 58 / 0.18));
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:has(main.home-landing) {
     scroll-snap-type: none;
@@ -1850,6 +2178,14 @@ body:has(dialog[open]) {
   main.home-landing .home-hero-viewport,
   main.home-landing .home-work-viewport {
     scroll-snap-stop: normal;
+  }
+
+  .scrapbook-book,
+  .scrapbook-sheet,
+  .scrapbook-face::after,
+  .scrapbook-mobile-leaf {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
