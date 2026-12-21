@@ -4,6 +4,7 @@ import frogSvg from "./frog.svg";
 import heartSvg from "./heart.svg";
 import linkedinSvg from "./linkedin.svg";
 import readSvg from "./read.svg";
+import restartSvg from "./restart.svg";
 import smileySvg from "./smiley.svg";
 import sparklesSvg from "./sparkles.svg";
 import starSvg from "./star.svg";
@@ -50,6 +51,7 @@ const frog = readSvgPaths(frogSvg);
 const heart = readSvgPaths(heartSvg);
 const linkedin = readSvgPaths(linkedinSvg);
 const readIconData = readSvgPaths(readSvg);
+const restart = readSvgPaths(restartSvg);
 const smiley = readSvgPaths(smileySvg);
 const sparkles = readSvgPaths(sparklesSvg);
 const star = readSvgPaths(starSvg);
@@ -142,12 +144,23 @@ export function SparklesIcon({ className = "" }: IconProps) {
   );
 }
 
-/** Open book icon (`read.svg`) used for the "Flip Through My Memories" cover CTA. */
+/** Open book icon (`read.svg`) used for storybook and memories CTAs. */
 export function ReadIcon({ className = "" }: IconProps) {
   return (
     <PixelIcon
       viewBox={readIconData.viewBox}
       paths={readIconData.paths}
+      className={className}
+    />
+  );
+}
+
+/** Counter-clockwise restart arrow icon (`restart.svg`). */
+export function RestartIcon({ className = "" }: IconProps) {
+  return (
+    <PixelIcon
+      viewBox={restart.viewBox}
+      paths={restart.paths}
       className={className}
     />
   );
