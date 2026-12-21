@@ -516,7 +516,9 @@ function SideQuests() {
 
   return (
     <section id="play" className={`${CONTAINER} pb-48`}>
-      <SectionLabel icon={<FrogIcon className="size-[1.2lh]" />}>Fun</SectionLabel>
+      <SectionLabel icon={<FrogIcon className="size-icon-section touch:size-icon-md" />}>
+        Fun
+      </SectionLabel>
 
       <h2 className="reveal mt-10 mb-16 max-w-[720px] font-primary text-h2 text-balance">
         Things I made that <em>spark joy</em>
@@ -553,7 +555,10 @@ export default function Home() {
       >
         <div className="home-landing-snaps">
           <div className="home-hero-viewport flex flex-col border-b border-ink/10">
-            <LandingHero bioTouchClass={touchBlock(1)} />
+            <LandingHero
+              portraitTouchClass={touchBlock(0)}
+              bioTouchClass={touchBlock(1)}
+            />
           </div>
           <div className="home-landing-body">
             <div className={`home-work-viewport ${touchBlock(2)}`}>

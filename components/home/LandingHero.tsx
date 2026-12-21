@@ -48,8 +48,14 @@ function HeroBioSubtext({ touchClass }: { touchClass: string }) {
   );
 }
 
-/** Step 1 touch fade — portrait + subtext reveal together after tagline intro. */
-export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) {
+/** Touch: portrait leads (step 0); subtext fades after tagline intro (step 1). */
+export function LandingHero({
+  portraitTouchClass = "",
+  bioTouchClass = "",
+}: {
+  portraitTouchClass?: string;
+  bioTouchClass?: string;
+}) {
   const { portrait } = LANDING_HERO;
   const desktopPointer = useLandingHeroDesktopPointer();
 
@@ -58,12 +64,8 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
       aria-label="Introduction"
       className={`${LANDING_CONTAINER} landing-hero landing-hero-grid @container flex min-h-0 w-full flex-col justify-center py-4 lg:flex-1 lg:py-8`}
     >
-      <div className="landing-hero-headline-slot w-full min-w-0">
-        <HeroHeadline landingLayout={desktopPointer} />
-      </div>
-
       <div
-        className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 touch:max-w-[3.5rem] touch:w-[3.5rem] sm:max-w-[6.5rem] lg:max-w-[9.75rem] ${bioTouchClass}`.trim()}
+        className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 touch:max-w-[3.5rem] touch:w-[3.5rem] sm:max-w-[6.5rem] lg:max-w-[9.75rem] ${portraitTouchClass}`.trim()}
       >
         {portrait.src ? (
           <div className="relative aspect-[194/272] w-full overflow-hidden">
@@ -83,6 +85,10 @@ export function LandingHero({ bioTouchClass = "" }: { bioTouchClass?: string }) 
             priority
           />
         )}
+      </div>
+
+      <div className="landing-hero-headline-slot w-full min-w-0">
+        <HeroHeadline landingLayout={desktopPointer} />
       </div>
 
       <div className="landing-hero-bio-slot min-w-0">

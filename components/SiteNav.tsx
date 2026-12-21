@@ -126,7 +126,7 @@ export function SiteNav() {
           >
             <LogoWordmark />
             <LogoSparkle
-              className="size-[clamp(1rem,5.37cqi,1.5rem)] shrink-0"
+              className="size-[clamp(1rem,5.37cqi,1.5rem)] shrink-0 touch:size-icon-md"
               playToken={logoSparklePlay}
             />
           </a>
@@ -145,7 +145,7 @@ export function SiteNav() {
           >
             <LogoWordmark />
             <LogoSparkle
-              className="size-[clamp(1rem,5.37cqi,1.5rem)] shrink-0"
+              className="size-[clamp(1rem,5.37cqi,1.5rem)] shrink-0 touch:size-icon-md"
               playToken={logoSparklePlay}
             />
           </a>
