@@ -97,8 +97,8 @@ export const LANDING_HERO = {
 
 const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
   coverTitle: "my time at CarePortal",
-  coverCtaLabel: "Flip Through My Memories",
-  backCoverCtaLabel: "Revisit Memories",
+  coverCtaLabel: "flip through my memories",
+  backCoverCtaLabel: "revisit memories",
   backCoverFooter: "est. 2022",
   pages: [
     {

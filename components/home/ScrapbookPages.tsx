@@ -210,6 +210,59 @@ function CurvedAnnotationArrow({
   );
 }
 
+function PageArrowIcon({
+  direction,
+  className = "",
+}: {
+  direction: "left" | "right";
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
+      {direction === "left" ? (
+        <path d="M19 12H5M11 6l-6 6 6 6" />
+      ) : (
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      )}
+    </svg>
+  );
+}
+
+function PageTurnArrowButton({
+  direction,
+  onClick,
+  tone = "paper",
+}: {
+  direction: "left" | "right";
+  onClick: () => void;
+  tone?: "paper" | "linen";
+}) {
+  const toneClass =
+    tone === "linen"
+      ? "border-sand/35 bg-oatmeal/12 text-oatmeal backdrop-blur-xs hover:bg-oatmeal/22 focus-visible:outline-oatmeal"
+      : "border-ink/15 bg-white/85 text-ink shadow-xs hover:bg-sand focus-visible:outline-slate-deep";
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={direction === "left" ? "Previous page" : "Next page"}
+      className={`inline-flex size-9 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 touch:size-10 ${toneClass}`}
+    >
+      <PageArrowIcon direction={direction} className="size-icon-sm" />
+    </button>
+  );
+}
+
 /** Top page header: location/event left-aligned, year right-aligned (no page numbers). */
 function PageHeader({ location, year }: { location: string; year: string }) {
   return (
@@ -226,9 +279,13 @@ function PageHeader({ location, year }: { location: string; year: string }) {
 
 function PageShell({
   side,
+  onPrev,
+  onNext,
   children,
 }: {
   side: "left" | "right";
+  onPrev?: () => void;
+  onNext?: () => void;
   children: ReactNode;
 }) {
   const stackClass =
@@ -253,8 +310,23 @@ function PageShell({
         />
       )}
 
-      <div className="scrapbook-paper--inner relative flex h-full w-full flex-col overflow-hidden rounded-[8px] px-4 py-3.5 sm:px-5 sm:py-4">
+      <div className="scrapbook-paper--inner relative flex h-full w-full flex-col overflow-hidden rounded-[8px] px-4 py-3 sm:px-5 sm:py-3.5">
         {children}
+
+        {onPrev || onNext ? (
+          <div className="relative z-20 mt-2 flex shrink-0 items-center justify-between pt-0.5">
+            <div>
+              {onPrev ? (
+                <PageTurnArrowButton direction="left" onClick={onPrev} />
+              ) : null}
+            </div>
+            <div>
+              {onNext ? (
+                <PageTurnArrowButton direction="right" onClick={onNext} />
+              ) : null}
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -313,12 +385,12 @@ export function ScrapbookFrontCover({
           </div>
         </div>
 
-        {/* Bottom CTA with read.svg icon on the left */}
-        <div className="flex items-center justify-center">
+        {/* Bottom CTA right-aligned with read.svg icon on the left */}
+        <div className="flex items-center justify-end">
           <button
             type="button"
             onClick={onOpenClick}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/40 bg-oatmeal/12 px-4 py-2.5 font-secondary text-[0.8125rem] font-medium whitespace-nowrap text-oatmeal backdrop-blur-xs transition-colors hover:bg-oatmeal/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal sm:px-5 sm:text-sm"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/40 bg-oatmeal/12 px-4 py-2.5 font-secondary text-[0.8125rem] font-medium whitespace-nowrap lowercase text-oatmeal backdrop-blur-xs transition-colors hover:bg-oatmeal/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal sm:px-5 sm:text-sm"
           >
             <ReadIcon className="size-icon-md shrink-0" />
             <span>{scrapbook.coverCtaLabel}</span>
@@ -333,14 +405,28 @@ export function ScrapbookFrontCover({
    INSIDE BACK BOARD (Hardcover inside board opposite Page 5 on desktop)
    ========================================================================== */
 
-export function ScrapbookInsideBackBoard() {
+export function ScrapbookInsideBackBoard({
+  onNext,
+}: {
+  onNext?: () => void;
+}) {
   return (
     <div
-      aria-hidden
+      aria-hidden={!onNext}
       className="scrapbook-cover-linen relative h-full w-full p-5 sm:p-7"
     >
       <div className="scrapbook-gutter-right pointer-events-none absolute inset-y-0 left-0 z-20 w-9" />
-      <div className="h-full w-full rounded-[12px] border border-dashed border-sand/20" />
+      <div className="relative flex h-full w-full flex-col justify-end rounded-[12px] border border-dashed border-sand/20 p-4 sm:p-5">
+        {onNext ? (
+          <div className="flex items-center justify-end">
+            <PageTurnArrowButton
+              direction="right"
+              onClick={onNext}
+              tone="linen"
+            />
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -365,12 +451,12 @@ export function ScrapbookBackCover({
       />
 
       <div className="relative flex h-full w-full flex-col items-center justify-between rounded-[12px] border border-dashed border-sand/30 p-6 text-center">
-        {/* Center restart CTA only */}
+        {/* Center restart CTA only (all lowercase, no previous button) */}
         <div className="my-auto flex flex-col items-center">
           <button
             type="button"
             onClick={onRestart}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/40 bg-oatmeal/12 px-5 py-2.5 font-secondary text-sm font-medium text-oatmeal backdrop-blur-xs transition-colors hover:bg-oatmeal/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/40 bg-oatmeal/12 px-5 py-2.5 font-secondary text-sm font-medium lowercase text-oatmeal backdrop-blur-xs transition-colors hover:bg-oatmeal/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal"
           >
             <RestartIcon className="size-icon-sm shrink-0" />
             <span>{scrapbook.backCoverCtaLabel}</span>
@@ -393,12 +479,16 @@ export function ScrapbookBackCover({
 export function ScrapbookContentPage({
   page,
   side,
+  onPrev,
+  onNext,
 }: {
   page: ScrapbookPageData;
   side: "left" | "right";
+  onPrev?: () => void;
+  onNext?: () => void;
 }) {
   return (
-    <PageShell side={side}>
+    <PageShell side={side} onPrev={onPrev} onNext={onNext}>
       <PageHeader location={page.location} year={page.year} />
 
       {page.layout === "conference-2024" ? (
