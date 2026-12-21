@@ -1,5 +1,6 @@
 "use client";
 
+import { scrollToSectionId } from "@/lib/smoothScroll";
 import { useEffect, useState } from "react";
 
 export type Chapter = { id: string; label: string };
@@ -54,6 +55,11 @@ export function ChapterNav({ chapters }: { chapters: Chapter[] }) {
             <li key={c.id}>
               <a
                 href={`#${c.id}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  setActive(c.id);
+                  scrollToSectionId(c.id);
+                }}
                 aria-current={on ? "location" : undefined}
                 className={`flex h-9 items-center gap-2 rounded-full px-3 font-secondary text-xs font-medium whitespace-nowrap transition-[background-color,color,padding] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
                   on

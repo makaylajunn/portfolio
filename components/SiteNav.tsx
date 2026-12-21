@@ -27,7 +27,7 @@ export function SiteNav() {
   const onCaseStudy = pathname.startsWith("/work/");
   /** Pages that include ContactFooter with id="contact". */
   const onPageWithContact = onHome || onAbout || onCaseStudy;
-  const { scene: activeScene, selectScene } = useActiveNavSection(
+  const { scene: activeScene, selectScene, clearScene } = useActiveNavSection(
     onHome,
     onAbout,
   );
@@ -92,6 +92,7 @@ export function SiteNav() {
 
   function goToTop(event: MouseEvent<HTMLAnchorElement>) {
     if (!onHome) return;
+    clearScene();
     scrollToPageTop(event);
   }
 
@@ -182,8 +183,8 @@ export function SiteNav() {
             onSelect={
               onAbout
                 ? (event) => {
-                    event.preventDefault();
-                    window.scrollTo(0, 0);
+                    selectScene("about");
+                    scrollToPageTop(event);
                   }
                 : () => selectScene("about")
             }

@@ -79,11 +79,15 @@ function cancelActiveAnimations() {
   activeAnimations = [];
 }
 
-function cancelTopScroll() {
+export function cancelDesktopTopScroll() {
   if (topScrollRaf) {
     cancelAnimationFrame(topScrollRaf);
     topScrollRaf = 0;
   }
+}
+
+function cancelTopScroll() {
+  cancelDesktopTopScroll();
 }
 
 function shouldStartActive(): boolean {
@@ -447,11 +451,108 @@ export function scrollToTopAndExpandSplit() {
 }
 
 export function ensureDesktopLandingCollapsed(fn: () => void) {
-  if (!isDesktopLandingSplitContext() || scene === "active") {
+  cancelTopScroll();
+  pendingAfterActivate = [];
+  guardUntil = 0;
+
+  const main = getHomeLandingMain();
+  if (!main || !isDesktopLandingSplitContext()) {
     fn();
     return;
   }
-  collapseLandingSplit(fn);
+
+  if (scene === "active") {
+    cancelActiveAnimations();
+    main.classList.remove(DESKTOP_SPLIT_ANIMATING_CLASS);
+    fn();
+    return;
+  }
+
+  const wasIntro = scene === "intro";
+  const hero = main.querySelector<HTMLElement>(
+    ".home-hero-viewport > .landing-hero",
+  );
+  const body = main.querySelector<HTMLElement>(".home-landing-body");
+
+  // Capture current visual positions BEFORE canceling animations and committing active layout.
+  const heroBefore = hero ? hero.getBoundingClientRect().top : 0;
+  const bodyBefore = body ? body.getBoundingClientRect().top : 0;
+  const bodyStartOpacity = wasIntro
+    ? 0
+    : body
+      ? Number.parseFloat(getComputedStyle(body).opacity) || 0
+      : 1;
+
+  // Commit `active` layout synchronously so full document height and target coordinates
+  // are exact immediately with zero transforms applied.
+  applyScene(main, "active", true);
+
+  const heroAfter = hero ? hero.getBoundingClientRect().top : 0;
+  const bodyAfter = body ? body.getBoundingClientRect().top : 0;
+
+  // Start the caller's scroll immediately (0ms delay) while layout is untransformed.
+  fn();
+
+  if (prefersReducedMotion() || !hero || !body) return;
+
+  const heroDeltaY = heroBefore - heroAfter;
+  const bodyDeltaY = bodyBefore - bodyAfter;
+  const animations: Animation[] = [];
+
+  // Bridge hero's offset concurrently in the same upward scroll direction (0px jump).
+  if (Math.abs(heroDeltaY) > 0.5) {
+    animations.push(
+      hero.animate(
+        [
+          { transform: `translate3d(0, ${heroDeltaY}px, 0)` },
+          { transform: "translate3d(0, 0, 0)" },
+        ],
+        {
+          duration: 420,
+          easing: LANDING_SPLIT_EASE,
+        },
+      ),
+    );
+  }
+
+  // Fade body in quickly as the scroll begins (and bridge transform if mid-scene transition).
+  if (bodyStartOpacity < 0.99) {
+    const fadeMs = Math.max(140, Math.round(320 * (1 - bodyStartOpacity)));
+    animations.push(
+      body.animate([{ opacity: bodyStartOpacity }, { opacity: 1 }], {
+        duration: fadeMs,
+        easing: LANDING_SPLIT_EASE,
+      }),
+    );
+  }
+
+  if (!wasIntro && bodyStartOpacity > 0.02 && Math.abs(bodyDeltaY) > 0.5) {
+    animations.push(
+      body.animate(
+        [
+          { transform: `translate3d(0, ${bodyDeltaY}px, 0)` },
+          { transform: "translate3d(0, 0, 0)" },
+        ],
+        {
+          duration: 320,
+          easing: LANDING_SPLIT_EASE,
+        },
+      ),
+    );
+  }
+
+  if (animations.length === 0) return;
+
+  activeAnimations = animations;
+  Promise.all(animations.map((a) => a.finished))
+    .then(() => {
+      if (activeAnimations === animations) {
+        activeAnimations = [];
+      }
+    })
+    .catch(() => {
+      /* canceled */
+    });
 }
 
 export function initLandingSplitPhaseFromHash() {
@@ -577,8 +678,6 @@ export function handleLandingKeydown(event: KeyboardEvent) {
     event.preventDefault();
     return;
   }
-  if (window.scrollY > 2) return;
-  if (interactionBlocked(event.target)) return;
 
   const down =
     event.key === "ArrowDown" ||
@@ -590,6 +689,13 @@ export function handleLandingKeydown(event: KeyboardEvent) {
     (event.code === "Space" && event.shiftKey);
 
   if (!down && !up) return;
+
+  if (topScrollRaf) {
+    cancelTopScroll();
+  }
+
+  if (window.scrollY > 2) return;
+  if (interactionBlocked(event.target)) return;
 
   if (scene === "intro" && down && !event.repeat) {
     event.preventDefault();
@@ -638,7 +744,10 @@ function bindSplitListeners(main: HTMLElement) {
   };
   const onClick = (event: MouseEvent) => {
     const t = event.target;
-    if (t instanceof Element && t.closest('a[href^="#"]')) {
+    if (
+      t instanceof Element &&
+      t.closest('a[href^="#"]:not([href="#top"])')
+    ) {
       applyScene(main, "active", true);
     }
   };
