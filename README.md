@@ -1,5 +1,14 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Agent & design docs (`docs/`)
+
+For AI-assisted work (Cursor, Antigravity, etc.), start with **[`AGENTS.md`](AGENTS.md)** and the markdown in **[`docs/`](docs/)**:
+
+- [`docs/landing-spec.md`](docs/landing-spec.md) — landing hero, scroll behavior, Figma nodes
+- [`docs/prompting-scroll-and-motion.md`](docs/prompting-scroll-and-motion.md) — scroll/motion vocabulary and prompt examples
+- [`docs/antigravity-migration.md`](docs/antigravity-migration.md) — moving from Cursor to Antigravity
+- [`docs/florian-scroll-analysis.md`](docs/florian-scroll-analysis.md) — optional reference (desktop scene pattern)
+
 ## Getting Started
 
 First, run the development server:
