@@ -9,13 +9,20 @@ export type MemorySlide = {
   caption: string;
 };
 
+export type TextSegment = {
+  text: string;
+  strong?: boolean;
+};
+
 export type LandingWorkProject = {
   slug: string;
+  caseStudyHref: string;
   company: string;
   headline: string;
   period: string;
   descriptionParagraphs: readonly string[];
   descriptionMetrics?: string;
+  descriptionMetricsSegments?: readonly TextSegment[];
   outcomeHeadline: string;
   outcomeLead: string;
   media: ImageSpec;
@@ -26,6 +33,7 @@ export type LandingWorkProject = {
     scopeTags: readonly string[];
   };
   memoriesLabel: string;
+  memoriesIconSrc?: string;
   memories: readonly MemorySlide[];
   headerPressLinks: readonly { label: string; href: string }[];
   footerLinks: readonly { label: string; href: string }[];
@@ -98,6 +106,7 @@ const CAREPORTAL_MEMORIES: MemorySlide[] = [
 export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
   {
     slug: "careportal-core-experience",
+    caseStudyHref: "/work/carepotal-core-experience",
     company: "CarePortal",
     logoSrc: "/images/landing/careportal-logo.svg",
     headline:
@@ -109,6 +118,15 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
     ],
     descriptionMetrics:
       "Together, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
+    descriptionMetricsSegments: [
+      { text: "Together, we sustained " },
+      { text: "85% CSAT", strong: true },
+      { text: " as annual economic impact scaled from " },
+      { text: "$16.6M in 2022", strong: true },
+      { text: " to " },
+      { text: "$47.5M in 2025", strong: true },
+      { text: "." },
+    ],
     outcomeHeadline:
       "Designing the “Uber of Foster Care”: A core product redesign that nearly doubled response completion for families in need (30%→58%)",
     outcomeLead:
@@ -135,6 +153,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       ],
     },
     memoriesLabel: "view memories",
+    memoriesIconSrc: "/images/landing/memories-icon.svg",
     memories: CAREPORTAL_MEMORIES,
     headerPressLinks: [
       {
