@@ -11,6 +11,9 @@ import {
   type ReactNode,
 } from "react";
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 import { LANDING_HERO } from "@/lib/home/landing";
 import {
   HERO_TOUCH_INTRO_COMPLETE,
@@ -195,7 +198,7 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
 function useHeroPhraseStacked() {
   const [stacked, setStacked] = useState(false);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const mq = window.matchMedia("(max-width: 47.999rem)");
     const apply = () => setStacked(mq.matches);
     apply();
