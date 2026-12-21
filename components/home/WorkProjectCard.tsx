@@ -80,7 +80,7 @@ type WorkProjectCardProps = {
  * Mobile stack: logo → title/dates + view memories CTA (16px below dates) → description → press → case card.
  * Desktop (lg+): logo row above; two-column tenure summary (480px left / 425px right) aligned on top baseline
  * with view memories 16px below dates and press links pinned to bottom-left; 100px gap to the 1px bordered
- * case study card (2645:130) with standard clickable pointer over image, title, subtext, duration, role, and scope.
+ * case study card (2645:130) where only the media image (and bottom external links) are clickable.
  */
 export function WorkProjectCard({
   project,
@@ -187,64 +187,57 @@ export function WorkProjectCard({
       </div>
 
       {/* Case Study Card — Figma 2645:130 (100px below tenure summary on desktop) */}
-      <div className="work-case-card work-project-card__impact relative mt-14 flex flex-col rounded-2xl border border-ink p-4 transition-shadow duration-300 ease-out hover:shadow-card sm:p-6 lg:mt-[6.25rem]">
-        {/* Clickable card zone: image, title, subtext, duration, role, and scope */}
-        <div className="work-case-card__clickable-area relative flex flex-col gap-6">
-          {/* Media frame — Figma 2645:148 (496px tall on desktop, 10px radius, #d9d9d9) */}
-          <div className="work-project-card__media relative h-56 w-full overflow-hidden rounded-[0.625rem] bg-placeholder sm:h-80 lg:h-[31rem]">
-            {project.media.src ? (
-              <Image
-                src={project.media.src}
-                alt={project.media.alt}
-                fill
-                sizes="(min-width: 62.5rem) 62.5rem, 100vw"
-                className="object-cover"
-              />
-            ) : (
-              <div
-                role="img"
-                aria-label={project.media.alt}
-                className="size-full bg-placeholder"
-              />
-            )}
-          </div>
+      <div className="work-case-card work-project-card__impact relative mt-14 flex flex-col gap-6 rounded-2xl border border-ink p-4 sm:p-6 lg:mt-[6.25rem]">
+        {/* Media frame — Figma 2645:148 (496px tall on desktop, 10px radius, #d9d9d9); only clickable case-study entry */}
+        <Link
+          href={project.caseStudyHref}
+          aria-label={`Read case study: ${project.outcomeHeadline}`}
+          className="work-project-card__media group relative block h-56 w-full cursor-pointer overflow-hidden rounded-[0.625rem] bg-placeholder transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep sm:h-80 lg:h-[31rem]"
+        >
+          {project.media.src ? (
+            <Image
+              src={project.media.src}
+              alt={project.media.alt}
+              fill
+              sizes="(min-width: 62.5rem) 62.5rem, 100vw"
+              className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.01]"
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={project.media.alt}
+              className="size-full bg-placeholder"
+            />
+          )}
+        </Link>
 
-          {/* Title, subline, and spec rows — Figma 2645:131 */}
-          <div className="work-project-card__outcome flex flex-col gap-4">
-            <h3 className="work-project-card__outcome-headline font-primary text-xl leading-[1.35] font-normal text-ink text-balance md:text-2xl md:leading-[1.35]">
-              <Link
-                href={project.caseStudyHref}
-                className="work-case-card__stretch-link cursor-pointer after:absolute after:inset-0 after:z-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
-              >
-                {project.outcomeHeadline}
-              </Link>
-            </h3>
-            <p className="font-secondary text-base font-normal leading-normal text-ink text-pretty md:text-body-lg">
-              {project.outcomeLead}
-            </p>
-          </div>
-
-          <div className="work-project-card__specs w-full">
-            <SpecRow label="Duration">
-              {project.specs.durationDetail ? (
-                <>
-                  {project.specs.duration}{" "}
-                  <span className="text-landing-bio">
-                    {project.specs.durationDetail}
-                  </span>
-                </>
-              ) : (
-                project.specs.duration
-              )}
-            </SpecRow>
-            <SpecRow label="Role">{project.specs.role}</SpecRow>
-            <SpecRow label="Scope">
-              <ScopeChips tags={project.specs.scopeTags} />
-            </SpecRow>
-          </div>
+        {/* Title, subline, and spec rows — Figma 2645:131 */}
+        <div className="work-project-card__outcome flex flex-col gap-4">
+          <h3 className="work-project-card__outcome-headline font-primary text-xl leading-[1.35] font-normal text-ink text-balance md:text-2xl md:leading-[1.35]">
+            {project.outcomeHeadline}
+          </h3>
+          <p className="font-secondary text-base font-normal leading-normal text-ink text-pretty md:text-body-lg">
+            {project.outcomeLead}
+          </p>
         </div>
 
         <div className="work-project-card__specs w-full">
+          <SpecRow label="Duration">
+            {project.specs.durationDetail ? (
+              <>
+                {project.specs.duration}{" "}
+                <span className="text-landing-bio">
+                  {project.specs.durationDetail}
+                </span>
+              </>
+            ) : (
+              project.specs.duration
+            )}
+          </SpecRow>
+          <SpecRow label="Role">{project.specs.role}</SpecRow>
+          <SpecRow label="Scope">
+            <ScopeChips tags={project.specs.scopeTags} />
+          </SpecRow>
           <SpecRow label="Links" isLast>
             <div className="work-project-card__footer-links flex w-fit flex-col items-start gap-2.5">
               {project.footerLinks.map((link) => (
