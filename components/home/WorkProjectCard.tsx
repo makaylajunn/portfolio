@@ -32,12 +32,36 @@ function CompanyMark({
   );
 }
 
+function setCtaPointer(el: HTMLElement, clientX: number, clientY: number) {
+  const r = el.getBoundingClientRect();
+  const x = ((clientX - r.left) / r.width) * 100;
+  const y = ((clientY - r.top) / r.height) * 100;
+  el.style.setProperty("--cta-x", String(x));
+  el.style.setProperty("--cta-y", String(y));
+}
+
+function ctaScenePointerHandlers() {
+  return {
+    onPointerEnter: (e: PointerEvent<HTMLElement>) => {
+      setCtaPointer(e.currentTarget, e.clientX, e.clientY);
+    },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => {
+      if (e.pointerType === "touch") return;
+      setCtaPointer(e.currentTarget, e.clientX, e.clientY);
+    },
+    onPointerLeave: (e: PointerEvent<HTMLElement>) => {
+      e.currentTarget.style.setProperty("--cta-x", "50");
+      e.currentTarget.style.setProperty("--cta-y", "50");
+    },
+  };
+}
+
 function TopicChips({ topics }: { topics: readonly string[] }) {
   return (
     <ul className="flex flex-wrap items-center gap-2">
       {topics.map((topic) => (
         <li key={topic}>
-          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-sand-deep px-2.5 py-1 font-secondary text-sm font-normal leading-tight text-ink">
+          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-sand-deep px-2.5 py-1 font-secondary text-sm font-normal leading-tight text-ink transition-colors duration-300 group-hover:bg-white/65 group-focus-visible:bg-white/65 touch:group-active:bg-white/65">
             {topic}
           </span>
         </li>
@@ -48,17 +72,21 @@ function TopicChips({ topics }: { topics: readonly string[] }) {
 
 /**
  * Compact case-study snapshot card — Figma 2691:916 (2691:911 & 2645:130).
- * Published snapshots wrap the card in a Next.js Link; upcoming placeholder
- * slots render as a non-interactive card matching the same height in the grid.
+ * Published snapshots wrap the card in a Next.js Link with the same translucent
+ * surface and pointer-reactive CarePortal mesh hover as the memories CTA, while
+ * keeping the landing-bio gray border outline. Upcoming placeholder slots render
+ * as a non-interactive card matching the same resting surface and grid height.
  */
 function CaseStudySnapshotCard({
   snapshot,
 }: {
   snapshot: CaseStudySnapshot;
 }) {
+  const ctaPointer = ctaScenePointerHandlers();
+
   const inner = (
     <>
-      <div className="work-project-card__media relative h-56 w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder lg:h-75">
+      <div className="work-project-card__media relative z-1 h-56 w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder lg:h-75">
         {snapshot.media.src ? (
           <Image
             src={snapshot.media.src}
@@ -76,11 +104,11 @@ function CaseStudySnapshotCard({
         )}
       </div>
 
-      <div className="work-project-card__outcome flex min-w-0 flex-col items-start gap-4">
+      <div className="work-project-card__outcome relative z-1 flex min-w-0 flex-col items-start gap-4">
         <h3 className="work-project-card__outcome-headline font-primary text-base font-medium leading-snug text-ink">
           {snapshot.title}
         </h3>
-        <p className="font-secondary text-sm font-normal leading-normal text-landing-bio text-pretty">
+        <p className="font-secondary text-sm font-normal leading-normal text-landing-bio text-pretty transition-colors duration-300 group-hover:text-ink group-focus-visible:text-ink touch:group-active:text-ink">
           {snapshot.subtext}
         </p>
         <TopicChips topics={snapshot.topics} />
@@ -89,13 +117,14 @@ function CaseStudySnapshotCard({
   );
 
   const cardBase =
-    "work-case-card flex h-full min-w-0 flex-col gap-6 rounded-2xl border border-landing-bio p-6 text-left";
+    "work-case-card flex h-full min-w-0 flex-col gap-6 rounded-2xl border border-landing-bio bg-white/50 p-6 text-left";
 
   if (snapshot.href) {
     return (
       <Link
         href={snapshot.href}
-        className={`${cardBase} group transition-[border-color,box-shadow] duration-300 ease-out hover:border-ink hover:shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep`}
+        {...ctaPointer}
+        className={`${cardBase} memories-cta-scene group transition-[box-shadow,translate] duration-300 ease-out hover:shadow-pill focus-visible:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep motion-safe:hover:-translate-y-0.5`}
       >
         {inner}
       </Link>
@@ -129,31 +158,10 @@ export function WorkProjectCard({
   className = "",
 }: WorkProjectCardProps) {
   const [memoriesOpen, setMemoriesOpen] = useState(false);
+  const ctaPointer = ctaScenePointerHandlers();
 
   function openMemories() {
     setMemoriesOpen(true);
-  }
-
-  function setCtaPointer(el: HTMLElement, clientX: number, clientY: number) {
-    const r = el.getBoundingClientRect();
-    const x = ((clientX - r.left) / r.width) * 100;
-    const y = ((clientY - r.top) / r.height) * 100;
-    el.style.setProperty("--cta-x", String(x));
-    el.style.setProperty("--cta-y", String(y));
-  }
-
-  function handleCtaPointerEnter(e: PointerEvent<HTMLButtonElement>) {
-    setCtaPointer(e.currentTarget, e.clientX, e.clientY);
-  }
-
-  function handleCtaPointerMove(e: PointerEvent<HTMLButtonElement>) {
-    if (e.pointerType === "touch") return;
-    setCtaPointer(e.currentTarget, e.clientX, e.clientY);
-  }
-
-  function handleCtaPointerLeave(e: PointerEvent<HTMLButtonElement>) {
-    e.currentTarget.style.setProperty("--cta-x", "50");
-    e.currentTarget.style.setProperty("--cta-y", "50");
   }
 
   return (
@@ -181,9 +189,7 @@ export function WorkProjectCard({
           <button
             type="button"
             onClick={openMemories}
-            onPointerEnter={handleCtaPointerEnter}
-            onPointerMove={handleCtaPointerMove}
-            onPointerLeave={handleCtaPointerLeave}
+            {...ctaPointer}
             aria-haspopup="dialog"
             className="work-project-card__memories memories-cta-scene mt-4 inline-flex h-10 w-fit items-center justify-center rounded-lg border border-ink/15 bg-white/50 px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink transition-[border-color,box-shadow] duration-300 hover:border-white/50 hover:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11"
           >
