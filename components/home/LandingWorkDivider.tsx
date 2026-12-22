@@ -36,6 +36,8 @@ const LINE_END_Y = 26.4;
 const LINE_STROKE_WIDTH = 1.5;
 /** Percentage inset from the divider's right edge to the drawn line's visual right tip (including round cap). */
 const LINE_RIGHT_INSET = `${((LINE_VIEWBOX_WIDTH - (LINE_END_X + LINE_STROKE_WIDTH / 2)) / LINE_VIEWBOX_WIDTH) * 100}%`;
+/** Offsets each CTA button right by its pr-2 (0.5rem) hit-area buffer so the visible label stays flush with LINE_RIGHT_INSET. */
+const CTA_RIGHT_OFFSET = `calc(${LINE_RIGHT_INSET} - 0.5rem)`;
 
 /** Smooth, readable hand-sketch duration that continues to completion even while scrolling. */
 const DRAW_DURATION_MS = 1350;
@@ -284,6 +286,17 @@ export function LandingWorkDivider() {
       pointerPosRef.current.x,
       pointerPosRef.current.y,
     );
+    if (heldPenRef.current) {
+      const underPointer = document.elementFromPoint(
+        pointerPosRef.current.x,
+        pointerPosRef.current.y,
+      );
+      heldPenRef.current.style.opacity = underPointer?.closest(
+        INTERACTIVE_SELECTOR,
+      )
+        ? "0"
+        : "1";
+    }
 
     const toMainCoords = (clientX: number, clientY: number): Point | null => {
       const main =
@@ -496,23 +509,25 @@ export function LandingWorkDivider() {
 
   return (
     <div className="home-landing-work-divider">
-      {/* Right-aligned "clear canvas" CTA 8px above the divider line, flush with the line's right edge */}
+      {/* Right-aligned "clear canvas" CTA 8px above the divider line, with expanded non-overlapping hit area */}
       <button
         type="button"
         onClick={handleClearCanvas}
         tabIndex={showClearCta ? 0 : -1}
         aria-hidden={!showClearCta}
-        style={{ right: LINE_RIGHT_INSET }}
-        className={`absolute bottom-4 z-40 inline-flex h-6 items-center gap-1.5 font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform,color] duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+        style={{ right: CTA_RIGHT_OFFSET }}
+        className={`group/clear absolute bottom-2.5 z-40 inline-flex pt-4 pr-2 pb-1.5 pl-5 font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform] duration-100 ease-out hover:text-ink focus-visible:outline-none ${
           showClearCta
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none translate-y-1 opacity-0"
         }`}
       >
-        <span>clear canvas</span>
-        <SparklesIcon
-          className={`size-icon-md shrink-0 ${sparklePop ? "landing-clear-sparkle--pop" : ""}`}
-        />
+        <span className="inline-flex h-6 items-center gap-1.5 rounded-xs group-focus-visible/clear:outline-2 group-focus-visible/clear:outline-offset-2 group-focus-visible/clear:outline-slate-deep">
+          <span>clear canvas</span>
+          <SparklesIcon
+            className={`size-icon-md shrink-0 ${sparklePop ? "landing-clear-sparkle--pop" : ""}`}
+          />
+        </span>
       </button>
 
       {/* Hand-drawn divider SVG + resting/drawing pen */}
@@ -578,20 +593,22 @@ export function LandingWorkDivider() {
         ) : null}
       </button>
 
-      {/* Bottom-right "i'm done!" CTA below clear canvas and the divider line, flush with the line's right edge */}
+      {/* Bottom-right "i'm done!" CTA below the divider line, with expanded non-overlapping hit area */}
       <button
         type="button"
         onClick={exitDrawingMode}
         tabIndex={isDrawingMode ? 0 : -1}
         aria-hidden={!isDrawingMode}
-        style={{ right: LINE_RIGHT_INSET }}
-        className={`absolute top-8 z-40 inline-flex h-6 items-center font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform,color] duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+        style={{ right: CTA_RIGHT_OFFSET }}
+        className={`group/done absolute top-7 z-40 inline-flex pt-1 pr-2 pb-4 pl-5 font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform] duration-100 ease-out hover:text-ink focus-visible:outline-none ${
           isDrawingMode
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-1 opacity-0"
         }`}
       >
-        i&apos;m done!
+        <span className="inline-flex h-6 items-center rounded-xs group-focus-visible/done:outline-2 group-focus-visible/done:outline-offset-2 group-focus-visible/done:outline-slate-deep">
+          i&apos;m done!
+        </span>
       </button>
 
       {/* Full-page crisp SVG doodle layer portaled into main.home-landing */}
@@ -649,7 +666,7 @@ export function LandingWorkDivider() {
             <div
               ref={heldPenRef}
               aria-hidden
-              className="landing-held-pen-cursor pointer-events-none fixed top-0 left-0 z-100 transition-opacity duration-150 will-change-transform"
+              className="landing-held-pen-cursor pointer-events-none fixed top-0 left-0 z-100 will-change-transform"
             >
               <div className="-translate-x-1 -translate-y-7">
                 <svg
