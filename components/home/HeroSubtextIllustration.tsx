@@ -1,13 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LANDING_HERO } from "@/lib/home/landing";
 import { playStickerBounce } from "@/lib/stickerBounce";
 
 const THUMB_WIDTH = 154;
 const THUMB_HEIGHT = 79;
-const MODAL_IMAGE_WIDTH = 500;
+const STICKER_SRC = "/images/landing/hero-subtext-sticker.svg";
+const STICKER_WIDTH = 168;
+const STICKER_HEIGHT = 93;
+const MODAL_IMAGE_WIDTH = 540;
 
 /** Figma “here’s my work” doodle — desktop bio row, right of subtext (node 2655:16890). */
 export function HeroSubtextIllustration({
@@ -19,7 +22,6 @@ export function HeroSubtextIllustration({
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const stickerRef = useRef<HTMLSpanElement>(null);
-  const filterId = `bunny-sticker-diecut-${useId().replace(/:/g, "")}`;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -66,68 +68,8 @@ export function HeroSubtextIllustration({
         aria-labelledby="hero-subtext-illustration-dialog-title"
         className="hero-subtext-illustration-dialog m-auto w-fit max-w-[calc(100vw-3rem)] overflow-visible border-0 bg-transparent p-0 text-ink shadow-none backdrop:bg-ink/30 backdrop:backdrop-blur-md"
       >
-        {/* SVG morphological closing filter: builds a solid warm-white vinyl die-cut sticker contour + drop shadow */}
-        <svg
-          aria-hidden
-          width="0"
-          height="0"
-          className="pointer-events-none absolute size-0 overflow-hidden"
-        >
-          <defs>
-            <filter
-              id={filterId}
-              x="-25%"
-              y="-38%"
-              width="150%"
-              height="180%"
-              colorInterpolationFilters="sRGB"
-            >
-              <feMorphology
-                in="SourceAlpha"
-                operator="dilate"
-                radius="44"
-                result="closedDilate"
-              />
-              <feMorphology
-                in="closedDilate"
-                operator="erode"
-                radius="30"
-                result="closedContour"
-              />
-              <feGaussianBlur
-                in="closedContour"
-                stdDeviation="4"
-                result="softContour"
-              />
-              <feComponentTransfer in="softContour" result="crispContour">
-                <feFuncA type="linear" slope="24" intercept="-11.5" />
-              </feComponentTransfer>
-              <feFlood floodColor="#fcfbf9" result="vinylWhite" />
-              <feComposite
-                in="vinylWhite"
-                in2="crispContour"
-                operator="in"
-                result="stickerBody"
-              />
-              <feDropShadow
-                dx="0"
-                dy="14"
-                stdDeviation="14"
-                floodColor="#403a3a"
-                floodOpacity="0.26"
-                in="stickerBody"
-                result="stickerShadow"
-              />
-              <feMerge>
-                <feMergeNode in="stickerShadow" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-        </svg>
-
         <div
-          className="hero-subtext-illustration-dialog__panel relative flex w-fit flex-col items-end gap-5 p-4"
+          className="hero-subtext-illustration-dialog__panel relative flex w-fit flex-col items-end gap-3"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false);
           }}
@@ -136,7 +78,7 @@ export function HeroSubtextIllustration({
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close illustration"
-            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/70 bg-white/85 text-ink shadow-glass backdrop-blur-md transition-[background-color,transform] duration-200 hover:scale-105 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
+            className="mr-1 grid size-10 shrink-0 place-items-center rounded-full border border-white/70 bg-white/85 text-ink shadow-glass backdrop-blur-md transition-[background-color,transform] duration-200 hover:scale-105 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
           >
             <svg
               viewBox="0 0 24 24"
@@ -163,15 +105,14 @@ export function HeroSubtextIllustration({
           >
             <span
               ref={stickerRef}
-              className="hero-sticker-bounce-target hero-subtext-illustration-dialog__media block w-[min(31.25rem,calc(100vw-6rem))]"
+              className="hero-sticker-bounce-target hero-subtext-illustration-dialog__media block w-[min(33.75rem,calc(100vw-4rem))]"
             >
               <Image
-                src={subtextIllustration.src}
+                src={STICKER_SRC}
                 alt={enlargedLabel}
-                width={THUMB_WIDTH}
-                height={THUMB_HEIGHT}
-                style={{ filter: `url(#${filterId})` }}
-                className="pointer-events-none block h-auto w-full select-none object-contain"
+                width={STICKER_WIDTH}
+                height={STICKER_HEIGHT}
+                className="pointer-events-none block h-auto w-full select-none object-contain [filter:drop-shadow(0_14px_24px_rgb(64_58_58/0.22))_drop-shadow(0_3px_6px_rgb(64_58_58/0.12))]"
                 sizes={`${MODAL_IMAGE_WIDTH}px`}
                 draggable={false}
               />
