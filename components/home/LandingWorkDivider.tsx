@@ -30,8 +30,12 @@ function useLandingMain(): HTMLElement | null {
 const DIVIDER_LINE_PATH =
   "M 2 26.6 C 85 27.6, 170 28.0, 265 26.4 C 365 25.0, 470 25.4, 575 26.8 C 660 27.8, 735 25.4, 825 25.9 C 890 26.3, 938 26.9, 972 26.4";
 
+const LINE_VIEWBOX_WIDTH = 1000;
 const LINE_END_X = 972;
 const LINE_END_Y = 26.4;
+const LINE_STROKE_WIDTH = 1.5;
+/** Percentage inset from the divider's right edge to the drawn line's visual right tip (including round cap). */
+const LINE_RIGHT_INSET = `${((LINE_VIEWBOX_WIDTH - (LINE_END_X + LINE_STROKE_WIDTH / 2)) / LINE_VIEWBOX_WIDTH) * 100}%`;
 
 /** Smooth, readable hand-sketch duration that continues to completion even while scrolling. */
 const DRAW_DURATION_MS = 1350;
@@ -492,13 +496,14 @@ export function LandingWorkDivider() {
 
   return (
     <div className="home-landing-work-divider">
-      {/* Right-aligned "clear canvas" CTA 8px above the divider line */}
+      {/* Right-aligned "clear canvas" CTA 8px above the divider line, flush with the line's right edge */}
       <button
         type="button"
         onClick={handleClearCanvas}
         tabIndex={showClearCta ? 0 : -1}
         aria-hidden={!showClearCta}
-        className={`absolute right-0 bottom-4 z-40 inline-flex h-6 items-center gap-1.5 font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform,color] duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+        style={{ right: LINE_RIGHT_INSET }}
+        className={`absolute bottom-4 z-40 inline-flex h-6 items-center gap-1.5 font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform,color] duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
           showClearCta
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none translate-y-1 opacity-0"
@@ -512,7 +517,7 @@ export function LandingWorkDivider() {
 
       {/* Hand-drawn divider SVG + resting/drawing pen */}
       <svg
-        viewBox="0 0 1000 36"
+        viewBox={`0 0 ${LINE_VIEWBOX_WIDTH} 36`}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden
@@ -522,7 +527,7 @@ export function LandingWorkDivider() {
           ref={pathRef}
           d={DIVIDER_LINE_PATH}
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth={LINE_STROKE_WIDTH}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -573,13 +578,14 @@ export function LandingWorkDivider() {
         ) : null}
       </button>
 
-      {/* Bottom-right "i'm done!" CTA below clear canvas and the divider line */}
+      {/* Bottom-right "i'm done!" CTA below clear canvas and the divider line, flush with the line's right edge */}
       <button
         type="button"
         onClick={exitDrawingMode}
         tabIndex={isDrawingMode ? 0 : -1}
         aria-hidden={!isDrawingMode}
-        className={`absolute top-8 right-0 z-40 inline-flex h-6 items-center font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform,color] duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+        style={{ right: LINE_RIGHT_INSET }}
+        className={`absolute top-8 z-40 inline-flex h-6 items-center font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform,color] duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
           isDrawingMode
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-1 opacity-0"
