@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { DM_Mono, Lora, Plus_Jakarta_Sans, Vibur } from "next/font/google";
+import {
+  Corinthia,
+  DM_Mono,
+  Lora,
+  Plus_Jakarta_Sans,
+  Vibur,
+} from "next/font/google";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SiteNav } from "@/components/SiteNav";
 import "./globals.css";
@@ -28,6 +34,13 @@ const vibur = Vibur({
   weight: "400",
 });
 
+// Decorative storybook cover title script (Anne of Green Gables-inspired).
+const corinthia = Corinthia({
+  variable: "--font-corinthia",
+  subsets: ["latin"],
+  weight: "700",
+});
+
 export const metadata: Metadata = {
   title: "Makayla Jun ✦ Senior Product Designer",
   description:
@@ -38,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${lora.variable} ${plusJakartaSans.variable} ${dmMono.variable} ${vibur.variable} h-full antialiased`}
+      className={`${lora.variable} ${plusJakartaSans.variable} ${dmMono.variable} ${vibur.variable} ${corinthia.variable} h-full antialiased`}
     >
       <head>
         <GoogleAnalytics />

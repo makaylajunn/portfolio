@@ -117,7 +117,7 @@ function FigmaSticker({ className = "" }: { className?: string }) {
   );
 
   return (
-    <div aria-hidden className={`storybook-cover-sticker ${className}`}>
+    <div aria-hidden className={className}>
       <svg viewBox="-23 -23 246 346" className="block h-auto w-full" fill="none">
         {/* Exact concentric rounded white die-cut vinyl backing */}
         <g
@@ -293,27 +293,38 @@ function AiChatSticker({ className = "" }: { className?: string }) {
   );
 }
 
-/** Hand-drawn curved arrow connecting Microbiologist -> Product Designer */
+/** Hand-drawn loop-de-loop arrow pointing down-right from Microbiologist -> Product Designer */
 function CoverTransitionArrow({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 110 56"
+      viewBox="0 0 180 96"
       fill="none"
       aria-hidden
       className={className}
     >
+      {/* Delicate tapered hand-drawn tail start */}
       <path
-        d="M8 38C30 14 68 10 98 28"
-        stroke="#F1ECE4"
-        strokeOpacity="0.95"
-        strokeWidth="2.8"
+        d="M8 50C17 34 32 24 50 25"
+        stroke="#403A3A"
+        strokeOpacity="0.88"
+        strokeWidth="3.2"
         strokeLinecap="round"
       />
+      {/* Main organic hand-inked curve with center downward swirl loop */}
       <path
-        d="M86 18L100 29L84 35"
-        stroke="#F1ECE4"
-        strokeOpacity="0.95"
-        strokeWidth="2.8"
+        d="M36 28C54 23 72 28 82 40C91 51 87 68 74 71C61 73 54 61 60 48C66 35 84 22 108 22C131 22 149 38 162 66"
+        stroke="#403A3A"
+        strokeOpacity="0.88"
+        strokeWidth="5.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Expressive hand-drawn arrowhead pointing down-right */}
+      <path
+        d="M140 60C148 63 156 66 164 69C162 59 160 50 158 41"
+        stroke="#403A3A"
+        strokeOpacity="0.88"
+        strokeWidth="5.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -324,28 +335,12 @@ function CoverTransitionArrow({ className = "" }: { className?: string }) {
 /** Editorial book-cover sticker story collage: Microbiologist -> Product Designer + AI */
 function BookCoverCollage() {
   return (
-    <div className="relative mx-auto aspect-[4/3] w-full max-w-[356px] select-none">
-      {/* Subtle warm radial stage glow behind the stickers */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-[8%] inset-y-[10%] rounded-full bg-sand/6 blur-2xl"
-      />
+    <div className="relative mx-auto aspect-[4/3] w-full max-w-[376px] select-none">
+      {/* Harmonious soft pastel gradient ONLY behind the portrait/sticker area */}
+      <div aria-hidden className="storybook-cover-aura" />
 
-      {/* LEFT CLUSTER: Microbiologist + Pipette + Culture Plate */}
-      <div className="storybook-cover-sticker absolute left-[5.5%] top-[7%] z-10 w-[34%] -rotate-3">
-        <Image
-          src="/images/about/cover/microbiologist-v3-sticker.png"
-          alt="Sticker of Makayla in a white lab coat as a microbiologist"
-          width={535}
-          height={933}
-          sizes="(min-width: 768px) 160px, 120px"
-          quality={92}
-          priority
-          className="h-auto w-full"
-        />
-      </div>
-
-      <div className="storybook-cover-sticker absolute left-[-4%] top-[3%] z-20 w-[21.5%] -rotate-12">
+      {/* LAYER 1 (z-10, underneath portraits, no shadow): Pipette & Figma */}
+      <div className="absolute left-[-4%] top-[0%] z-10 w-[19.5%] -rotate-12">
         <Image
           src="/images/about/cover/pipette-v2-sticker.png"
           alt=""
@@ -359,7 +354,37 @@ function BookCoverCollage() {
         />
       </div>
 
-      <div className="storybook-cover-sticker absolute bottom-[-1%] left-[-2%] z-20 w-[26.5%] rotate-6">
+      <FigmaSticker className="absolute right-[-1%] top-[-2%] z-10 w-[14.5%] rotate-[10deg]" />
+
+      {/* LAYER 2 (z-20, middle layer): Microbiologist & Designer Portraits */}
+      <div className="storybook-cover-sticker absolute left-[1%] top-[7%] z-20 w-[30.5%] -rotate-3">
+        <Image
+          src="/images/about/cover/microbiologist-v3-sticker.png"
+          alt="Sticker of Makayla in a white lab coat as a microbiologist"
+          width={535}
+          height={933}
+          sizes="(min-width: 768px) 160px, 120px"
+          quality={92}
+          priority
+          className="h-auto w-full"
+        />
+      </div>
+
+      <div className="storybook-cover-sticker absolute right-[1%] top-[8%] z-20 w-[34.5%] rotate-[2.5deg]">
+        <Image
+          src="/images/about/cover/designer-v2-sticker.png"
+          alt="Sticker of Makayla today as a product designer"
+          width={616}
+          height={924}
+          sizes="(min-width: 768px) 190px, 140px"
+          quality={92}
+          priority
+          className="h-auto w-full"
+        />
+      </div>
+
+      {/* LAYER 3 (z-30, top layer): Petri Dish, AI Chat & Center Loop Arrow */}
+      <div className="storybook-cover-sticker absolute bottom-[-1%] left-[-2%] z-30 w-[24.5%] rotate-6">
         <Image
           src="/images/about/cover/petri-dish-sticker.png"
           alt=""
@@ -373,26 +398,9 @@ function BookCoverCollage() {
         />
       </div>
 
-      {/* CENTER CONNECTOR: Curved arrow from Microbiologist -> Product Designer */}
-      <CoverTransitionArrow className="pointer-events-none absolute left-[38.5%] top-[35%] z-30 w-[22%] drop-shadow-[0_2px_6px_rgb(10_15_20/0.45)]" />
+      <CoverTransitionArrow className="pointer-events-none absolute left-[34.5%] top-[32%] z-30 w-[27%]" />
 
-      {/* RIGHT CLUSTER: Makayla Now + Figma Logo + Mid-fi AI Chat UI */}
-      <div className="storybook-cover-sticker absolute right-[4%] top-[8%] z-10 w-[39%] rotate-[2.5deg]">
-        <Image
-          src="/images/about/cover/designer-v2-sticker.png"
-          alt="Sticker of Makayla today as a product designer"
-          width={616}
-          height={924}
-          sizes="(min-width: 768px) 190px, 140px"
-          quality={92}
-          priority
-          className="h-auto w-full"
-        />
-      </div>
-
-      <FigmaSticker className="absolute right-[0.5%] top-[-2.5%] z-20 w-[15%] rotate-[10deg]" />
-
-      <AiChatSticker className="absolute bottom-[0%] right-[-2%] z-20 w-[31%] -rotate-[5deg]" />
+      <AiChatSticker className="absolute bottom-[0%] right-[-2%] z-30 w-[29.5%] -rotate-[5deg]" />
     </div>
   );
 }
@@ -405,21 +413,18 @@ function FrontCoverFace({
   interactive: boolean;
 }) {
   return (
-    <div className="storybook-cover storybook-cover--front flex flex-col justify-between px-5 py-6 pl-10 md:px-7 md:py-7 md:pl-12">
-      {/* Subtle clothbound debossed book frame */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-3.5 left-8 rounded-[0.375rem] border border-sand/20 md:inset-4 md:left-9"
-      />
-
-      {/* Top classic book-cover typography (centered like editorial hardcovers) */}
-      <div className="relative z-10 flex flex-col items-center gap-2.5 pt-2 text-center md:pt-3">
-        <span aria-hidden className="h-px w-8 bg-sand/35" />
-        <h3 className="max-w-[14ch] font-primary text-[1.65rem] leading-[1.12] tracking-[-0.015em] text-oatmeal text-balance md:text-[2rem] md:leading-[1.12]">
+    <div className="storybook-cover storybook-cover--front flex flex-col justify-between px-5 py-6 pl-7 md:px-6 md:py-7 md:pl-9">
+      {/* Top paperback book-cover typography: decorative cursive title + lowercase 2-line subtitle */}
+      <div className="relative z-10 flex flex-col items-center gap-2 pt-1 text-center md:pt-2">
+        <h3 className="max-w-[14ch] pt-1 font-cover-script text-[2.75rem] leading-[0.94] font-bold tracking-[0.005em] text-ink text-balance md:text-[3.35rem] md:leading-[0.92]">
           {ABOUT_STORYBOOK.coverTitle}
         </h3>
-        <p className="max-w-[31ch] font-secondary text-xs leading-relaxed text-sand/85 text-pretty md:text-[0.8125rem]">
-          {ABOUT_STORYBOOK.coverSubtitle}
+        <p className="font-secondary text-xs leading-[1.55] tracking-[0.01em] text-ink-muted md:text-[0.8125rem]">
+          {ABOUT_STORYBOOK.coverSubtitleLines.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
         </p>
       </div>
 
@@ -429,7 +434,7 @@ function FrontCoverFace({
       </div>
 
       {/* Bottom-right read CTA */}
-      <div className="relative z-10 flex items-center justify-end pb-1">
+      <div className="relative z-10 flex items-center justify-end pb-0.5">
         {interactive ? (
           <button
             type="button"
@@ -437,7 +442,7 @@ function FrontCoverFace({
               e.stopPropagation();
               onOpen();
             }}
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-sand/30 bg-oatmeal/10 px-4 py-2 font-secondary text-sm font-medium text-oatmeal transition-colors duration-200 hover:bg-oatmeal/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-ink/25 bg-white/55 px-4 py-2 font-secondary text-sm font-medium text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             <span>{ABOUT_STORYBOOK.coverCta}</span>
             <ReadIcon className="size-icon-md shrink-0" />
@@ -445,7 +450,7 @@ function FrontCoverFace({
         ) : (
           <span
             aria-hidden
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-secondary text-sm font-medium text-sand/85"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-secondary text-sm font-medium text-ink-muted"
           >
             <span>{ABOUT_STORYBOOK.coverCta}</span>
             <ReadIcon className="size-icon-md shrink-0" />
@@ -464,12 +469,7 @@ function BackCoverFace({
   interactive: boolean;
 }) {
   return (
-    <div className="storybook-cover storybook-cover--back flex flex-col items-center justify-center px-5 py-6 pr-10 md:px-7 md:py-7 md:pr-12">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-3.5 right-8 rounded-[0.375rem] border border-sand/20 md:inset-4 md:right-9"
-      />
-
+    <div className="storybook-cover storybook-cover--back flex flex-col items-center justify-center px-5 py-6 pr-8 md:px-7 md:py-7 md:pr-10">
       <div className="relative z-10">
         {interactive ? (
           <button
@@ -478,7 +478,7 @@ function BackCoverFace({
               e.stopPropagation();
               onRestart();
             }}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/30 bg-oatmeal/10 px-5 py-2.5 font-secondary text-sm font-medium text-oatmeal transition-colors duration-200 hover:bg-oatmeal/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-ink/25 bg-white/55 px-5 py-2.5 font-secondary text-sm font-medium text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             <RestartIcon className="size-icon-sm shrink-0" />
             <span>{ABOUT_STORYBOOK.backCoverCta}</span>
@@ -486,7 +486,7 @@ function BackCoverFace({
         ) : (
           <span
             aria-hidden
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/30 bg-oatmeal/10 px-5 py-2.5 font-secondary text-sm font-medium text-oatmeal"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-ink/25 bg-white/55 px-5 py-2.5 font-secondary text-sm font-medium text-ink"
           >
             <RestartIcon className="size-icon-sm shrink-0" />
             <span>{ABOUT_STORYBOOK.backCoverCta}</span>
@@ -854,7 +854,7 @@ export function AboutStorybook() {
     if (index === 0) {
       return (
         <div
-          className="relative h-full w-full pr-2"
+          className="relative h-full w-full pr-1.5"
           onClick={interactive ? () => goToMobileIndex(1) : undefined}
         >
           <div
@@ -872,7 +872,7 @@ export function AboutStorybook() {
     if (index === MAX_MOBILE_INDEX) {
       return (
         <div
-          className="relative h-full w-full pl-2"
+          className="relative h-full w-full pl-1.5"
           onClick={
             interactive
               ? () => goToMobileIndex(MAX_MOBILE_INDEX - 1)
@@ -1000,7 +1000,7 @@ export function AboutStorybook() {
                 so the entire book hugs the exact tallest page uniformly across covers and spreads. */}
             <div
               aria-hidden
-              className="pointer-events-none invisible grid w-1/2 py-2 pr-2"
+              className="pointer-events-none invisible grid w-1/2 py-[0.1875rem] pr-[0.1875rem]"
             >
               {PAGES.map((page) => (
                 <div key={page.id} className="col-start-1 row-start-1">
@@ -1009,7 +1009,7 @@ export function AboutStorybook() {
               ))}
             </div>
 
-            {/* Left hardcover board, closed-book page block & open stacked paper edges */}
+            {/* Left paperback cover backing, closed-book page block & open stacked paper edges */}
             <div
               aria-hidden
               className="storybook-closed-pages storybook-closed-pages--left"
@@ -1031,7 +1031,7 @@ export function AboutStorybook() {
               }}
             />
 
-            {/* Right hardcover board, closed-book page block & open stacked paper edges */}
+            {/* Right paperback cover backing, closed-book page block & open stacked paper edges */}
             <div
               aria-hidden
               className="storybook-closed-pages storybook-closed-pages--right"
@@ -1125,7 +1125,7 @@ export function AboutStorybook() {
                         <div
                           className={`relative h-full w-full ${
                             backIsCover
-                              ? "rounded-[0.2rem_0.75rem_0.75rem_0.2rem] bg-slate-deep"
+                              ? "rounded-[1px_2px_2px_1px] bg-[#e4d8c7]"
                               : ""
                           }`}
                         >
@@ -1150,7 +1150,7 @@ export function AboutStorybook() {
                                     }
                                   : undefined
                               }
-                              className="h-full w-full rounded-[0.125rem_0.875rem_0.875rem_0.125rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
+                              className="h-full w-full rounded-[0_2px_2px_0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
                             >
                               <StoryPageContent page={frontPage} side="right" />
                             </div>
@@ -1186,7 +1186,7 @@ export function AboutStorybook() {
                         <div
                           className={`relative h-full w-full ${
                             frontIsCover
-                              ? "rounded-[0.75rem_0.2rem_0.2rem_0.75rem] bg-slate-deep"
+                              ? "rounded-[2px_1px_1px_2px] bg-[#e4d8c7]"
                               : ""
                           }`}
                         >
@@ -1211,7 +1211,7 @@ export function AboutStorybook() {
                                     }
                                   : undefined
                               }
-                              className="h-full w-full rounded-[0.875rem_0.125rem_0.125rem_0.875rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
+                              className="h-full w-full rounded-[2px_0_0_2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
                             >
                               <StoryPageContent page={backPage} side="left" />
                             </div>
