@@ -104,20 +104,38 @@ function ChevronRightIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/** Die-cut vinyl Figma logo sticker built from uploaded Figma mark */
+/** Die-cut vinyl Figma logo sticker with concentric rounded contour outline */
 function FigmaSticker({ className = "" }: { className?: string }) {
+  const shapes = (
+    <>
+      <path d="M50 0H100V100H50A50 50 0 0 1 50 0Z" />
+      <path d="M100 0H150A50 50 0 0 1 150 100H100V0Z" />
+      <path d="M50 100H100V200H50A50 50 0 0 1 50 100Z" />
+      <circle cx="150" cy="150" r="50" />
+      <path d="M50 200H100V250A50 50 0 1 1 50 200Z" />
+    </>
+  );
+
   return (
     <div aria-hidden className={`storybook-cover-sticker ${className}`}>
-      <Image
-        src="/images/about/cover/figma-sticker.png"
-        alt=""
-        width={374}
-        height={534}
-        sizes="(min-width: 768px) 96px, 72px"
-        quality={92}
-        priority
-        className="h-auto w-full"
-      />
+      <svg viewBox="-23 -23 246 346" className="block h-auto w-full" fill="none">
+        {/* Exact concentric rounded white die-cut vinyl backing */}
+        <g
+          fill="#FCFBF9"
+          stroke="#FCFBF9"
+          strokeWidth="46"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        >
+          {shapes}
+        </g>
+        {/* Official 5-shape Figma mark */}
+        <path d="M50 0H100V100H50A50 50 0 0 1 50 0Z" fill="#F24E1E" />
+        <path d="M100 0H150A50 50 0 0 1 150 100H100V0Z" fill="#FF7262" />
+        <path d="M50 100H100V200H50A50 50 0 0 1 50 100Z" fill="#A259FF" />
+        <circle cx="150" cy="150" r="50" fill="#1ABCFE" />
+        <path d="M50 200H100V250A50 50 0 1 1 50 200Z" fill="#0ACF83" />
+      </svg>
     </div>
   );
 }
@@ -127,7 +145,7 @@ function AiChatSticker({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={`storybook-cover-sticker rounded-[0.95rem] bg-[#fcfbf9] p-[4px] ${className}`}
+      className={`storybook-cover-sticker rounded-[0.95rem] bg-[#fcfbf9] p-[4px] md:rounded-[1rem] md:p-[5px] ${className}`}
     >
       <svg viewBox="0 0 132 94" className="block h-auto w-full" fill="none">
         {/* Outer mid-fi chat window */}
@@ -314,12 +332,12 @@ function BookCoverCollage() {
       />
 
       {/* LEFT CLUSTER: Microbiologist + Pipette + Culture Plate */}
-      <div className="storybook-cover-sticker absolute left-[6%] top-[7%] z-10 w-[33%] -rotate-3">
+      <div className="storybook-cover-sticker absolute left-[5.5%] top-[7%] z-10 w-[34%] -rotate-3">
         <Image
-          src="/images/about/cover/microbiologist-v2-sticker.png"
+          src="/images/about/cover/microbiologist-v3-sticker.png"
           alt="Sticker of Makayla in a white lab coat as a microbiologist"
-          width={486}
-          height={922}
+          width={535}
+          height={933}
           sizes="(min-width: 768px) 160px, 120px"
           quality={92}
           priority
@@ -327,13 +345,13 @@ function BookCoverCollage() {
         />
       </div>
 
-      <div className="storybook-cover-sticker absolute left-[-4%] top-[3%] z-20 w-[21%] -rotate-12">
+      <div className="storybook-cover-sticker absolute left-[-4%] top-[3%] z-20 w-[21.5%] -rotate-12">
         <Image
-          src="/images/about/cover/pipette-sticker.png"
+          src="/images/about/cover/pipette-v2-sticker.png"
           alt=""
           aria-hidden
-          width={587}
-          height={640}
+          width={631}
+          height={684}
           sizes="(min-width: 768px) 110px, 84px"
           quality={92}
           priority
@@ -356,15 +374,15 @@ function BookCoverCollage() {
       </div>
 
       {/* CENTER CONNECTOR: Curved arrow from Microbiologist -> Product Designer */}
-      <CoverTransitionArrow className="pointer-events-none absolute left-[38%] top-[35%] z-30 w-[22.5%] drop-shadow-[0_2px_6px_rgb(10_15_20/0.45)]" />
+      <CoverTransitionArrow className="pointer-events-none absolute left-[38.5%] top-[35%] z-30 w-[22%] drop-shadow-[0_2px_6px_rgb(10_15_20/0.45)]" />
 
       {/* RIGHT CLUSTER: Makayla Now + Figma Logo + Mid-fi AI Chat UI */}
       <div className="storybook-cover-sticker absolute right-[4%] top-[8%] z-10 w-[39%] rotate-[2.5deg]">
         <Image
-          src="/images/about/cover/designer-sticker.png"
+          src="/images/about/cover/designer-v2-sticker.png"
           alt="Sticker of Makayla today as a product designer"
-          width={606}
-          height={914}
+          width={616}
+          height={924}
           sizes="(min-width: 768px) 190px, 140px"
           quality={92}
           priority
@@ -372,7 +390,7 @@ function BookCoverCollage() {
         />
       </div>
 
-      <FigmaSticker className="absolute right-[1%] top-[-2%] z-20 w-[13.5%] rotate-[10deg]" />
+      <FigmaSticker className="absolute right-[0.5%] top-[-2.5%] z-20 w-[15%] rotate-[10deg]" />
 
       <AiChatSticker className="absolute bottom-[0%] right-[-2%] z-20 w-[31%] -rotate-[5deg]" />
     </div>
