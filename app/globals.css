@@ -2034,6 +2034,7 @@ body:has(dialog[open]) {
   position: relative;
   transform-style: preserve-3d;
   transition: transform 680ms cubic-bezier(0.4, 0.04, 0.2, 1);
+  transition-delay: var(--book-delay, 0ms);
   pointer-events: none;
 }
 
@@ -2058,6 +2059,7 @@ body:has(dialog[open]) {
   transform-origin: left center;
   transform-style: preserve-3d;
   transition: transform 680ms cubic-bezier(0.4, 0.04, 0.2, 1);
+  transition-delay: var(--flip-delay, 0ms);
   will-change: transform;
   pointer-events: none;
 }
@@ -2074,11 +2076,13 @@ body:has(dialog[open]) {
 @media (hover: hover) {
   .scrapbook-sheet[data-peek="right"][data-flipped="false"][data-turning="false"]:hover {
     transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0ms;
     transform: rotateY(-7deg) translateZ(var(--sheet-z, 0px));
   }
 
   .scrapbook-sheet[data-peek="left"][data-flipped="true"][data-turning="false"]:hover {
     transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0ms;
     transform: rotateY(-173deg) translateZ(var(--sheet-z, 0px));
   }
 }
@@ -2106,33 +2110,34 @@ body:has(dialog[open]) {
   border-radius: 18px 4px 4px 18px;
 }
 
-/* Turning shadow overlay for realistic depth while a leaf lifts */
-.scrapbook-face::after {
+/* Turning shadow overlay clipped strictly inside each turning paper sheet */
+.scrapbook-paper::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   pointer-events: none;
   opacity: 0;
   transition: opacity 380ms ease;
 }
 
-.scrapbook-face--front::after {
+.scrapbook-paper--right::after {
   background: linear-gradient(
     to left,
-    rgb(31 42 51 / 0.14),
+    rgb(60 38 22 / 0.14),
     transparent 45%
   );
 }
 
-.scrapbook-face--back::after {
+.scrapbook-paper--left::after {
   background: linear-gradient(
     to right,
-    rgb(31 42 51 / 0.14),
+    rgb(60 38 22 / 0.14),
     transparent 45%
   );
 }
 
-.scrapbook-sheet[data-turning="true"] .scrapbook-face::after {
+.scrapbook-sheet[data-turning="true"] .scrapbook-paper::after {
   opacity: 1;
 }
 
@@ -2291,6 +2296,7 @@ body:has(dialog[open]) {
   transition:
     width 480ms cubic-bezier(0.4, 0.04, 0.2, 1),
     transform 480ms cubic-bezier(0.4, 0.04, 0.2, 1);
+  transition-delay: var(--book-delay, 0ms);
 }
 
 /* Subtle twin-wire ridge for realistic double-loop spiral coil */
@@ -2330,6 +2336,7 @@ body:has(dialog[open]) {
   transform: translateZ(-5px);
   pointer-events: none;
   transition: opacity 420ms cubic-bezier(0.4, 0.04, 0.2, 1);
+  transition-delay: var(--book-delay, 0ms);
 }
 
 .scrapbook-board--left {
