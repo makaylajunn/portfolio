@@ -6,6 +6,10 @@
  */
 export const DESKTOP_HERO_LOCK_CLASS = "home-landing--hero-lock";
 export const DESKTOP_SPLIT_ANIMATING_CLASS = "home-landing--split-animating";
+/** Dispatched on frame 0 when transitioning from centered `intro` into main content. */
+export const LANDING_DIVIDER_DRAW_EVENT = "portfolio:landing-divider-draw";
+/** Dispatched once settled back into centered `intro` (while body is hidden) to reset the divider. */
+export const LANDING_DIVIDER_RESET_EVENT = "portfolio:landing-divider-reset";
 
 export const LANDING_SCENE_ENTER_MS = 700;
 export const LANDING_SCENE_EXIT_MS = 650;
@@ -151,6 +155,10 @@ function applyScene(main: HTMLElement, next: LandingScenePhase, instant = false)
       delete main.dataset.sceneInstant;
     });
   }
+
+  if (next === "intro") {
+    window.dispatchEvent(new Event(LANDING_DIVIDER_RESET_EVENT));
+  }
 }
 
 function releaseEnterToNativeScroll() {
@@ -180,6 +188,7 @@ function runActivate(main: HTMLElement) {
   const body = main.querySelector<HTMLElement>(".home-landing-body");
 
   // FIRST: measure hero & body visual state BEFORE canceling animations (handles intro & mid-exit).
+  const wasIntro = scene === "intro";
   const wasExiting = scene === "exiting";
   const heroBefore = hero ? hero.getBoundingClientRect().top : 0;
   const bodyVisualBefore =
@@ -210,6 +219,9 @@ function runActivate(main: HTMLElement) {
   // LAST: commit active layout synchronously before the browser paints
   applyScene(main, "entering");
   main.classList.add(DESKTOP_SPLIT_ANIMATING_CLASS);
+  if (wasIntro) {
+    window.dispatchEvent(new Event(LANDING_DIVIDER_DRAW_EVENT));
+  }
 
   const heroAfter = hero.getBoundingClientRect().top;
   const bodyAfter = body.getBoundingClientRect().top;
@@ -681,6 +693,9 @@ export function ensureDesktopLandingCollapsed(fn: () => void) {
   // Commit `active` layout synchronously so full document height and target coordinates
   // are exact immediately with zero transforms applied.
   applyScene(main, "active", true);
+  if (wasIntro && !prefersReducedMotion()) {
+    window.dispatchEvent(new Event(LANDING_DIVIDER_DRAW_EVENT));
+  }
 
   const heroAfter = hero ? hero.getBoundingClientRect().top : 0;
   const bodyAfter = body ? body.getBoundingClientRect().top : 0;
