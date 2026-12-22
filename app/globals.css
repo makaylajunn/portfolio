@@ -1880,7 +1880,7 @@ body:has(dialog[open]) {
   }
 
   main.home-landing .home-work-label {
-    margin-top: 1rem;
+    margin-top: 5rem;
   }
 
   .landing-hero-bio-slot .landing-hero-bio--pointer {

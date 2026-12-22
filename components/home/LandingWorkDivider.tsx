@@ -5,16 +5,16 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 
 /** Mostly-straight, gently organic hand-drawn line spanning the 1000px landing rail. */
 const DIVIDER_LINE_PATH =
-  "M 2 26.5 C 58 28.8, 108 30.2, 168 27.3 C 232 24.3, 294 24.0, 362 25.0 C 438 26.1, 514 26.0, 588 28.2 C 626 29.3, 650 28.4, 672 24.6 C 696 20.9, 738 21.6, 804 23.8 C 864 25.7, 922 27.4, 972 26.4";
+  "M 2 26.6 C 85 27.6, 170 28.0, 265 26.4 C 365 25.0, 470 25.4, 575 26.8 C 660 27.8, 735 25.4, 825 25.9 C 890 26.3, 938 26.9, 972 26.4";
 
 const LINE_END_X = 972;
 const LINE_END_Y = 26.4;
 
-/** Brisk, nearly immediate draw duration that finishes smoothly as the user scrolls. */
-const DRAW_DURATION_MS = 680;
+/** Smooth, readable hand-sketch duration that continues to completion even while scrolling. */
+const DRAW_DURATION_MS = 1350;
 
 function drawEase(t: number): number {
-  return 1 - (1 - t) ** 2.6;
+  return 1 - (1 - t) ** 2.1;
 }
 
 /**
@@ -96,7 +96,7 @@ export function LandingWorkDivider() {
         pathEl.style.strokeDashoffset = `${totalLength - dist}`;
 
         const pt = pathEl.getPointAtLength(dist);
-        const wobbleDeg = Math.sin(t * Math.PI * 5) * 3.2 * (1 - t);
+        const wobbleDeg = Math.sin(t * Math.PI * 7) * 2.2 * (1 - t);
         penEl.setAttribute(
           "transform",
           `translate(${pt.x}, ${pt.y}) rotate(${wobbleDeg.toFixed(2)})`,
