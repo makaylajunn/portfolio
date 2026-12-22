@@ -165,7 +165,7 @@ export function LandingWorkDivider() {
           ref={pathRef}
           d={DIVIDER_LINE_PATH}
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
