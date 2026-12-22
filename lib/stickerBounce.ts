@@ -1,33 +1,98 @@
 /**
- * Tactile press-and-bounce spring animation shared by interactive hero stickers
- * (enlarged desktop bunny sticker + desktop/mobile hero portrait).
+ * Smooth, single soft press-and-bounce spring shared by interactive hero
+ * stickers (enlarged desktop bunny sticker + desktop/mobile hero portrait).
  *
- * Uses WAAPI so rapid repeated clicks/taps cancel any in-flight bounce and
- * immediately re-squish from the press state without dropping clicks or
- * remounting DOM nodes.
+ * Uses a continuous damped spring driven by requestAnimationFrame so a single
+ * click produces one gentle, non-abrasive cushion bounce, while rapid clicks
+ * smoothly compound momentum without snapping or resetting mid-flight.
  */
 
-const activeBounces = new WeakMap<HTMLElement, Animation>();
-
-const BOUNCE_KEYFRAMES: Keyframe[] = [
-  { transform: "scale(1, 1) translateY(0px)", offset: 0 },
-  { transform: "scale(0.91, 0.87) translateY(3px)", offset: 0.16 },
-  { transform: "scale(1.06, 1.08) translateY(-4px)", offset: 0.42 },
-  { transform: "scale(0.97, 0.98) translateY(1px)", offset: 0.65 },
-  { transform: "scale(1.02, 1.015) translateY(-1px)", offset: 0.84 },
-  { transform: "scale(1, 1) translateY(0px)", offset: 1 },
-];
-
-const BOUNCE_OPTIONS: KeyframeAnimationOptions = {
-  duration: 460,
-  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+type SpringState = {
+  disp: number;
+  vel: number;
+  lastTime: number;
+  lastClick: number;
+  combo: number;
+  rafId: number | null;
 };
 
+const springs = new WeakMap<HTMLElement, SpringState>();
+
+const STIFFNESS = 190;
+const DAMPING = 11.5;
+const BASE_IMPULSE = 1.05;
+const COMBO_WINDOW_MS = 380;
+const MAX_COMBO = 5;
+const COMBO_STEP = 0.24;
+const MAX_PRESS = 0.14;
+const MAX_LIFT = 0.06;
+const SETTLE_EPS = 0.0004;
+
+function applyTransform(el: HTMLElement, disp: number) {
+  const clamped = Math.max(-MAX_LIFT, Math.min(MAX_PRESS, disp));
+  const scaleX = 1 - clamped * 0.72;
+  const scaleY = 1 - clamped;
+  const translateY = clamped * 36;
+  el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`;
+}
+
 export function playStickerBounce(el: HTMLElement | null) {
-  if (!el || typeof el.animate !== "function") return;
+  if (!el || typeof window === "undefined") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  activeBounces.get(el)?.cancel();
-  const anim = el.animate(BOUNCE_KEYFRAMES, BOUNCE_OPTIONS);
-  activeBounces.set(el, anim);
+  const now = performance.now();
+  let state = springs.get(el);
+  if (!state) {
+    state = {
+      disp: 0,
+      vel: 0,
+      lastTime: now,
+      lastClick: -Infinity,
+      combo: 0,
+      rafId: null,
+    };
+    springs.set(el, state);
+  }
+
+  state.combo =
+    now - state.lastClick < COMBO_WINDOW_MS
+      ? Math.min(state.combo + 1, MAX_COMBO)
+      : 0;
+  state.lastClick = now;
+
+  const multiplier = 1 + state.combo * COMBO_STEP;
+  state.vel = Math.max(state.vel * 0.4, 0) + BASE_IMPULSE * multiplier;
+  state.lastTime = now;
+
+  if (state.rafId !== null) return;
+
+  const tick = (frameTime: number) => {
+    if (!state) return;
+    const dt = Math.min((frameTime - state.lastTime) / 1000, 0.032);
+    state.lastTime = frameTime;
+
+    // Two sub-steps keep spring integration rock-solid even on 60Hz displays.
+    const halfDt = dt * 0.5;
+    for (let i = 0; i < 2; i++) {
+      const accel = -STIFFNESS * state.disp - DAMPING * state.vel;
+      state.vel += accel * halfDt;
+      state.disp += state.vel * halfDt;
+    }
+
+    if (
+      Math.abs(state.disp) < SETTLE_EPS &&
+      Math.abs(state.vel) < SETTLE_EPS
+    ) {
+      state.disp = 0;
+      state.vel = 0;
+      state.rafId = null;
+      el.style.transform = "";
+      return;
+    }
+
+    applyTransform(el, state.disp);
+    state.rafId = requestAnimationFrame(tick);
+  };
+
+  state.rafId = requestAnimationFrame(tick);
 }
