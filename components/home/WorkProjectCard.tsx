@@ -61,7 +61,7 @@ function TopicChips({ topics }: { topics: readonly string[] }) {
     <ul className="flex flex-wrap items-center gap-2">
       {topics.map((topic) => (
         <li key={topic}>
-          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-sand-deep px-2.5 py-1 font-secondary text-sm font-normal leading-tight text-ink transition-colors duration-300 group-hover:bg-white/65 group-focus-visible:bg-white/65 touch:group-active:bg-white/65">
+          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-sand-deep px-2.5 py-1 font-secondary text-sm font-normal leading-tight text-ink">
             {topic}
           </span>
         </li>
@@ -73,20 +73,19 @@ function TopicChips({ topics }: { topics: readonly string[] }) {
 /**
  * Compact case-study snapshot card — Figma 2691:916 (2691:911 & 2645:130).
  * Published snapshots wrap the card in a Next.js Link with the same translucent
- * surface and pointer-reactive CarePortal mesh hover as the memories CTA, while
- * keeping the landing-bio gray border outline. Upcoming placeholder slots render
- * as a non-interactive card matching the same resting surface and grid height.
+ * resting surface and elevated hover feel as the memories CTA, using a slightly
+ * darker solid sand fill on hover while keeping the landing-bio gray outline.
+ * Upcoming placeholder slots render as a non-interactive card matching the same
+ * resting surface and grid height.
  */
 function CaseStudySnapshotCard({
   snapshot,
 }: {
   snapshot: CaseStudySnapshot;
 }) {
-  const ctaPointer = ctaScenePointerHandlers();
-
   const inner = (
     <>
-      <div className="work-project-card__media relative z-1 h-56 w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder lg:h-75">
+      <div className="work-project-card__media relative h-56 w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder lg:h-75">
         {snapshot.media.src ? (
           <Image
             src={snapshot.media.src}
@@ -104,11 +103,11 @@ function CaseStudySnapshotCard({
         )}
       </div>
 
-      <div className="work-project-card__outcome relative z-1 flex min-w-0 flex-col items-start gap-4">
+      <div className="work-project-card__outcome flex min-w-0 flex-col items-start gap-4">
         <h3 className="work-project-card__outcome-headline font-primary text-base font-medium leading-snug text-ink">
           {snapshot.title}
         </h3>
-        <p className="font-secondary text-sm font-normal leading-normal text-landing-bio text-pretty transition-colors duration-300 group-hover:text-ink group-focus-visible:text-ink touch:group-active:text-ink">
+        <p className="font-secondary text-sm font-normal leading-normal text-landing-bio text-pretty transition-colors duration-300 group-hover:text-ink-muted group-focus-visible:text-ink-muted touch:group-active:text-ink-muted">
           {snapshot.subtext}
         </p>
         <TopicChips topics={snapshot.topics} />
@@ -123,8 +122,7 @@ function CaseStudySnapshotCard({
     return (
       <Link
         href={snapshot.href}
-        {...ctaPointer}
-        className={`${cardBase} memories-cta-scene group transition-[box-shadow,translate] duration-300 ease-out hover:shadow-pill focus-visible:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep motion-safe:hover:-translate-y-0.5`}
+        className={`${cardBase} group transition-[background-color,box-shadow,translate] duration-300 ease-out hover:bg-sand hover:shadow-pill focus-visible:bg-sand focus-visible:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep touch:active:bg-sand motion-safe:hover:-translate-y-0.5`}
       >
         {inner}
       </Link>
