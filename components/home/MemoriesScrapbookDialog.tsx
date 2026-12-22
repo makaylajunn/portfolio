@@ -15,6 +15,7 @@ import {
   ScrapbookBackCover,
   ScrapbookContentPage,
   ScrapbookFrontCover,
+  ScrapbookSpiralSpine,
 } from "@/components/home/ScrapbookPages";
 
 type MemoriesScrapbookDialogProps = {
@@ -383,11 +384,14 @@ export function MemoriesScrapbookDialog({
         {/* ================================================================
             DESKTOP TWO-PAGE 3D BOOK (md and above)
             ================================================================ */}
-        <div className="scrapbook-stage relative hidden h-[min(600px,calc(100dvh-6rem))] w-[min(860px,calc(100vw-5rem))] md:block">
+        <div className="scrapbook-stage relative hidden h-[min(600px,calc(100dvh-6rem))] w-[min(860px,calc(100vw-5rem))] overflow-visible md:block">
           <div
             className="scrapbook-book h-full w-full"
             data-position={bookPosition}
           >
+            {/* Matte-black twin-wire spiral coil binding along the spine */}
+            <ScrapbookSpiralSpine mode={bookPosition} />
+
             {desktopSheets.map((sheet, idx) => {
               const flipped = idx < spreadIndex;
               const isTurning = turningSheets.includes(idx);
@@ -500,10 +504,13 @@ export function MemoriesScrapbookDialog({
             Crisp single-page 3D flip with tap-page, chevron buttons, and swipe
             ================================================================ */}
         <div
-          className="scrapbook-mobile-stage relative h-[min(560px,calc(100dvh-7rem))] w-[min(350px,calc(100vw-2.5rem))] md:hidden"
+          className="scrapbook-mobile-stage relative ml-2 h-[min(560px,calc(100dvh-7rem))] w-[min(334px,calc(100vw-3rem))] overflow-visible md:hidden"
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
+          {/* Matte-black spiral wire coil along left edge of mobile book */}
+          <ScrapbookSpiralSpine mode="mobile" />
+
           {mobilePages.map((page, idx) => {
             let state: "past" | "current" | "future" | "hidden" =
               idx < mobileIndex

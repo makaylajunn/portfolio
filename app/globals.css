@@ -30,9 +30,15 @@
   --color-placeholder: #d9d9d9;
   /** CarePortal brand mark (Figma CP logo). */
   --color-careportal-brand: #ff6129;
-  /* Scrapbook memory book tactile palette */
-  --color-scrapbook-paper: #faf7f2;
+  /* Scrapbook memory book tactile rustic palette */
+  --color-scrapbook-paper: #f6ede0;
+  --color-scrapbook-parchment: #f7efe2;
+  --color-scrapbook-parchment-edge: #e6d4b9;
   --color-scrapbook-kraft: #d8c3a5;
+  --color-scrapbook-kraft-cover: #b6844c;
+  --color-scrapbook-kraft-deep: #8b5e30;
+  --color-scrapbook-espresso: #3c2616;
+  --color-scrapbook-label-dark: #4f3422;
   --color-scrapbook-blush: #ecd5d0;
   --color-scrapbook-sage: #c9d6c5;
   --color-scrapbook-butter: #f4e2b3;
@@ -2094,91 +2100,212 @@ body:has(dialog[open]) {
   transition: none;
 }
 
-/* Hardcover woven slate-linen texture */
-.scrapbook-cover-linen {
-  background-color: var(--color-slate-deep);
+/* Loved rustic brown kraft cardboard cover (inspired by handmade spiral scrapbook) */
+.scrapbook-cover-kraft {
+  background-color: var(--color-scrapbook-kraft-cover);
   background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgb(255 255 255 / 0.025) 0 1px,
-      transparent 1px 4px
+    radial-gradient(
+      ellipse at 48% 42%,
+      rgb(255 236 204 / 0.14) 0%,
+      transparent 54%,
+      rgb(68 40 16 / 0.28) 100%
     ),
+    linear-gradient(
+      135deg,
+      rgb(255 234 198 / 0.14) 0%,
+      transparent 44%,
+      rgb(60 36 16 / 0.16) 100%
+    ),
+    radial-gradient(rgb(60 38 22 / 0.08) 0.9px, transparent 0.9px),
+    radial-gradient(rgb(255 244 226 / 0.08) 0.8px, transparent 0.8px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    11px 11px,
+    17px 17px;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    5px 7px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 240 218 / 0.34),
+    inset -2px -2px 5px rgb(60 38 22 / 0.28),
+    inset 12px 0 18px -10px rgb(60 38 22 / 0.32),
+    0 26px 52px -18px rgb(42 26 14 / 0.52);
+}
+
+.scrapbook-cover-kraft--back {
+  box-shadow:
+    inset 0 1px 0 rgb(255 240 218 / 0.3),
+    inset 2px -2px 5px rgb(60 38 22 / 0.25),
+    inset 12px 0 18px -10px rgb(60 38 22 / 0.28),
+    0 26px 52px -18px rgb(42 26 14 / 0.5);
+}
+
+/* Soft espresso-cream gingham check paper scrap */
+.scrapbook-gingham {
+  background-color: #f6ede0;
+  background-image:
+    repeating-conic-gradient(
+      rgb(79 52 34 / 0.28) 0% 25%,
+      transparent 0% 50%
+    );
+  background-size: 14px 14px;
+  box-shadow: 0 2px 6px -2px rgb(60 38 22 / 0.26);
+}
+
+/* Delicate scalloped cream cotton-lace ribbon trim along the cover bottom */
+.scrapbook-lace-trim {
+  background-image:
+    radial-gradient(circle at 7px 0px, transparent 4px, rgb(250 243 232 / 0.82) 4.5px),
     repeating-linear-gradient(
       90deg,
-      rgb(255 255 255 / 0.022) 0 1px,
-      transparent 1px 4px
-    ),
-    radial-gradient(
-      circle at 25% 18%,
-      rgb(255 255 255 / 0.06),
-      transparent 55%
+      rgb(250 243 232 / 0.88) 0 12px,
+      rgb(232 217 195 / 0.65) 12px 14px
     );
-  box-shadow:
-    inset 14px 0 22px -12px rgb(0 0 0 / 0.45),
-    inset -2px 0 0 rgb(255 255 255 / 0.08),
-    0 24px 48px -18px rgb(15 20 26 / 0.55);
+  background-size: 14px 100%, 100% 100%;
+  mask-image: radial-gradient(circle at 7px 100%, #000 6px, transparent 6.5px);
+  mask-size: 14px 12px;
+  mask-repeat: repeat-x;
+  -webkit-mask-image: radial-gradient(
+    circle at 7px 100%,
+    #000 6px,
+    transparent 6.5px
+  );
+  -webkit-mask-size: 14px 12px;
+  -webkit-mask-repeat: repeat-x;
+  filter: drop-shadow(0 1px 2px rgb(60 38 22 / 0.25));
 }
 
-.scrapbook-cover-linen--back {
-  box-shadow:
-    inset -14px 0 22px -12px rgb(0 0 0 / 0.45),
-    inset 2px 0 0 rgb(255 255 255 / 0.08),
-    0 24px 48px -18px rgb(15 20 26 / 0.55);
+/* Black metallic spiral coil binding */
+.scrapbook-spiral-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateZ(6px);
+  pointer-events: none;
+  z-index: 40;
 }
 
-/* Warm archival scrapbook paper + soft polka-dot craft margin */
+.scrapbook-spiral-ring {
+  position: relative;
+  height: 11px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    #3d3835 0%,
+    #191614 38%,
+    #524b47 52%,
+    #151210 76%,
+    #0d0b0a 100%
+  );
+  box-shadow:
+    0 3px 4px -1px rgb(24 14 7 / 0.55),
+    inset 0 1px 0.5px rgb(255 248 238 / 0.24);
+  transition:
+    width 480ms cubic-bezier(0.4, 0.04, 0.2, 1),
+    transform 480ms cubic-bezier(0.4, 0.04, 0.2, 1);
+}
+
+/* Subtle twin-wire ridge for realistic double-loop spiral coil */
+.scrapbook-spiral-ring::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.58);
+}
+
+.scrapbook-spiral-hole {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 40% 35%,
+    #2f1f13 0%,
+    #1b110a 72%,
+    #0f0905 100%
+  );
+  box-shadow:
+    inset 0 1.5px 2.5px rgb(0 0 0 / 0.72),
+    0 1px 0 rgb(255 243 224 / 0.32);
+}
+
+/* Warm aged kraft-trimmed parchment scrapbook paper */
 .scrapbook-paper {
-  background-color: var(--color-scrapbook-paper);
+  background-color: var(--color-scrapbook-kraft-cover);
   background-image:
-    radial-gradient(rgb(169 87 80 / 0.1) 1.25px, transparent 1.25px),
-    linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(241 236 228 / 0.28));
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 55%,
+      rgb(68 40 16 / 0.2) 100%
+    ),
+    radial-gradient(rgb(60 38 22 / 0.08) 1px, transparent 1px);
   background-size:
-    18px 18px,
-    100% 100%;
-  box-shadow: 0 20px 44px -20px rgb(31 42 51 / 0.28);
+    100% 100%,
+    14px 14px;
+  box-shadow: 0 22px 46px -20px rgb(42 26 14 / 0.42);
 }
 
 .scrapbook-paper--inner {
-  background-color: var(--color-oatmeal);
-  box-shadow: inset 0 0 0 1px rgb(64 58 58 / 0.06);
+  background-color: var(--color-scrapbook-parchment);
+  background-image:
+    radial-gradient(
+      ellipse at 50% 48%,
+      transparent 58%,
+      rgb(176 132 82 / 0.14) 100%
+    ),
+    radial-gradient(rgb(139 94 48 / 0.08) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    18px 18px;
+  box-shadow:
+    inset 0 0 0 1px rgb(92 60 32 / 0.14),
+    inset 0 0 22px rgb(139 94 48 / 0.08);
 }
 
-/* Center spine gutter shadows */
+/* Center spine gutter shadows (warm espresso tint) */
 .scrapbook-gutter-right {
   background: linear-gradient(
     to right,
-    rgb(31 42 51 / 0.24) 0px,
-    rgb(64 58 58 / 0.14) 4px,
-    rgb(64 58 58 / 0.06) 14px,
-    transparent 34px
+    rgb(48 28 14 / 0.28) 0px,
+    rgb(74 44 20 / 0.14) 5px,
+    rgb(112 72 36 / 0.06) 16px,
+    transparent 38px
   );
 }
 
 .scrapbook-gutter-left {
   background: linear-gradient(
     to left,
-    rgb(31 42 51 / 0.24) 0px,
-    rgb(64 58 58 / 0.14) 4px,
-    rgb(64 58 58 / 0.06) 14px,
-    transparent 34px
+    rgb(48 28 14 / 0.28) 0px,
+    rgb(74 44 20 / 0.14) 5px,
+    rgb(112 72 36 / 0.06) 16px,
+    transparent 38px
   );
 }
 
-/* Subtle stacked page edges along the outer margin */
+/* Subtle stacked kraft/parchment page edges along the outer margin */
 .scrapbook-page-stack-right {
   box-shadow:
-    inset -3px 0 0 rgb(241 236 228 / 0.95),
-    inset -5px 0 0 rgb(64 58 58 / 0.08),
-    inset -7px 0 0 rgb(250 247 242 / 0.95),
-    inset -8px 0 0 rgb(64 58 58 / 0.06);
+    inset -3px 0 0 rgb(235 218 194 / 0.92),
+    inset -5px 0 0 rgb(74 44 20 / 0.14),
+    inset -7px 0 0 rgb(246 237 224 / 0.92),
+    inset -8px 0 0 rgb(74 44 20 / 0.1);
 }
 
 .scrapbook-page-stack-left {
   box-shadow:
-    inset 3px 0 0 rgb(241 236 228 / 0.95),
-    inset 5px 0 0 rgb(64 58 58 / 0.08),
-    inset 7px 0 0 rgb(250 247 242 / 0.95),
-    inset 8px 0 0 rgb(64 58 58 / 0.06);
+    inset 3px 0 0 rgb(235 218 194 / 0.92),
+    inset 5px 0 0 rgb(74 44 20 / 0.14),
+    inset 7px 0 0 rgb(246 237 224 / 0.92),
+    inset 8px 0 0 rgb(74 44 20 / 0.1);
 }
 
 /* Polaroid / tactile printed photo frame */
