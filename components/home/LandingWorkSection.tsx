@@ -1,3 +1,4 @@
+import { LandingWorkDivider } from "@/components/home/LandingWorkDivider";
 import { WorkProjectCard } from "@/components/home/WorkProjectCard";
 import { CursorIcon } from "@/components/icons/UiIcons";
 import { LANDING_WORK_PROJECTS } from "@/lib/home/landing";
@@ -9,11 +10,7 @@ export function LandingWorkSection() {
       className="home-work-snap bg-oatmeal px-6 md:px-10"
     >
       <div className="home-work-handoff mx-auto w-full max-w-layout-landing pt-14 pb-48 md:pt-8">
-        <div
-          className="home-landing-work-divider"
-          role="presentation"
-          aria-hidden
-        />
+        <LandingWorkDivider />
         <div className="home-work-label reveal flex min-h-11 items-center">
           <p className="inline-flex items-center gap-2 font-mono text-base font-normal leading-none uppercase text-landing-bio">
             <span
