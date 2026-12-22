@@ -210,6 +210,109 @@ function CurvedAnnotationArrow({
   );
 }
 
+const SPIRAL_RING_INDICES = Array.from({ length: 11 }, (_, i) => i);
+
+/** Punched ring holes along a page or cover's spiral binding edge. */
+function SpiralHoles({ edge }: { edge: "left" | "right" }) {
+  return (
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute inset-y-0 z-30 flex flex-col justify-between py-7 sm:py-8 ${
+        edge === "left" ? "left-2.5" : "right-2.5"
+      }`}
+    >
+      {SPIRAL_RING_INDICES.map((i) => (
+        <span key={i} className="scrapbook-spiral-hole block" />
+      ))}
+    </div>
+  );
+}
+
+/** Matte-black twin-wire spiral coil binding spanning the spine (desktop cover/open or mobile). */
+export function ScrapbookSpiralSpine({
+  mode,
+}: {
+  mode: "cover" | "open" | "mobile";
+}) {
+  if (mode === "mobile") {
+    return (
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 -left-4 z-30 flex flex-col justify-between py-7 sm:py-8"
+      >
+        {SPIRAL_RING_INDICES.map((i) => (
+          <span key={i} className="scrapbook-spiral-ring block w-8" />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden
+      className="scrapbook-spiral-spine flex flex-col justify-between py-7 sm:py-8"
+    >
+      {SPIRAL_RING_INDICES.map((i) => (
+        <span
+          key={i}
+          className={`scrapbook-spiral-ring block ${
+            mode === "cover"
+              ? "w-8 translate-x-[1px]"
+              : "w-[2.375rem] translate-x-0"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Delicate lace doily SVG peeking behind the front cover bookplate. */
+function CoverDoilyPeek({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      aria-hidden
+      className={className}
+    >
+      <circle
+        cx="60"
+        cy="60"
+        r="54"
+        fill="#faf3e8"
+        fillOpacity="0.88"
+        stroke="#e6d4b9"
+        strokeWidth="1.5"
+        strokeDasharray="4 4"
+      />
+      <circle
+        cx="60"
+        cy="60"
+        r="44"
+        stroke="#c9ad88"
+        strokeWidth="1"
+        strokeDasharray="2 4"
+      />
+      <circle
+        cx="60"
+        cy="60"
+        r="34"
+        fill="none"
+        stroke="#d8c3a5"
+        strokeWidth="1.2"
+      />
+      <circle
+        cx="60"
+        cy="60"
+        r="22"
+        stroke="#c9ad88"
+        strokeWidth="1"
+        strokeDasharray="3 3"
+      />
+    </svg>
+  );
+}
+
 function ChevronIcon({
   direction,
   className = "",
@@ -241,7 +344,7 @@ function PageChevronBadge({ direction }: { direction: "left" | "right" }) {
   return (
     <span
       aria-hidden
-      className="inline-flex size-10 items-center justify-center rounded-full border border-ink/25 bg-white/80 text-ink transition-colors duration-200 group-hover/page:border-ink group-hover/page:bg-sand hover:border-ink hover:bg-sand"
+      className="inline-flex size-10 items-center justify-center rounded-full border border-scrapbook-espresso/28 bg-scrapbook-parchment/90 text-scrapbook-espresso transition-colors duration-200 group-hover/page:border-scrapbook-espresso group-hover/page:bg-sand hover:border-scrapbook-espresso hover:bg-sand"
     >
       <ChevronIcon direction={direction} className="size-icon-md" />
     </span>
@@ -263,7 +366,7 @@ function PageChevronButton({
         onClick();
       }}
       aria-label={direction === "left" ? "Previous page" : "Next page"}
-      className="inline-flex size-11 items-center justify-center rounded-full border border-ink/25 bg-white/80 text-ink transition-colors duration-200 hover:border-ink hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
+      className="inline-flex size-11 items-center justify-center rounded-full border border-scrapbook-espresso/28 bg-scrapbook-parchment/90 text-scrapbook-espresso transition-colors duration-200 hover:border-scrapbook-espresso hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scrapbook-espresso"
     >
       <ChevronIcon direction={direction} className="size-icon-md" />
     </button>
@@ -273,11 +376,11 @@ function PageChevronButton({
 /** Top page header: location/event left-aligned, year right-aligned (no page numbers). */
 function PageHeader({ location, year }: { location: string; year: string }) {
   return (
-    <header className="relative z-10 flex items-baseline justify-between gap-3 border-b border-ink/12 pb-2">
-      <h3 className="min-w-0 font-primary text-base leading-tight font-semibold text-ink sm:text-lg">
+    <header className="relative z-10 flex items-baseline justify-between gap-3 border-b border-scrapbook-espresso/15 pb-2">
+      <h3 className="min-w-0 font-primary text-base leading-tight font-semibold text-scrapbook-espresso sm:text-lg">
         {location}
       </h3>
-      <span className="shrink-0 font-primary text-sm italic text-ink-muted sm:text-base">
+      <span className="shrink-0 font-primary text-sm italic text-scrapbook-espresso/65 sm:text-base">
         {year}
       </span>
     </header>
@@ -308,22 +411,35 @@ function PageShell({
 
   return (
     <div
-      className={`scrapbook-paper relative flex h-full w-full flex-col p-3 sm:p-4 ${stackClass}`.trim()}
+      className={`scrapbook-paper relative flex h-full w-full flex-col py-2.5 sm:py-3 ${
+        side === "left"
+          ? "pl-2.5 pr-1.5 sm:pl-3 sm:pr-2"
+          : "pr-2.5 pl-1.5 sm:pr-3 sm:pl-2"
+      } ${stackClass}`.trim()}
     >
       {/* Center spine crease shadow on the binding edge */}
       {side === "left" ? (
         <div
           aria-hidden
-          className="scrapbook-gutter-left pointer-events-none absolute inset-y-0 right-0 z-20 w-9"
+          className="scrapbook-gutter-left pointer-events-none absolute inset-y-0 right-0 z-20 w-10"
         />
       ) : (
         <div
           aria-hidden
-          className="scrapbook-gutter-right pointer-events-none absolute inset-y-0 left-0 z-20 w-9"
+          className="scrapbook-gutter-right pointer-events-none absolute inset-y-0 left-0 z-20 w-10"
         />
       )}
 
-      <div className="scrapbook-paper--inner relative flex h-full w-full flex-col overflow-hidden rounded-[8px] px-4 py-3 sm:px-5 sm:py-3.5">
+      {/* Punched spiral holes along the binding edge */}
+      <SpiralHoles edge={side === "left" ? "right" : "left"} />
+
+      <div
+        className={`scrapbook-paper--inner relative flex h-full w-full flex-col overflow-hidden rounded-[6px] py-3 sm:py-3.5 ${
+          side === "left"
+            ? "pl-3.5 pr-6 sm:pl-4.5 sm:pr-7"
+            : "pr-3.5 pl-6 sm:pr-4.5 sm:pl-7"
+        }`}
+      >
         {children}
 
         {hasFooter ? (
@@ -350,7 +466,7 @@ function PageShell({
 }
 
 /* ==========================================================================
-   FRONT COVER
+   FRONT COVER (Rustic kraft brown spiral-bound keepsake)
    ========================================================================== */
 
 export function ScrapbookFrontCover({
@@ -363,19 +479,22 @@ export function ScrapbookFrontCover({
   return (
     <div
       onClick={onOpenClick}
-      className="scrapbook-cover-linen group/cover relative flex h-full w-full cursor-pointer flex-col justify-between p-5 text-oatmeal sm:p-7"
+      className="scrapbook-cover-kraft group/cover relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden py-5 pr-5 pl-8 text-scrapbook-espresso sm:py-6 sm:pr-6 sm:pl-9"
     >
-      {/* Subtle book spine ridge on the left */}
+      {/* Left-edge punched holes for spiral coil binding */}
+      <SpiralHoles edge="left" />
+
+      {/* Delicate scalloped cream lace ribbon trim along the bottom edge */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-3.5 w-px bg-oatmeal/15 sm:left-4.5"
+        className="scrapbook-lace-trim pointer-events-none absolute inset-x-0 bottom-2 z-10 h-3 opacity-85"
       />
 
-      {/* Stitched decorative inset border */}
-      <div className="relative flex h-full w-full flex-col justify-between rounded-[12px] border border-dashed border-sand/30 p-5 sm:p-7">
-        {/* Top-right CarePortal logo only (no top-left "memory book" label) */}
+      {/* Hand-stitched espresso inset border */}
+      <div className="relative flex h-full w-full flex-col justify-between rounded-[10px] border border-dashed border-scrapbook-espresso/45 p-4 sm:p-6">
+        {/* Top-right CarePortal logo stamp */}
         <div className="flex items-center justify-end">
-          <span className="inline-flex size-8 items-center justify-center rounded-full bg-oatmeal/12 ring-1 ring-sand/25">
+          <span className="inline-flex size-8 items-center justify-center rounded-full bg-scrapbook-parchment/95 ring-1 ring-scrapbook-espresso/20 shadow-xs">
             <Image
               src="/images/landing/careportal-logo.svg"
               alt=""
@@ -387,33 +506,47 @@ export function ScrapbookFrontCover({
           </span>
         </div>
 
-        {/* Center bookplate title */}
+        {/* Center loved craft bookplate with doily, gingham scrap, and vintage label */}
         <div className="relative my-auto flex flex-col items-center text-center">
-          <WashiTape variant="peach" className="mb-3 -rotate-3 opacity-85" />
-          <div className="w-full max-w-[18rem] rounded-[6px] border border-sand/35 bg-oatmeal/8 px-5 py-6 backdrop-blur-[2px]">
-            <p className="font-mono text-label uppercase text-sand">
+          {/* Paper doily peek behind upper-left */}
+          <CoverDoilyPeek className="pointer-events-none absolute -top-7 -left-4 size-24 opacity-90 sm:-left-2 sm:size-28" />
+
+          {/* Espresso-cream gingham scrap peeking behind bottom-right */}
+          <div
+            aria-hidden
+            className="scrapbook-gingham pointer-events-none absolute -right-2 -bottom-4 h-16 w-20 rotate-6 rounded-[2px] opacity-90 sm:right-0"
+          />
+
+          {/* Striped washi tape holding the aged bookplate */}
+          <WashiTape
+            variant="blush"
+            className="relative z-20 -mb-2.5 -rotate-3 opacity-95"
+          />
+
+          <div className="relative z-10 w-full max-w-[17.5rem] -rotate-1 rounded-[4px] border border-scrapbook-espresso/20 bg-scrapbook-parchment px-5 py-6 shadow-[0_10px_22px_-12px_rgba(42,26,14,0.45)]">
+            <span className="inline-block rounded-[2px] bg-scrapbook-label-dark px-2.5 py-0.5 font-mono text-label tracking-[0.14em] uppercase text-scrapbook-parchment shadow-xs">
               2022 – 2025
-            </p>
-            <h2 className="mt-2.5 font-primary text-3xl leading-[1.15] italic text-oatmeal text-balance sm:text-[2.25rem]">
+            </span>
+            <h2 className="mt-3 font-primary text-3xl leading-[1.15] italic text-scrapbook-espresso text-balance sm:text-[2.15rem]">
               {scrapbook.coverTitle}
             </h2>
-            <div className="mt-3.5 flex items-center justify-center gap-2 text-scrapbook-butter">
+            <div className="mt-3.5 flex items-center justify-center gap-2 text-scrapbook-kraft-deep">
               <SparklesIcon className="size-icon-sm" />
-              <HeartDoodleIcon className="size-icon-sm text-scrapbook-blush" />
-              <SparklesIcon className="size-icon-sm" />
+              <HeartDoodleIcon className="size-icon-sm text-scrapbook-rose" />
+              <TulipDoodleIcon className="size-icon-sm text-scrapbook-olive" />
             </div>
           </div>
         </div>
 
-        {/* Bottom CTA right-aligned with read.svg icon on the left */}
-        <div className="flex items-center justify-end">
+        {/* Bottom CTA right-aligned, all lowercase, warm espresso label pill */}
+        <div className="relative z-20 flex items-center justify-end pb-1">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               onOpenClick();
             }}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/40 bg-oatmeal/12 px-4 py-2.5 font-secondary text-[0.8125rem] font-medium whitespace-nowrap lowercase text-oatmeal backdrop-blur-xs transition-colors group-hover/cover:bg-oatmeal/22 hover:bg-oatmeal/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal sm:px-5 sm:text-sm"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-scrapbook-espresso/30 bg-scrapbook-label-dark/92 px-4 py-2.5 font-secondary text-[0.8125rem] font-medium whitespace-nowrap lowercase text-scrapbook-parchment shadow-xs transition-colors group-hover/cover:bg-scrapbook-espresso hover:bg-scrapbook-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scrapbook-espresso sm:px-5 sm:text-sm"
           >
             <ReadIcon className="size-icon-md shrink-0" />
             <span>{scrapbook.coverCtaLabel}</span>
@@ -425,7 +558,7 @@ export function ScrapbookFrontCover({
 }
 
 /* ==========================================================================
-   BACK COVER
+   BACK COVER (Rustic kraft brown)
    ========================================================================== */
 
 export function ScrapbookBackCover({
@@ -441,25 +574,22 @@ export function ScrapbookBackCover({
 
   return (
     <div
-      className={`scrapbook-cover-linen relative flex h-full w-full flex-col justify-between p-5 text-oatmeal sm:p-7 ${
-        isSpreadRight ? "" : "scrapbook-cover-linen--back"
+      className={`scrapbook-cover-kraft relative flex h-full w-full flex-col justify-between py-5 pr-5 pl-8 text-scrapbook-espresso sm:py-6 sm:pr-6 sm:pl-9 ${
+        isSpreadRight ? "" : "scrapbook-cover-kraft--back"
       }`.trim()}
     >
       {isSpreadRight ? (
         /* Center spine crease shadow when displayed opposite Page 5 on desktop */
         <div
           aria-hidden
-          className="scrapbook-gutter-right pointer-events-none absolute inset-y-0 left-0 z-20 w-9"
+          className="scrapbook-gutter-right pointer-events-none absolute inset-y-0 left-0 z-20 w-10"
         />
-      ) : (
-        /* Subtle spine ridge on the right when displayed standalone on mobile */
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-3.5 w-px bg-oatmeal/15 sm:right-4.5"
-        />
-      )}
+      ) : null}
 
-      <div className="relative flex h-full w-full flex-col items-center justify-between rounded-[12px] border border-dashed border-sand/30 p-6 text-center">
+      {/* Left-edge punched holes for spiral coil binding */}
+      <SpiralHoles edge="left" />
+
+      <div className="relative flex h-full w-full flex-col items-center justify-between rounded-[10px] border border-dashed border-scrapbook-espresso/45 p-6 text-center">
         {/* Center restart CTA only (all lowercase, no arrows) */}
         <div className="my-auto flex flex-col items-center">
           <button
@@ -468,15 +598,15 @@ export function ScrapbookBackCover({
               e.stopPropagation();
               onRestart();
             }}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-sand/40 bg-oatmeal/12 px-5 py-2.5 font-secondary text-sm font-medium lowercase text-oatmeal backdrop-blur-xs transition-colors hover:bg-oatmeal/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oatmeal"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-scrapbook-espresso/30 bg-scrapbook-label-dark/92 px-5 py-2.5 font-secondary text-sm font-medium lowercase text-scrapbook-parchment shadow-xs transition-colors hover:bg-scrapbook-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scrapbook-espresso"
           >
             <RestartIcon className="size-icon-sm shrink-0" />
             <span>{scrapbook.backCoverCtaLabel}</span>
           </button>
         </div>
 
-        {/* Established date at the bottom */}
-        <p className="font-mono text-sm tracking-[0.18em] lowercase text-sand">
+        {/* Established date stamp at the bottom */}
+        <p className="font-mono text-sm tracking-[0.18em] lowercase text-scrapbook-espresso/85">
           {scrapbook.backCoverFooter}
         </p>
       </div>
