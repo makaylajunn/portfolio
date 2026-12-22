@@ -145,7 +145,7 @@ function AiChatSticker({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={`storybook-cover-sticker rounded-[0.95rem] bg-[#fcfbf9] p-[4px] md:rounded-[1rem] md:p-[5px] ${className}`}
+      className={`rounded-[0.95rem] bg-[#fcfbf9] p-[4px] md:rounded-[1rem] md:p-[5px] ${className}`}
     >
       <svg viewBox="0 0 132 94" className="block h-auto w-full" fill="none">
         {/* Outer mid-fi chat window */}
@@ -336,7 +336,7 @@ function CoverTransitionArrow({ className = "" }: { className?: string }) {
 function BookCoverCollage() {
   return (
     <div className="relative mx-auto aspect-[4/3] w-full max-w-[376px] select-none">
-      {/* LAYER 1 (z-10, underneath portraits, no shadow): Pipette & Figma */}
+      {/* LAYER 1 (z-10, underneath portraits): Pipette & Figma */}
       <div className="absolute left-[-4%] top-[0%] z-10 w-[19.5%] -rotate-12">
         <Image
           src="/images/about/cover/pipette-v2-sticker.png"
@@ -354,7 +354,7 @@ function BookCoverCollage() {
       <FigmaSticker className="absolute right-[-1%] top-[-2%] z-10 w-[14.5%] rotate-[10deg]" />
 
       {/* LAYER 2 (z-20, middle layer): Microbiologist & Designer Portraits */}
-      <div className="storybook-cover-sticker absolute left-[1%] top-[7%] z-20 w-[30.5%] -rotate-3">
+      <div className="absolute left-[1%] top-[7%] z-20 w-[30.5%] -rotate-3">
         <Image
           src="/images/about/cover/microbiologist-v3-sticker.png"
           alt="Sticker of Makayla in a white lab coat as a microbiologist"
@@ -367,7 +367,7 @@ function BookCoverCollage() {
         />
       </div>
 
-      <div className="storybook-cover-sticker absolute right-[1%] top-[8%] z-20 w-[34.5%] rotate-[2.5deg]">
+      <div className="absolute right-[1%] top-[8%] z-20 w-[34.5%] rotate-[2.5deg]">
         <Image
           src="/images/about/cover/designer-v2-sticker.png"
           alt="Sticker of Makayla today as a product designer"
@@ -381,7 +381,7 @@ function BookCoverCollage() {
       </div>
 
       {/* LAYER 3 (z-30, top layer): Petri Dish, AI Chat & Center Loop Arrow */}
-      <div className="storybook-cover-sticker absolute bottom-[-1%] left-[-2%] z-30 w-[24.5%] rotate-6">
+      <div className="absolute bottom-[-1%] left-[-2%] z-30 w-[24.5%] rotate-6">
         <Image
           src="/images/about/cover/petri-dish-sticker.png"
           alt=""
