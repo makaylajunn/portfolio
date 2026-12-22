@@ -72,9 +72,9 @@ function TopicChips({ topics }: { topics: readonly string[] }) {
 
 /**
  * Compact case-study snapshot card — Figma 2691:916 (2691:911 & 2645:130).
- * Published snapshots wrap the card in a Next.js Link with the same translucent
- * resting surface and elevated hover feel as the memories CTA, using a slightly
- * darker solid sand fill on hover while keeping the landing-bio gray outline.
+ * Published snapshots wrap the card in a Next.js Link with a translucent white
+ * resting surface and a light, soft warm hover tint (`bg-sand/40`) + airy
+ * `shadow-card` elevation while keeping the landing-bio gray outline.
  * Upcoming placeholder slots render as a non-interactive card matching the same
  * resting surface and grid height.
  */
@@ -122,7 +122,7 @@ function CaseStudySnapshotCard({
     return (
       <Link
         href={snapshot.href}
-        className={`${cardBase} group transition-[background-color,box-shadow,translate] duration-300 ease-out hover:bg-sand hover:shadow-pill focus-visible:bg-sand focus-visible:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep touch:active:bg-sand motion-safe:hover:-translate-y-0.5`}
+        className={`${cardBase} group transition-[background-color,box-shadow,translate] duration-300 ease-out hover:bg-sand/40 hover:shadow-card focus-visible:bg-sand/40 focus-visible:shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep touch:active:bg-sand/40 motion-safe:hover:-translate-y-0.5`}
       >
         {inner}
       </Link>
