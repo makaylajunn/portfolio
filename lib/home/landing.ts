@@ -83,6 +83,9 @@ export const LANDING_HERO = {
   headlineBridge: "solutions for",
   headlineBold: "complex, trust-driven systems.",
   bio: "I’m a Senior Product Designer with an M.A. in Psychology and 4+ years of experience shipping 0→1 products, legacy redesigns, and accessible design systems for multi-role platforms. As a player-coach designer, I invest in the future of design through mentoring: 6 designers and counting.",
+  bioLead:
+    "I’m a Senior Product Designer with an M.A. in Psychology and 4+ years of experience shipping 0→1 products, legacy redesigns, and accessible design systems for multi-role platforms. As a player-coach designer, I invest in the future of design through mentoring:",
+  bioClosing: "6 designers and counting.",
   portrait: {
     src: "/images/landing/hero-portrait.svg",
     alt: "Line illustration portrait of Makayla Jun",

@@ -47,7 +47,9 @@ function HeroBioSubtext({ touchClass }: { touchClass: string }) {
       className={className}
       style={style}
     >
-      {LANDING_HERO.bio}
+      {LANDING_HERO.bioLead}{" "}
+      <br className="landing-hero-bio__desktop-break" aria-hidden />
+      <span className="landing-hero-bio__closing">{LANDING_HERO.bioClosing}</span>
     </p>
   );
 }
