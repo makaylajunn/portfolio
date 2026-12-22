@@ -104,32 +104,20 @@ function ChevronRightIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/** Die-cut vinyl Figma logo sticker */
+/** Die-cut vinyl Figma logo sticker built from uploaded Figma mark */
 function FigmaSticker({ className = "" }: { className?: string }) {
   return (
-    <div
-      aria-hidden
-      className={`storybook-cover-sticker rounded-[0.875rem] bg-[#fcfbf9] p-1.5 md:p-2 ${className}`}
-    >
-      <svg viewBox="0 0 38 57" className="h-auto w-full" fill="none">
-        <path
-          d="M19 28.5A9.5 9.5 0 1 1 28.5 19a9.5 9.5 0 0 1-9.5 9.5Z"
-          fill="#1ABCFE"
-        />
-        <path
-          d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z"
-          fill="#0ACF83"
-        />
-        <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262" />
-        <path
-          d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z"
-          fill="#F24E1E"
-        />
-        <path
-          d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z"
-          fill="#A259FF"
-        />
-      </svg>
+    <div aria-hidden className={`storybook-cover-sticker ${className}`}>
+      <Image
+        src="/images/about/cover/figma-sticker.png"
+        alt=""
+        width={374}
+        height={534}
+        sizes="(min-width: 768px) 96px, 72px"
+        quality={92}
+        priority
+        className="h-auto w-full"
+      />
     </div>
   );
 }
@@ -325,13 +313,13 @@ function BookCoverCollage() {
         className="pointer-events-none absolute inset-x-[8%] inset-y-[10%] rounded-full bg-sand/6 blur-2xl"
       />
 
-      {/* LEFT CLUSTER: Microbiologist + Pipette + Culture Plate w/ Swab */}
+      {/* LEFT CLUSTER: Microbiologist + Pipette + Culture Plate */}
       <div className="storybook-cover-sticker absolute left-[6%] top-[7%] z-10 w-[33%] -rotate-3">
         <Image
-          src="/images/about/cover/microbiologist-sticker.png"
+          src="/images/about/cover/microbiologist-v2-sticker.png"
           alt="Sticker of Makayla in a white lab coat as a microbiologist"
           width={486}
-          height={927}
+          height={922}
           sizes="(min-width: 768px) 160px, 120px"
           quality={92}
           priority
@@ -355,11 +343,11 @@ function BookCoverCollage() {
 
       <div className="storybook-cover-sticker absolute bottom-[-1%] left-[-2%] z-20 w-[26.5%] rotate-6">
         <Image
-          src="/images/about/cover/culture-plate-sticker.png"
+          src="/images/about/cover/petri-dish-sticker.png"
           alt=""
           aria-hidden
           width={640}
-          height={623}
+          height={640}
           sizes="(min-width: 768px) 130px, 96px"
           quality={92}
           priority
