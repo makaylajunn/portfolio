@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { LANDING_CONTAINER } from "@/components/case-study/shared";
 import { HeroHeadline, usePrefersNoHover } from "@/components/home/HeroHeadline";
 import { HeroSubtextIllustration } from "@/components/home/HeroSubtextIllustration";
 import { MediaPlaceholder } from "@/components/home/MediaPlaceholder";
 import { LANDING_HERO } from "@/lib/home/landing";
+import { playStickerBounce } from "@/lib/stickerBounce";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -61,6 +62,7 @@ export function LandingHero({
 }) {
   const { portrait } = LANDING_HERO;
   const desktopPointer = useLandingHeroDesktopPointer();
+  const portraitBounceRef = useRef<HTMLSpanElement>(null);
 
   return (
     <section
@@ -71,16 +73,28 @@ export function LandingHero({
         className={`home-hero-portrait landing-hero-portrait-slot w-full max-w-[5.5rem] shrink-0 sm:max-w-[6.5rem] lg:max-w-[9.75rem] ${portraitTouchClass}`.trim()}
       >
         {portrait.src ? (
-          <div className="relative aspect-[194/272] w-full overflow-hidden">
-            <Image
-              src={portrait.src}
-              alt={portrait.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 156px, 88px"
-              className="object-contain object-top"
-            />
-          </div>
+          <button
+            type="button"
+            onClick={() => playStickerBounce(portraitBounceRef.current)}
+            aria-label={portrait.alt}
+            data-name="hero-portrait-sticker"
+            className="hero-sticker-button relative block aspect-[194/272] w-full cursor-pointer rounded-control border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
+          >
+            <span
+              ref={portraitBounceRef}
+              className="hero-sticker-bounce-target relative block size-full"
+            >
+              <Image
+                src={portrait.src}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1024px) 156px, 88px"
+                className="pointer-events-none select-none object-contain object-top"
+                draggable={false}
+              />
+            </span>
+          </button>
         ) : (
           <MediaPlaceholder
             image={portrait}
