@@ -29,8 +29,14 @@ const DESKTOP_MAX_SPREAD = 3;
 // Mobile single pages: 0=Front Cover, 1..5=p1..p5, 6=Back Cover
 const MOBILE_MAX_PAGE = 6;
 const FLIP_DURATION_MS = 700;
-const MOBILE_CLOSE_DURATION_MS = 650;
+const DESKTOP_STAGGER_MS = 95;
+const MOBILE_STAGGER_MS = 85;
 const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 function subscribeDesktopViewport(onChange: () => void) {
   const mq = window.matchMedia(DESKTOP_MEDIA_QUERY);
@@ -83,15 +89,14 @@ export function MemoriesScrapbookDialog({
 }: MemoriesScrapbookDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const turningTimerRef = useRef<number | null>(null);
-  const mobileCloseTimerRef = useRef<number | null>(null);
+  const mobileRiffleTimersRef = useRef<number[]>([]);
   const touchStartXRef = useRef<number | null>(null);
 
   const [spreadIndex, setSpreadIndex] = useState(0);
   const [mobileIndex, setMobileIndex] = useState(0);
   const [turningSheets, setTurningSheets] = useState<number[]>([]);
-  const [mobileClosingFrom, setMobileClosingFrom] = useState<number | null>(
-    null,
-  );
+  const [flipDelays, setFlipDelays] = useState<Record<number, number>>({});
+  const [bookDelay, setBookDelay] = useState(0);
   const isDesktop = useSyncExternalStore(
     subscribeDesktopViewport,
     getDesktopViewportSnapshot,
@@ -99,6 +104,11 @@ export function MemoriesScrapbookDialog({
   );
 
   const [p1, p2, p3, p4, p5] = scrapbook.pages;
+
+  const clearMobileRiffle = useCallback(() => {
+    mobileRiffleTimersRef.current.forEach((id) => window.clearTimeout(id));
+    mobileRiffleTimersRef.current = [];
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -116,53 +126,65 @@ export function MemoriesScrapbookDialog({
       if (turningTimerRef.current !== null) {
         window.clearTimeout(turningTimerRef.current);
       }
-      if (mobileCloseTimerRef.current !== null) {
-        window.clearTimeout(mobileCloseTimerRef.current);
-      }
+      clearMobileRiffle();
     };
-  }, []);
+  }, [clearMobileRiffle]);
 
   const handleClose = useCallback(() => {
     if (turningTimerRef.current !== null) {
       window.clearTimeout(turningTimerRef.current);
       turningTimerRef.current = null;
     }
-    if (mobileCloseTimerRef.current !== null) {
-      window.clearTimeout(mobileCloseTimerRef.current);
-      mobileCloseTimerRef.current = null;
-    }
+    clearMobileRiffle();
     setSpreadIndex(0);
     setMobileIndex(0);
     setTurningSheets([]);
-    setMobileClosingFrom(null);
+    setFlipDelays({});
+    setBookDelay(0);
     onClose();
-  }, [onClose]);
+  }, [clearMobileRiffle, onClose]);
 
   const goDesktopTo = useCallback(
     (next: number) => {
       const clamped = Math.max(0, Math.min(DESKTOP_MAX_SPREAD, next));
       if (clamped === spreadIndex) return;
 
-      const low = Math.min(spreadIndex, clamped);
-      const high = Math.max(spreadIndex, clamped);
-      const affected: number[] = [];
-      for (let i = low; i < high; i += 1) {
-        affected.push(i);
+      clearMobileRiffle();
+
+      // Build turning sheets in physical flip order (matches AboutStorybook):
+      // forward: bottom-to-top right stack; backward (e.g. revisit 3 → 0): [2, 1, 0]
+      const turning: number[] = [];
+      if (clamped > spreadIndex) {
+        for (let i = spreadIndex; i < clamped; i += 1) turning.push(i);
+      } else {
+        for (let i = spreadIndex - 1; i >= clamped; i -= 1) turning.push(i);
       }
 
-      setTurningSheets(affected);
+      const stagger =
+        turning.length > 1 && !prefersReducedMotion() ? DESKTOP_STAGGER_MS : 0;
+      const nextDelays: Record<number, number> = {};
+      turning.forEach((sheetIdx, order) => {
+        nextDelays[sheetIdx] = order * stagger;
+      });
+      const maxDelay = turning.length > 1 ? (turning.length - 1) * stagger : 0;
+
+      setFlipDelays(nextDelays);
+      setBookDelay(clamped === 0 ? maxDelay : 0);
+      setTurningSheets(turning);
       setSpreadIndex(clamped);
       setMobileIndex(spreadToMobilePage(clamped));
-      setMobileClosingFrom(null);
 
       if (turningTimerRef.current !== null) {
         window.clearTimeout(turningTimerRef.current);
       }
       turningTimerRef.current = window.setTimeout(() => {
         setTurningSheets([]);
-      }, FLIP_DURATION_MS);
+        setFlipDelays({});
+        setBookDelay(0);
+        turningTimerRef.current = null;
+      }, FLIP_DURATION_MS + maxDelay + 40);
     },
-    [spreadIndex],
+    [clearMobileRiffle, spreadIndex],
   );
 
   const goMobileTo = useCallback(
@@ -170,27 +192,28 @@ export function MemoriesScrapbookDialog({
       const clamped = Math.max(0, Math.min(MOBILE_MAX_PAGE, next));
       if (clamped === mobileIndex) return;
 
-      if (mobileCloseTimerRef.current !== null) {
-        window.clearTimeout(mobileCloseTimerRef.current);
-        mobileCloseTimerRef.current = null;
-      }
+      clearMobileRiffle();
 
-      if (clamped === 0 && mobileIndex > 1) {
-        // Closing directly back to cover: keep the origin page underneath while
-        // the cover swings shut so intermediate interior pages never flash.
-        setMobileClosingFrom(mobileIndex);
-        mobileCloseTimerRef.current = window.setTimeout(() => {
-          setMobileClosingFrom(null);
-          mobileCloseTimerRef.current = null;
-        }, MOBILE_CLOSE_DURATION_MS);
-      } else {
-        setMobileClosingFrom(null);
+      if (clamped === 0 && mobileIndex > 1 && !prefersReducedMotion()) {
+        // Riffle back through each page (Page 5 → 4 → 3 → 2 → 1 → Front Cover)
+        const steps: number[] = [];
+        for (let p = mobileIndex - 1; p >= 0; p -= 1) {
+          steps.push(p);
+        }
+        steps.forEach((pageTarget, order) => {
+          const timerId = window.setTimeout(() => {
+            setMobileIndex(pageTarget);
+            setSpreadIndex(mobilePageToSpread(pageTarget));
+          }, order * MOBILE_STAGGER_MS);
+          mobileRiffleTimersRef.current.push(timerId);
+        });
+        return;
       }
 
       setMobileIndex(clamped);
       setSpreadIndex(mobilePageToSpread(clamped));
     },
-    [mobileIndex],
+    [clearMobileRiffle, mobileIndex],
   );
 
   const stepForward = useCallback(() => {
@@ -388,6 +411,7 @@ export function MemoriesScrapbookDialog({
           <div
             className="scrapbook-book h-full w-full"
             data-position={bookPosition}
+            style={{ "--book-delay": `${bookDelay}ms` } as CSSProperties}
           >
             {/* Stationary rustic brown kraft boards framing the open pages from underneath */}
             <div
@@ -432,10 +456,9 @@ export function MemoriesScrapbookDialog({
                     : undefined;
               // Real physical sheet order in 3D space (+3px frontmost → -3px backmost):
               // at 0deg sheet-0 (Front Cover) is closest to the camera; at -180deg
-              // rotateY inverts Z so the topmost flipped page is closest automatically,
-              // and closing multiple sheets together smoothly transitions from Page 5
-              // to the Front Cover at -90deg with zero interior page flash.
+              // rotateY inverts Z so the topmost flipped page is closest automatically.
               const sheetZ = `${desktopSheets.length - 1 - idx * 2}px`;
+              const flipDelay = `${flipDelays[idx] ?? 0}ms`;
 
               return (
                 <div
@@ -444,7 +467,12 @@ export function MemoriesScrapbookDialog({
                   data-flipped={flipped ? "true" : "false"}
                   data-turning={isTurning ? "true" : "false"}
                   data-peek={peekDirection}
-                  style={{ "--sheet-z": sheetZ } as CSSProperties}
+                  style={
+                    {
+                      "--sheet-z": sheetZ,
+                      "--flip-delay": flipDelay,
+                    } as CSSProperties
+                  }
                 >
                   <div
                     className={`scrapbook-face scrapbook-face--front ${
@@ -543,29 +571,13 @@ export function MemoriesScrapbookDialog({
           <ScrapbookSpiralSpine mode="mobile" />
 
           {mobilePages.map((page, idx) => {
-            let state: "past" | "current" | "future" | "hidden" =
+            const state: "past" | "current" | "future" =
               idx < mobileIndex
                 ? "past"
                 : idx === mobileIndex
                   ? "current"
                   : "future";
-
-            if (mobileClosingFrom !== null && mobileIndex === 0) {
-              if (idx === 0) {
-                state = "current";
-              } else if (idx === mobileClosingFrom) {
-                state = "future";
-              } else {
-                state = "hidden";
-              }
-            }
-
-            const zIndex =
-              mobileClosingFrom !== null &&
-              mobileIndex === 0 &&
-              idx === mobileClosingFrom
-                ? mobilePages.length - 1
-                : mobilePages.length - idx;
+            const zIndex = mobilePages.length - idx;
 
             return (
               <div
