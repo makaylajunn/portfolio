@@ -8,6 +8,8 @@ export const DESKTOP_HERO_LOCK_CLASS = "home-landing--hero-lock";
 export const DESKTOP_SPLIT_ANIMATING_CLASS = "home-landing--split-animating";
 /** Dispatched on frame 0 when transitioning from centered `intro` into main content. */
 export const LANDING_DIVIDER_DRAW_EVENT = "portfolio:landing-divider-draw";
+/** Dispatched once settled back into centered `intro` (while body is hidden) to reset the divider. */
+export const LANDING_DIVIDER_RESET_EVENT = "portfolio:landing-divider-reset";
 
 export const LANDING_SCENE_ENTER_MS = 700;
 export const LANDING_SCENE_EXIT_MS = 650;
@@ -152,6 +154,10 @@ function applyScene(main: HTMLElement, next: LandingScenePhase, instant = false)
     requestAnimationFrame(() => {
       delete main.dataset.sceneInstant;
     });
+  }
+
+  if (next === "intro") {
+    window.dispatchEvent(new Event(LANDING_DIVIDER_RESET_EVENT));
   }
 }
 

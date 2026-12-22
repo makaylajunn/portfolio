@@ -1,6 +1,9 @@
 "use client";
 
-import { LANDING_DIVIDER_DRAW_EVENT } from "@/lib/home/desktopLandingSplit";
+import {
+  LANDING_DIVIDER_DRAW_EVENT,
+  LANDING_DIVIDER_RESET_EVENT,
+} from "@/lib/home/desktopLandingSplit";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 /** Mostly-straight, gently organic hand-drawn line spanning the 1000px landing rail. */
@@ -19,14 +22,13 @@ function drawEase(t: number): number {
 
 /**
  * Hand-drawn divider below the desktop landing hero.
- * Draws left-to-right with the pen tip the first time the user scrolls down
- * from the centered `intro` hero, then remains drawn (with the pen resting at
- * the right end) on any subsequent visits to the active view.
+ * Draws left-to-right with the pen tip whenever the user scrolls down from the
+ * centered `intro` hero, and quietly resets while hidden in `intro` so returning
+ * to the top and scrolling down again replays the sketch cleanly.
  */
 export function LandingWorkDivider() {
   const pathRef = useRef<SVGPathElement>(null);
   const penRef = useRef<SVGGElement>(null);
-  const hasDrawnRef = useRef(false);
   const rafRef = useRef(0);
 
   useLayoutEffect(() => {
@@ -42,7 +44,6 @@ export function LandingWorkDivider() {
     const startsInIntro = main?.dataset.scene === "intro";
 
     if (reduced || !startsInIntro) {
-      hasDrawnRef.current = true;
       pathEl.style.strokeDasharray = "";
       pathEl.style.strokeDashoffset = "";
       const endPt = pathEl.getPointAtLength(totalLength);
@@ -50,7 +51,7 @@ export function LandingWorkDivider() {
       return;
     }
 
-    // Prime at 0% while hidden in `intro` so frame 0 of the first scroll starts cleanly.
+    // Prime at 0% while hidden in `intro` so frame 0 of scrolling down starts cleanly.
     pathEl.style.strokeDasharray = `${totalLength}`;
     pathEl.style.strokeDashoffset = `${totalLength}`;
     const startPt = pathEl.getPointAtLength(0);
@@ -58,10 +59,33 @@ export function LandingWorkDivider() {
   }, []);
 
   useEffect(() => {
-    const onDraw = () => {
-      if (hasDrawnRef.current) return;
-      hasDrawnRef.current = true;
+    const onReset = () => {
+      const pathEl = pathRef.current;
+      const penEl = penRef.current;
+      if (!pathEl || !penEl) return;
 
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
+
+      const totalLength = pathEl.getTotalLength();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        pathEl.style.strokeDasharray = "";
+        pathEl.style.strokeDashoffset = "";
+        const endPt = pathEl.getPointAtLength(totalLength);
+        penEl.setAttribute("transform", `translate(${endPt.x}, ${endPt.y})`);
+        return;
+      }
+
+      // Reset silently while `.home-landing-body` is hidden in `intro`.
+      pathEl.style.strokeDasharray = `${totalLength}`;
+      pathEl.style.strokeDashoffset = `${totalLength}`;
+      const startPt = pathEl.getPointAtLength(0);
+      penEl.setAttribute("transform", `translate(${startPt.x}, ${startPt.y})`);
+    };
+
+    const onDraw = () => {
       const pathEl = pathRef.current;
       const penEl = penRef.current;
       if (!pathEl || !penEl) return;
@@ -87,6 +111,7 @@ export function LandingWorkDivider() {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
 
       pathEl.style.strokeDasharray = `${totalLength}`;
+      pathEl.style.strokeDashoffset = `${totalLength}`;
       const start = performance.now();
 
       const frame = (now: number) => {
@@ -112,8 +137,10 @@ export function LandingWorkDivider() {
       rafRef.current = requestAnimationFrame(frame);
     };
 
+    window.addEventListener(LANDING_DIVIDER_RESET_EVENT, onReset);
     window.addEventListener(LANDING_DIVIDER_DRAW_EVENT, onDraw);
     return () => {
+      window.removeEventListener(LANDING_DIVIDER_RESET_EVENT, onReset);
       window.removeEventListener(LANDING_DIVIDER_DRAW_EVENT, onDraw);
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
