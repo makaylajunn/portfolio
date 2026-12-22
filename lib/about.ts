@@ -49,7 +49,10 @@ export const ABOUT_STORYBOOK = {
   sectionSubtext: "How I transitioned from microbiology to product design.",
   runningHeader: "My Journey into Product Design",
   coverTitle: "My Journey into Product Design",
-  coverSubtitle: "How I went from a Microbiologist to Product Design Manager",
+  coverSubtitleLines: [
+    "How I went from a Microbiologist",
+    "to Product Design Manager",
+  ] as const,
   coverCta: "read",
   backCoverCta: "read again",
   pages: [
