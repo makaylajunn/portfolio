@@ -171,25 +171,27 @@ export function WorkProjectCard({
         {/* Row 1: Logo + Company name (spans full width above the 2 columns) */}
         <div className="work-project-card__logo flex min-w-0 items-center gap-3 lg:col-span-2 lg:mb-6">
           <CompanyMark company={project.company} logoSrc={project.logoSrc} />
-          <p className="work-project-card__company-name font-secondary text-body-lg font-normal leading-normal text-landing-bio">
+          <p className="work-project-card__company-name font-secondary text-lg font-normal leading-[normal] text-landing-bio">
             {project.company}
           </p>
         </div>
 
-        {/* Left col top: Headline + Period + view memories CTA (16px below period) */}
-        <div className="flex flex-col items-start lg:col-start-1 lg:row-start-2 lg:self-start">
-          <h2 className="work-project-card__title font-primary text-2xl leading-[1.3] font-normal text-ink md:text-[2rem] md:leading-[1.3]">
-            {project.headline}
-          </h2>
-          <p className="work-project-card__period mt-3 font-secondary text-base font-normal leading-normal uppercase text-landing-bio">
-            {project.period}
-          </p>
+        {/* Left col top: Headline + Period (8px gap) + view memories CTA (16px gap) */}
+        <div className="flex flex-col items-start gap-4 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <div className="flex w-full flex-col items-start gap-2">
+            <h2 className="work-project-card__title max-w-[27.125rem] font-primary text-2xl font-normal leading-[normal] text-ink">
+              {project.headline}
+            </h2>
+            <p className="work-project-card__period font-secondary text-base font-normal leading-[normal] uppercase text-landing-bio">
+              {project.period}
+            </p>
+          </div>
           <button
             type="button"
             onClick={openMemories}
             {...ctaPointer}
             aria-haspopup="dialog"
-            className="work-project-card__memories memories-cta-scene mt-4 inline-flex h-10 w-fit items-center justify-center rounded-lg border border-ink/15 bg-white/50 px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink transition-[border-color,box-shadow] duration-300 hover:border-white/50 hover:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11"
+            className="work-project-card__memories memories-cta-scene inline-flex h-10 w-fit items-center justify-center rounded-lg border border-ink/15 bg-white/50 px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink transition-[border-color,box-shadow] duration-300 hover:border-white/50 hover:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11"
           >
             <span className="relative z-1 inline-flex items-center justify-center gap-2 text-ink">
               {project.memoriesIconSrc ? (
@@ -201,15 +203,26 @@ export function WorkProjectCard({
         </div>
 
         {/* Right col: Description paragraphs (aligned to Headline top baseline on lg+) */}
-        <div className="work-project-card__description min-w-0 space-y-5 font-secondary text-base font-normal leading-[1.55] text-landing-bio text-pretty md:text-body-lg md:leading-[1.55] lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:self-start">
+        <div className="work-project-card__description min-w-0 space-y-5 font-secondary text-base font-normal leading-[normal] text-landing-bio text-pretty lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:self-start">
           {project.descriptionParagraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 48)}>{paragraph}</p>
           ))}
           {project.descriptionMetricsSegments ? (
             <p>
               {project.descriptionMetricsSegments.map((seg, i) =>
-                seg.strong ? (
-                  <strong key={i} className="font-semibold">
+                seg.href ? (
+                  <a
+                    key={i}
+                    href={seg.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`underline decoration-from-font [text-underline-position:from-font] transition-colors duration-200 hover:text-ink active:text-slate-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${seg.strong ? "font-bold" : ""}`.trim()}
+                  >
+                    {seg.text}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : seg.strong ? (
+                  <strong key={i} className="font-bold">
                     {seg.text}
                   </strong>
                 ) : (
@@ -225,7 +238,7 @@ export function WorkProjectCard({
         {/* Left col bottom: Press links pinned to align with description bottom */}
         <div className="work-project-card__press-links flex flex-col items-start gap-2 lg:col-start-1 lg:row-start-3 lg:mt-8 lg:self-end">
           {project.headerPressLinks.map((link) => (
-            <TextLink key={link.label} href={link.href}>
+            <TextLink key={link.label} href={link.href} weight="medium" compact>
               {link.label}
             </TextLink>
           ))}
