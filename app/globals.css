@@ -1655,6 +1655,10 @@ body:has(dialog[open]) {
   will-change: transform;
 }
 
+.landing-hero-bio__desktop-break {
+  display: none;
+}
+
 /* Subtext doodle: desktop pointer row only (Figma 2628:792); hidden on touch. */
 .hero-subtext-illustration {
   display: none;
@@ -1965,6 +1969,14 @@ body:has(dialog[open]) {
     font-size: var(--text-body-lg);
     line-height: var(--text-body-lg--line-height);
     color: var(--color-landing-bio);
+  }
+
+  .landing-hero-bio__desktop-break {
+    display: inline;
+  }
+
+  .landing-hero-bio__closing {
+    white-space: nowrap;
   }
 
   /* Stacked headline rows: float emojis above the phrase without covering “I design”. */
