@@ -130,6 +130,7 @@ export function LandingWorkDivider() {
 
   const exitDrawingMode = useCallback(() => {
     clearLiveStroke();
+    setStrokes([]);
     grabPendingRef.current = null;
     justPickedUpRef.current = false;
     setIsDrawingMode(false);
@@ -491,13 +492,13 @@ export function LandingWorkDivider() {
 
   return (
     <div className="home-landing-work-divider">
-      {/* Right-aligned "clear canvas" CTA right above the divider line */}
+      {/* Right-aligned "clear canvas" CTA 8px above the divider line */}
       <button
         type="button"
         onClick={handleClearCanvas}
         tabIndex={showClearCta ? 0 : -1}
         aria-hidden={!showClearCta}
-        className={`absolute right-0 bottom-full z-40 mb-9 inline-flex min-h-11 items-center gap-1.5 font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform,color] duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+        className={`absolute right-0 bottom-4 z-40 inline-flex h-6 items-center gap-1.5 font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform,color] duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
           showClearCta
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none translate-y-1 opacity-0"
@@ -515,7 +516,7 @@ export function LandingWorkDivider() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden
-        className="block h-auto w-full -mt-5 overflow-visible text-divider"
+        className="block h-auto w-full overflow-visible text-divider"
       >
         <path
           ref={pathRef}
@@ -534,34 +535,31 @@ export function LandingWorkDivider() {
           strokeLinecap="round"
           strokeLinejoin="round"
           fill="none"
-          className={`transition-[opacity,color] duration-200 ease-out ${
+          className={`transition-[opacity,color] duration-100 ease-out ${
             isDrawingMode
-              ? "opacity-25"
+              ? "opacity-0"
               : penHovered
                 ? "text-ink-muted opacity-100"
                 : "opacity-100"
           }`}
-          strokeDasharray={isDrawingMode ? "2.5 2.5" : undefined}
         >
           <PenOutlinePaths />
         </g>
       </svg>
 
-      {/* Interactive 44×44 hit target over the resting pen */}
+      {/* Generous 80×64 proximity hit target centered over the resting pen */}
       <button
         type="button"
-        disabled={isIntroDrawing}
-        aria-label={
-          isDrawingMode ? "Put pen back on divider" : "Draw with me — pick up pen"
-        }
+        disabled={isIntroDrawing || isDrawingMode}
+        aria-label="Draw with me — pick up pen"
         aria-pressed={isDrawingMode}
         onPointerEnter={handlePenPointerEnter}
         onPointerMove={handlePenPointerMove}
         onPointerLeave={handlePenPointerLeave}
         onPointerDown={handlePenPointerDown}
         onClick={handlePenClick}
-        className={`landing-pen-trigger group/pen absolute -top-7 right-0 z-40 size-11 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
-          isIntroDrawing ? "pointer-events-none" : ""
+        className={`landing-pen-trigger group/pen absolute -top-3.5 -right-5 z-40 h-16 w-20 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+          isIntroDrawing || isDrawingMode ? "pointer-events-none" : ""
         }`}
       >
         {/* Keyboard focus tooltip equivalent (WCAG 1.4.13) */}
@@ -573,6 +571,21 @@ export function LandingWorkDivider() {
             draw with me!
           </span>
         ) : null}
+      </button>
+
+      {/* Bottom-right "i'm done!" CTA below clear canvas and the divider line */}
+      <button
+        type="button"
+        onClick={exitDrawingMode}
+        tabIndex={isDrawingMode ? 0 : -1}
+        aria-hidden={!isDrawingMode}
+        className={`absolute top-8 right-0 z-40 inline-flex h-6 items-center font-mono text-sm font-normal leading-none lowercase text-ink-muted transition-[opacity,transform,color] duration-300 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+          isDrawingMode
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-1 opacity-0"
+        }`}
+      >
+        i&apos;m done!
       </button>
 
       {/* Full-page crisp SVG doodle layer portaled into main.home-landing */}
