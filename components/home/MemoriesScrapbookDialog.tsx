@@ -389,6 +389,31 @@ export function MemoriesScrapbookDialog({
             className="scrapbook-book h-full w-full"
             data-position={bookPosition}
           >
+            {/* Stationary rustic brown kraft boards framing the open pages from underneath */}
+            <div
+              aria-hidden
+              className="scrapbook-board scrapbook-board--left scrapbook-cover-kraft"
+              style={{ opacity: spreadIndex > 0 ? 1 : 0 }}
+            />
+            <div
+              aria-hidden
+              className="scrapbook-edge-stack scrapbook-edge-stack--left"
+              style={{ opacity: spreadIndex > 1 ? 1 : 0 }}
+            />
+            <div
+              aria-hidden
+              className="scrapbook-board scrapbook-board--right scrapbook-cover-kraft"
+              style={{ opacity: spreadIndex > 0 ? 1 : 0 }}
+            />
+            <div
+              aria-hidden
+              className="scrapbook-edge-stack scrapbook-edge-stack--right"
+              style={{
+                opacity:
+                  spreadIndex > 0 && spreadIndex < DESKTOP_MAX_SPREAD ? 1 : 0,
+              }}
+            />
+
             {/* Matte-black twin-wire spiral coil binding along the spine */}
             <ScrapbookSpiralSpine mode={bookPosition} />
 
@@ -508,6 +533,12 @@ export function MemoriesScrapbookDialog({
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
+          {/* Stationary kraft cover board behind mobile interior pages */}
+          <div
+            aria-hidden
+            className="scrapbook-cover-kraft pointer-events-none absolute inset-0 rounded-[6px_18px_18px_6px]"
+          />
+
           {/* Matte-black spiral wire coil along left edge of mobile book */}
           <ScrapbookSpiralSpine mode="mobile" />
 

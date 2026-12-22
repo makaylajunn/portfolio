@@ -402,44 +402,48 @@ function PageShell({
   onNext?: () => void;
   children: ReactNode;
 }) {
-  const stackClass =
-    side === "left"
-      ? "scrapbook-page-stack-left"
-      : "scrapbook-page-stack-right";
-
   const hasFooter = showLeftChevron || showRightChevron || onPrev || onNext;
 
   return (
     <div
-      className={`scrapbook-paper relative flex h-full w-full flex-col py-2.5 sm:py-3 ${
+      className={`relative flex h-full w-full flex-col py-2.5 sm:py-3 ${
         side === "left"
-          ? "pl-2.5 pr-1.5 sm:pl-3 sm:pr-2"
-          : "pr-2.5 pl-1.5 sm:pr-3 sm:pl-2"
-      } ${stackClass}`.trim()}
+          ? "pl-3.5 pr-0 sm:pl-4 sm:pr-0"
+          : "pr-3.5 pl-0 sm:pr-4 sm:pl-0"
+      }`}
     >
-      {/* Center spine crease shadow on the binding edge */}
-      {side === "left" ? (
-        <div
-          aria-hidden
-          className="scrapbook-gutter-left pointer-events-none absolute inset-y-0 right-0 z-20 w-10"
-        />
-      ) : (
-        <div
-          aria-hidden
-          className="scrapbook-gutter-right pointer-events-none absolute inset-y-0 left-0 z-20 w-10"
-        />
-      )}
-
-      {/* Punched spiral holes along the binding edge */}
-      <SpiralHoles edge={side === "left" ? "right" : "left"} />
-
       <div
-        className={`scrapbook-paper--inner relative flex h-full w-full flex-col overflow-hidden rounded-[6px] py-3 sm:py-3.5 ${
+        className={`scrapbook-paper relative flex h-full w-full flex-col overflow-hidden py-3 sm:py-3.5 ${
           side === "left"
-            ? "pl-3.5 pr-6 sm:pl-4.5 sm:pr-7"
-            : "pr-3.5 pl-6 sm:pr-4.5 sm:pl-7"
+            ? "scrapbook-paper--left pl-3.5 pr-7 sm:pl-4.5 sm:pr-8"
+            : "scrapbook-paper--right pr-3.5 pl-7 sm:pr-4.5 sm:pl-8"
         }`}
       >
+        {/* Center spine crease shadow on the binding edge */}
+        {side === "left" ? (
+          <div
+            aria-hidden
+            className="scrapbook-gutter-left pointer-events-none absolute inset-y-0 right-0 z-20 w-10"
+          />
+        ) : (
+          <div
+            aria-hidden
+            className="scrapbook-gutter-right pointer-events-none absolute inset-y-0 left-0 z-20 w-10"
+          />
+        )}
+
+        {/* Punched spiral holes aligned pixel-for-pixel with the 11 spiral spine rings */}
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-y-0 z-30 flex flex-col justify-between py-[1.125rem] sm:py-5 ${
+            side === "left" ? "right-2.5" : "left-2.5"
+          }`}
+        >
+          {SPIRAL_RING_INDICES.map((i) => (
+            <span key={i} className="scrapbook-spiral-hole block" />
+          ))}
+        </div>
+
         {children}
 
         {hasFooter ? (
