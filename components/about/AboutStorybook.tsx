@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -103,6 +104,293 @@ function ChevronRightIcon({ className = "" }: { className?: string }) {
   );
 }
 
+/** Die-cut vinyl Figma logo sticker */
+function FigmaSticker({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden
+      className={`storybook-cover-sticker rounded-[0.875rem] bg-[#fcfbf9] p-1.5 md:p-2 ${className}`}
+    >
+      <svg viewBox="0 0 38 57" className="h-auto w-full" fill="none">
+        <path
+          d="M19 28.5A9.5 9.5 0 1 1 28.5 19a9.5 9.5 0 0 1-9.5 9.5Z"
+          fill="#1ABCFE"
+        />
+        <path
+          d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z"
+          fill="#0ACF83"
+        />
+        <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262" />
+        <path
+          d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z"
+          fill="#F24E1E"
+        />
+        <path
+          d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z"
+          fill="#A259FF"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/** Simple mid-fidelity AI model chat interface die-cut sticker */
+function AiChatSticker({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden
+      className={`storybook-cover-sticker rounded-[0.95rem] bg-[#fcfbf9] p-[4px] ${className}`}
+    >
+      <svg viewBox="0 0 132 94" className="block h-auto w-full" fill="none">
+        {/* Outer mid-fi chat window */}
+        <rect
+          x="1"
+          y="1"
+          width="130"
+          height="92"
+          rx="10"
+          fill="#FAF9F7"
+          stroke="#403A3A"
+          strokeOpacity="0.18"
+          strokeWidth="1.5"
+        />
+        {/* Header bar */}
+        <path
+          d="M1 11C1 5.477 5.477 1 11 1H121C126.523 1 131 5.477 131 11V21H1V11Z"
+          fill="#F1ECE4"
+        />
+        <line
+          x1="1"
+          y1="21"
+          x2="131"
+          y2="21"
+          stroke="#403A3A"
+          strokeOpacity="0.1"
+          strokeWidth="1"
+        />
+        {/* Subtle window dots */}
+        <circle cx="11" cy="11" r="2.2" fill="#403A3A" fillOpacity="0.22" />
+        <circle cx="19" cy="11" r="2.2" fill="#403A3A" fillOpacity="0.22" />
+        <circle cx="27" cy="11" r="2.2" fill="#403A3A" fillOpacity="0.22" />
+        {/* Tiny AI sparkle badge */}
+        <path
+          d="M101 6.5L102.2 9.8L105.5 11L102.2 12.2L101 15.5L99.8 12.2L96.5 11L99.8 9.8L101 6.5Z"
+          fill="#1F2A33"
+        />
+        <text
+          x="109"
+          y="14"
+          fill="#403A3A"
+          fontSize="8.5"
+          fontWeight="600"
+          fontFamily="ui-monospace, SFMono-Regular, monospace"
+        >
+          AI
+        </text>
+
+        {/* User prompt bubble (right aligned, mid-fi wireframe) */}
+        <rect
+          x="58"
+          y="28"
+          width="63"
+          height="13"
+          rx="6.5"
+          fill="#1F2A33"
+          fillOpacity="0.9"
+        />
+        <rect
+          x="65"
+          y="33"
+          width="36"
+          height="3"
+          rx="1.5"
+          fill="#FAF9F7"
+          fillOpacity="0.88"
+        />
+        <rect
+          x="104"
+          y="33"
+          width="10"
+          height="3"
+          rx="1.5"
+          fill="#FAF9F7"
+          fillOpacity="0.45"
+        />
+
+        {/* AI model reply block (left aligned with sparkle dot) */}
+        <circle cx="16" cy="54" r="6" fill="#E6E1D9" />
+        <path
+          d="M16 50.5L16.9 53.1L19.5 54L16.9 54.9L16 57.5L15.1 54.9L12.5 54L15.1 53.1L16 50.5Z"
+          fill="#1F2A33"
+        />
+        <rect
+          x="26"
+          y="47"
+          width="74"
+          height="18"
+          rx="6"
+          fill="#FFFFFF"
+          stroke="#403A3A"
+          strokeOpacity="0.14"
+          strokeWidth="1"
+        />
+        <rect
+          x="32"
+          y="52"
+          width="54"
+          height="3"
+          rx="1.5"
+          fill="#403A3A"
+          fillOpacity="0.45"
+        />
+        <rect
+          x="32"
+          y="58"
+          width="38"
+          height="3"
+          rx="1.5"
+          fill="#403A3A"
+          fillOpacity="0.24"
+        />
+
+        {/* Bottom simple prompt input bar */}
+        <rect
+          x="10"
+          y="72"
+          width="112"
+          height="14"
+          rx="7"
+          fill="#FFFFFF"
+          stroke="#403A3A"
+          strokeOpacity="0.2"
+          strokeWidth="1"
+        />
+        <rect
+          x="17"
+          y="77.5"
+          width="42"
+          height="3"
+          rx="1.5"
+          fill="#403A3A"
+          fillOpacity="0.22"
+        />
+        <circle cx="114.5" cy="79" r="4.8" fill="#1F2A33" />
+        <path
+          d="M114.5 81.4V76.8M112.6 78.6L114.5 76.7L116.4 78.6"
+          stroke="#FAF9F7"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/** Hand-drawn curved arrow connecting Microbiologist -> Product Designer */
+function CoverTransitionArrow({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 110 56"
+      fill="none"
+      aria-hidden
+      className={className}
+    >
+      <path
+        d="M8 38C30 14 68 10 98 28"
+        stroke="#F1ECE4"
+        strokeOpacity="0.95"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M86 18L100 29L84 35"
+        stroke="#F1ECE4"
+        strokeOpacity="0.95"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** Editorial book-cover sticker story collage: Microbiologist -> Product Designer + AI */
+function BookCoverCollage() {
+  return (
+    <div className="relative mx-auto aspect-[4/3] w-full max-w-[356px] select-none">
+      {/* Subtle warm radial stage glow behind the stickers */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-[8%] inset-y-[10%] rounded-full bg-sand/6 blur-2xl"
+      />
+
+      {/* LEFT CLUSTER: Microbiologist + Pipette + Culture Plate w/ Swab */}
+      <div className="storybook-cover-sticker absolute left-[6%] top-[7%] z-10 w-[33%] -rotate-3">
+        <Image
+          src="/images/about/cover/microbiologist-sticker.png"
+          alt="Sticker of Makayla in a white lab coat as a microbiologist"
+          width={486}
+          height={927}
+          sizes="(min-width: 768px) 160px, 120px"
+          quality={92}
+          priority
+          className="h-auto w-full"
+        />
+      </div>
+
+      <div className="storybook-cover-sticker absolute left-[-4%] top-[3%] z-20 w-[21%] -rotate-12">
+        <Image
+          src="/images/about/cover/pipette-sticker.png"
+          alt=""
+          aria-hidden
+          width={587}
+          height={640}
+          sizes="(min-width: 768px) 110px, 84px"
+          quality={92}
+          priority
+          className="h-auto w-full"
+        />
+      </div>
+
+      <div className="storybook-cover-sticker absolute bottom-[-1%] left-[-2%] z-20 w-[26.5%] rotate-6">
+        <Image
+          src="/images/about/cover/culture-plate-sticker.png"
+          alt=""
+          aria-hidden
+          width={640}
+          height={623}
+          sizes="(min-width: 768px) 130px, 96px"
+          quality={92}
+          priority
+          className="h-auto w-full"
+        />
+      </div>
+
+      {/* CENTER CONNECTOR: Curved arrow from Microbiologist -> Product Designer */}
+      <CoverTransitionArrow className="pointer-events-none absolute left-[38%] top-[35%] z-30 w-[22.5%] drop-shadow-[0_2px_6px_rgb(10_15_20/0.45)]" />
+
+      {/* RIGHT CLUSTER: Makayla Now + Figma Logo + Mid-fi AI Chat UI */}
+      <div className="storybook-cover-sticker absolute right-[4%] top-[8%] z-10 w-[39%] rotate-[2.5deg]">
+        <Image
+          src="/images/about/cover/designer-sticker.png"
+          alt="Sticker of Makayla today as a product designer"
+          width={606}
+          height={914}
+          sizes="(min-width: 768px) 190px, 140px"
+          quality={92}
+          priority
+          className="h-auto w-full"
+        />
+      </div>
+
+      <FigmaSticker className="absolute right-[1%] top-[-2%] z-20 w-[13.5%] rotate-[10deg]" />
+
+      <AiChatSticker className="absolute bottom-[0%] right-[-2%] z-20 w-[31%] -rotate-[5deg]" />
+    </div>
+  );
+}
+
 function FrontCoverFace({
   onOpen,
   interactive,
@@ -111,23 +399,31 @@ function FrontCoverFace({
   interactive: boolean;
 }) {
   return (
-    <div className="storybook-cover storybook-cover--front flex flex-col justify-between p-6 pl-9 md:p-8 md:pl-11">
+    <div className="storybook-cover storybook-cover--front flex flex-col justify-between px-5 py-6 pl-10 md:px-7 md:py-7 md:pl-12">
+      {/* Subtle clothbound debossed book frame */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-4 left-6 rounded-control border border-sand/20 md:inset-5 md:left-8"
+        className="pointer-events-none absolute inset-3.5 left-8 rounded-[0.375rem] border border-sand/20 md:inset-4 md:left-9"
       />
 
-      <div className="relative z-10 my-auto flex flex-col items-start gap-4 py-6">
-        <h3 className="max-w-[13ch] font-primary text-3xl leading-[1.16] text-oatmeal text-balance md:text-[2.125rem] md:leading-[1.15]">
+      {/* Top classic book-cover typography (centered like editorial hardcovers) */}
+      <div className="relative z-10 flex flex-col items-center gap-2.5 pt-2 text-center md:pt-3">
+        <span aria-hidden className="h-px w-8 bg-sand/35" />
+        <h3 className="max-w-[14ch] font-primary text-[1.65rem] leading-[1.12] tracking-[-0.015em] text-oatmeal text-balance md:text-[2rem] md:leading-[1.12]">
           {ABOUT_STORYBOOK.coverTitle}
         </h3>
-        <span aria-hidden className="h-px w-12 bg-sand/35" />
-        <p className="max-w-[30ch] font-secondary text-sm leading-relaxed text-sand/85 text-pretty md:text-base">
+        <p className="max-w-[31ch] font-secondary text-xs leading-relaxed text-sand/85 text-pretty md:text-[0.8125rem]">
           {ABOUT_STORYBOOK.coverSubtitle}
         </p>
       </div>
 
-      <div className="relative z-10 flex items-center justify-end pb-2">
+      {/* Center visual story diorama: Microbiologist -> Product Designer + AI */}
+      <div className="relative z-10 my-auto py-3 md:py-4">
+        <BookCoverCollage />
+      </div>
+
+      {/* Bottom-right read CTA */}
+      <div className="relative z-10 flex items-center justify-end pb-1">
         {interactive ? (
           <button
             type="button"
@@ -162,10 +458,10 @@ function BackCoverFace({
   interactive: boolean;
 }) {
   return (
-    <div className="storybook-cover storybook-cover--back flex flex-col items-center justify-center p-6 pr-9 md:p-8 md:pr-11">
+    <div className="storybook-cover storybook-cover--back flex flex-col items-center justify-center px-5 py-6 pr-10 md:px-7 md:py-7 md:pr-12">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-4 right-7 rounded-control border border-sand/20 md:inset-5 md:right-8"
+        className="pointer-events-none absolute inset-3.5 right-8 rounded-[0.375rem] border border-sand/20 md:inset-4 md:right-9"
       />
 
       <div className="relative z-10">
@@ -552,9 +848,13 @@ export function AboutStorybook() {
     if (index === 0) {
       return (
         <div
-          className="h-full w-full"
+          className="relative h-full w-full pr-2"
           onClick={interactive ? () => goToMobileIndex(1) : undefined}
         >
+          <div
+            aria-hidden
+            className="storybook-closed-pages storybook-closed-pages--right storybook-closed-pages--mobile-right"
+          />
           <FrontCoverFace
             onOpen={() => goToMobileIndex(1)}
             interactive={interactive}
@@ -566,13 +866,17 @@ export function AboutStorybook() {
     if (index === MAX_MOBILE_INDEX) {
       return (
         <div
-          className="h-full w-full"
+          className="relative h-full w-full pl-2"
           onClick={
             interactive
               ? () => goToMobileIndex(MAX_MOBILE_INDEX - 1)
               : undefined
           }
         >
+          <div
+            aria-hidden
+            className="storybook-closed-pages storybook-closed-pages--left storybook-closed-pages--mobile-left"
+          />
           <BackCoverFace
             onRestart={() => goToMobileIndex(0)}
             interactive={interactive}
@@ -699,7 +1003,12 @@ export function AboutStorybook() {
               ))}
             </div>
 
-            {/* Left hardcover board & stacked paper edges */}
+            {/* Left hardcover board, closed-book page block & open stacked paper edges */}
+            <div
+              aria-hidden
+              className="storybook-closed-pages storybook-closed-pages--left"
+              style={{ opacity: desktopSpread === MAX_DESKTOP_SPREAD ? 1 : 0 }}
+            />
             <div
               aria-hidden
               className="storybook-board storybook-board--left"
@@ -716,7 +1025,12 @@ export function AboutStorybook() {
               }}
             />
 
-            {/* Right hardcover board & stacked paper edges */}
+            {/* Right hardcover board, closed-book page block & open stacked paper edges */}
+            <div
+              aria-hidden
+              className="storybook-closed-pages storybook-closed-pages--right"
+              style={{ opacity: desktopSpread === 0 ? 1 : 0 }}
+            />
             <div
               aria-hidden
               className="storybook-board storybook-board--right"
@@ -805,7 +1119,7 @@ export function AboutStorybook() {
                         <div
                           className={`relative h-full w-full ${
                             backIsCover
-                              ? "rounded-[0.25rem_1.25rem_1.25rem_0.25rem] bg-slate-deep"
+                              ? "rounded-[0.2rem_0.75rem_0.75rem_0.2rem] bg-slate-deep"
                               : ""
                           }`}
                         >
@@ -866,7 +1180,7 @@ export function AboutStorybook() {
                         <div
                           className={`relative h-full w-full ${
                             frontIsCover
-                              ? "rounded-[1.25rem_0.25rem_0.25rem_1.25rem] bg-slate-deep"
+                              ? "rounded-[0.75rem_0.2rem_0.2rem_0.75rem] bg-slate-deep"
                               : ""
                           }`}
                         >
