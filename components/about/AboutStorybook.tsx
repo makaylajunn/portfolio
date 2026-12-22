@@ -441,16 +441,16 @@ function FrontCoverFace({
             }}
             className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-ink/25 bg-white/55 px-4 py-2 font-secondary text-sm font-medium text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
-            <span>{ABOUT_STORYBOOK.coverCta}</span>
             <ReadIcon className="size-icon-md shrink-0" />
+            <span>{ABOUT_STORYBOOK.coverCta}</span>
           </button>
         ) : (
           <span
             aria-hidden
             className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-secondary text-sm font-medium text-ink-muted"
           >
-            <span>{ABOUT_STORYBOOK.coverCta}</span>
             <ReadIcon className="size-icon-md shrink-0" />
+            <span>{ABOUT_STORYBOOK.coverCta}</span>
           </span>
         )}
       </div>
