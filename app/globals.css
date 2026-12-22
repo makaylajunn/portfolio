@@ -2807,12 +2807,6 @@ body:has(dialog[open]) {
   );
 }
 
-/* Soft die-cut vinyl sticker elevation calibrated for warm beige paperback */
-.storybook-cover-sticker {
-  filter: drop-shadow(0 5px 10px rgb(64 58 58 / 0.17))
-    drop-shadow(0 1px 3px rgb(64 58 58 / 0.12));
-}
-
 /* Interior paper page sitting cleanly inside the thin paperback cover trim */
 .storybook-paper-wrap {
   position: absolute;
