@@ -88,12 +88,14 @@ export function ImageSlot({
   tone = "from-[#e6e3de] to-[#d6d2cb]",
   sizes = CONTAINER_IMAGE_SIZES,
   priority = false,
+  quality,
   side,
 }: {
   image: ImageSpec;
   tone?: string;
   sizes?: string;
   priority?: boolean;
+  quality?: number;
   /** Keeps the placeholder label in one half, for before/after comparisons. */
   side?: "left" | "right";
 }) {
@@ -105,6 +107,7 @@ export function ImageSlot({
         fill
         sizes={sizes}
         priority={priority}
+        quality={quality}
         className={image.fit === "contain" ? "object-contain" : "object-cover"}
       />
     );

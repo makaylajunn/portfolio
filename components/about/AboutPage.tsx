@@ -49,7 +49,8 @@ function Hero() {
             <ImageSlot
               image={ABOUT_HERO.photo}
               tone="from-[#f8dccb] to-[#f1bfa4]"
-              sizes="(min-width: 1024px) 348px, (min-width: 768px) 35vw, (min-width: 640px) 232px, 264px"
+              sizes="(min-width: 1024px) 640px, (min-width: 768px) 52vw, 440px"
+              quality={92}
               priority
             />
           </div>
@@ -58,7 +59,9 @@ function Hero() {
               <ImageSlot
                 image={ABOUT_HERO.photoSecondary}
                 tone="from-[#dfe8d6] to-[#c5d6b8]"
-                sizes="(min-width: 1024px) 188px, (min-width: 768px) 19vw, 138px"
+                sizes="(min-width: 1024px) 384px, (min-width: 768px) 36vw, 320px"
+                quality={92}
+                priority
               />
             </div>
           </div>

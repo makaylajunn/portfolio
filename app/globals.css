@@ -2473,18 +2473,65 @@ body:has(dialog[open]) {
 
 .storybook-board--left {
   left: 0;
-  border-radius: 1.25rem 0.25rem 0.25rem 1.25rem;
+  border-radius: 0.75rem 0.2rem 0.2rem 0.75rem;
   box-shadow:
-    -14px 24px 44px -18px rgb(31 42 51 / 0.32),
-    0 8px 20px -10px rgb(31 42 51 / 0.2);
+    -14px 24px 44px -18px rgb(31 42 51 / 0.34),
+    0 8px 20px -10px rgb(31 42 51 / 0.22);
 }
 
 .storybook-board--right {
   right: 0;
-  border-radius: 0.25rem 1.25rem 1.25rem 0.25rem;
+  border-radius: 0.2rem 0.75rem 0.75rem 0.2rem;
   box-shadow:
-    14px 24px 44px -18px rgb(31 42 51 / 0.32),
-    0 8px 20px -10px rgb(31 42 51 / 0.2);
+    14px 24px 44px -18px rgb(31 42 51 / 0.34),
+    0 8px 20px -10px rgb(31 42 51 / 0.22);
+}
+
+/* Closed-book stacked cream paper block peeking along the fore-edge so the closed book
+   reads immediately as a physical hardcover volume with pages sandwiched between boards. */
+.storybook-closed-pages {
+  position: absolute;
+  top: 0.375rem;
+  bottom: 0.375rem;
+  width: 0.875rem;
+  pointer-events: none;
+  background-color: var(--color-sand);
+  background-image: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-oatmeal) 88%, white) 0px,
+    color-mix(in srgb, var(--color-oatmeal) 88%, white) 1.5px,
+    color-mix(in srgb, var(--color-ink) 20%, var(--color-sand)) 1.5px,
+    color-mix(in srgb, var(--color-ink) 20%, var(--color-sand)) 2.5px
+  );
+  border-top: 2px solid var(--color-slate-deep);
+  border-bottom: 2px solid var(--color-slate-deep);
+  transition: opacity 360ms ease;
+}
+
+.storybook-closed-pages--right {
+  right: -0.45rem;
+  border-right: 3px solid var(--color-slate-deep);
+  border-radius: 0 0.35rem 0.35rem 0;
+  box-shadow:
+    inset 4px 0 6px -2px rgb(20 28 36 / 0.34),
+    8px 16px 28px -10px rgb(20 28 36 / 0.34);
+}
+
+.storybook-closed-pages--left {
+  left: -0.45rem;
+  border-left: 3px solid var(--color-slate-deep);
+  border-radius: 0.35rem 0 0 0.35rem;
+  box-shadow:
+    inset -4px 0 6px -2px rgb(20 28 36 / 0.34),
+    -8px 16px 28px -10px rgb(20 28 36 / 0.34);
+}
+
+.storybook-closed-pages--mobile-right {
+  right: 0;
+}
+
+.storybook-closed-pages--mobile-left {
+  left: 0;
 }
 
 /* Layered paper edge thickness visible along outer edges of the open book */
@@ -2506,12 +2553,12 @@ body:has(dialog[open]) {
 
 .storybook-edge-stack--left {
   left: 0.375rem;
-  border-radius: 0.625rem 0 0 0.625rem;
+  border-radius: 0.45rem 0 0 0.45rem;
 }
 
 .storybook-edge-stack--right {
   right: 0.375rem;
-  border-radius: 0 0.625rem 0.625rem 0;
+  border-radius: 0 0.45rem 0.45rem 0;
 }
 
 /* Individual physical turning sheet (front face = right side, back face = left side) */
@@ -2624,20 +2671,22 @@ body:has(dialog[open]) {
   background-color: var(--color-slate-deep);
   background-image:
     radial-gradient(
-      circle at 22% 18%,
-      rgb(255 255 255 / 0.07) 0%,
-      transparent 55%
+      circle at 26% 14%,
+      rgb(255 255 255 / 0.08) 0%,
+      transparent 52%
     ),
     radial-gradient(
-      circle at 82% 84%,
-      rgb(0 0 0 / 0.22) 0%,
+      circle at 82% 88%,
+      rgb(0 0 0 / 0.26) 0%,
       transparent 60%
     );
   color: var(--color-oatmeal);
   box-shadow:
-    0 24px 52px -20px rgb(31 42 51 / 0.44),
-    0 6px 18px -8px rgb(31 42 51 / 0.26),
-    inset 0 1px 0 rgb(255 255 255 / 0.14);
+    10px 26px 48px -18px rgb(20 28 36 / 0.52),
+    4px 10px 20px -8px rgb(20 28 36 / 0.34),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset -1px 0 0 rgb(255 255 255 / 0.08),
+    inset 0 -2px 0 rgb(0 0 0 / 0.28);
 }
 
 .storybook-cover::before {
@@ -2645,62 +2694,77 @@ body:has(dialog[open]) {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.32;
+  opacity: 0.36;
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgb(255 255 255 / 0.025) 0px,
-      rgb(255 255 255 / 0.025) 1px,
+      rgb(255 255 255 / 0.028) 0px,
+      rgb(255 255 255 / 0.028) 1px,
       transparent 1px,
       transparent 3px
     ),
     repeating-linear-gradient(
       90deg,
-      rgb(0 0 0 / 0.04) 0px,
-      rgb(0 0 0 / 0.04) 1px,
+      rgb(0 0 0 / 0.045) 0px,
+      rgb(0 0 0 / 0.045) 1px,
       transparent 1px,
       transparent 3px
     );
 }
 
 .storybook-cover--front {
-  border-radius: 0.375rem 1.25rem 1.25rem 0.375rem;
+  border-radius: 0.25rem 0.75rem 0.75rem 0.25rem;
 }
 
+/* Authentic clothbound hardcover spine curve + French-groove hinge crease */
 .storybook-cover--front::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
-  width: 1.5rem;
+  width: 2.125rem;
   pointer-events: none;
+  z-index: 2;
   background: linear-gradient(
     to right,
-    rgb(0 0 0 / 0.28) 0%,
-    rgb(255 255 255 / 0.1) 36%,
-    rgb(0 0 0 / 0.2) 56%,
-    rgb(255 255 255 / 0.06) 72%,
+    rgb(0 0 0 / 0.38) 0%,
+    rgb(255 255 255 / 0.12) 14%,
+    rgb(255 255 255 / 0.04) 44%,
+    rgb(0 0 0 / 0.36) 58%,
+    rgb(0 0 0 / 0.22) 66%,
+    rgb(255 255 255 / 0.14) 74%,
+    rgb(255 255 255 / 0.03) 86%,
     transparent 100%
   );
 }
 
 .storybook-cover--back {
-  border-radius: 1.25rem 0.375rem 0.375rem 1.25rem;
+  border-radius: 0.75rem 0.25rem 0.25rem 0.75rem;
 }
 
 .storybook-cover--back::after {
   content: "";
   position: absolute;
   inset: 0 0 0 auto;
-  width: 1.5rem;
+  width: 2.125rem;
   pointer-events: none;
+  z-index: 2;
   background: linear-gradient(
     to left,
-    rgb(0 0 0 / 0.28) 0%,
-    rgb(255 255 255 / 0.1) 36%,
-    rgb(0 0 0 / 0.2) 56%,
-    rgb(255 255 255 / 0.06) 72%,
+    rgb(0 0 0 / 0.38) 0%,
+    rgb(255 255 255 / 0.12) 14%,
+    rgb(255 255 255 / 0.04) 44%,
+    rgb(0 0 0 / 0.36) 58%,
+    rgb(0 0 0 / 0.22) 66%,
+    rgb(255 255 255 / 0.14) 74%,
+    rgb(255 255 255 / 0.03) 86%,
     transparent 100%
   );
+}
+
+/* Tactile vinyl die-cut sticker elevation on the dark cloth book cover */
+.storybook-cover-sticker {
+  filter: drop-shadow(0 8px 14px rgb(9 14 20 / 0.42))
+    drop-shadow(0 2px 4px rgb(9 14 20 / 0.28));
 }
 
 /* Interior paper page sitting cleanly inside the hardcover board */
