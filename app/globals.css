@@ -55,8 +55,6 @@
     monospace;
   /* Logo wordmark only (Vibur) */
   --font-logo: var(--font-vibur), "Brush Script MT", cursive;
-  /* Decorative storybook cover script (Corinthia) */
-  --font-cover-script: var(--font-corinthia), var(--font-lora), Georgia, serif;
 
   /* Type scale (see .cursor/rules/design-system.mdc, section 1).
      Fluid steps use a rem term so they respond to browser zoom. */
@@ -2690,13 +2688,6 @@ body:has(dialog[open]) {
   width: 100%;
   overflow: hidden;
   background-color: #efe7db;
-  background-image:
-    linear-gradient(
-      148deg,
-      #f4ede2 0%,
-      #efe7db 52%,
-      #e8decb 100%
-    );
   border: 1px solid rgb(120 104 86 / 0.22);
   color: var(--color-ink);
   box-shadow:
@@ -2774,35 +2765,6 @@ body:has(dialog[open]) {
     rgb(255 255 255 / 0.42) 74%,
     transparent 92%
   );
-}
-
-/* Soft pastel gradient backdrop strictly behind the cover portrait/sticker area,
-   harmonizing with the sage agar dish, sunlit peach portraits, and soft lilac/sky Figma accents */
-.storybook-cover-aura {
-  position: absolute;
-  inset: -1% -4% -2% -4%;
-  pointer-events: none;
-  border-radius: 9999px;
-  background:
-    radial-gradient(
-      ellipse 44% 58% at 21% 56%,
-      rgb(172 208 172 / 0.78) 0%,
-      rgb(184 216 186 / 0.36) 54%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 46% 54% at 50% 48%,
-      rgb(246 204 176 / 0.82) 0%,
-      rgb(246 210 184 / 0.34) 56%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 46% 58% at 80% 50%,
-      rgb(178 206 238 / 0.8) 0%,
-      rgb(226 194 234 / 0.44) 56%,
-      transparent 100%
-    );
-  filter: blur(20px);
 }
 
 /* Soft die-cut vinyl sticker elevation calibrated for warm beige paperback */

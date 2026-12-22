@@ -305,16 +305,16 @@ function CoverTransitionArrow({ className = "" }: { className?: string }) {
       {/* Delicate tapered hand-drawn tail start */}
       <path
         d="M8 50C17 34 32 24 50 25"
-        stroke="#403A3A"
-        strokeOpacity="0.88"
+        stroke="#4A3222"
+        strokeOpacity="0.94"
         strokeWidth="3.2"
         strokeLinecap="round"
       />
       {/* Main organic hand-inked curve with center downward swirl loop */}
       <path
         d="M36 28C54 23 72 28 82 40C91 51 87 68 74 71C61 73 54 61 60 48C66 35 84 22 108 22C131 22 149 38 162 66"
-        stroke="#403A3A"
-        strokeOpacity="0.88"
+        stroke="#4A3222"
+        strokeOpacity="0.94"
         strokeWidth="5.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -322,8 +322,8 @@ function CoverTransitionArrow({ className = "" }: { className?: string }) {
       {/* Expressive hand-drawn arrowhead pointing down-right */}
       <path
         d="M140 60C148 63 156 66 164 69C162 59 160 50 158 41"
-        stroke="#403A3A"
-        strokeOpacity="0.88"
+        stroke="#4A3222"
+        strokeOpacity="0.94"
         strokeWidth="5.4"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -336,9 +336,6 @@ function CoverTransitionArrow({ className = "" }: { className?: string }) {
 function BookCoverCollage() {
   return (
     <div className="relative mx-auto aspect-[4/3] w-full max-w-[376px] select-none">
-      {/* Harmonious soft pastel gradient ONLY behind the portrait/sticker area */}
-      <div aria-hidden className="storybook-cover-aura" />
-
       {/* LAYER 1 (z-10, underneath portraits, no shadow): Pipette & Figma */}
       <div className="absolute left-[-4%] top-[0%] z-10 w-[19.5%] -rotate-12">
         <Image
@@ -414,12 +411,12 @@ function FrontCoverFace({
 }) {
   return (
     <div className="storybook-cover storybook-cover--front flex flex-col justify-between px-5 py-6 pl-7 md:px-6 md:py-7 md:pl-9">
-      {/* Top paperback book-cover typography: decorative cursive title + lowercase 2-line subtitle */}
-      <div className="relative z-10 flex flex-col items-center gap-2 pt-1 text-center md:pt-2">
-        <h3 className="max-w-[14ch] pt-1 font-cover-script text-[2.75rem] leading-[0.94] font-bold tracking-[0.005em] text-ink text-balance md:text-[3.35rem] md:leading-[0.92]">
+      {/* Top paperback book-cover typography: uppercase Lora title + sentence-cased 2-line subtitle */}
+      <div className="relative z-10 flex flex-col items-center gap-2.5 pt-2 text-center md:pt-3">
+        <h3 className="max-w-[17ch] font-primary text-[1.45rem] leading-[1.2] tracking-[0.06em] uppercase text-ink text-balance md:text-[1.7rem] md:leading-[1.18]">
           {ABOUT_STORYBOOK.coverTitle}
         </h3>
-        <p className="font-secondary text-xs leading-[1.55] tracking-[0.01em] text-ink-muted md:text-[0.8125rem]">
+        <p className="font-secondary text-xs leading-[1.55] text-ink-muted md:text-[0.8125rem]">
           {ABOUT_STORYBOOK.coverSubtitleLines.map((line) => (
             <span key={line} className="block">
               {line}
