@@ -47,6 +47,7 @@ export type ScrapbookConfig = {
 export type TextSegment = {
   text: string;
   strong?: boolean;
+  href?: string;
 };
 
 export type CaseStudySnapshot = {
@@ -254,10 +255,18 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       { text: "Together, we sustained " },
       { text: "85% CSAT", strong: true },
       { text: " as annual economic impact scaled from " },
-      { text: "$16.6M in 2022", strong: true },
+      {
+        text: "$16.6M in 2022",
+        strong: true,
+        href: "https://drive.google.com/file/d/19zH-oF-ckEYINoa7uRZq72iL_Nwsk_k4/view",
+      },
       { text: " to " },
-      { text: "$47.5M in 2025", strong: true },
-      { text: "." },
+      {
+        text: "$47.5M in 2025",
+        strong: true,
+        href: "https://heyzine.com/flip-book/9944ba5655.html#page/26",
+      },
+      { text: ".", strong: true },
     ],
     snapshots: [
       {
