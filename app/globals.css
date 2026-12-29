@@ -516,60 +516,6 @@ button:disabled,
   animation-delay: calc(var(--jump-i, 0) * 22ms);
 }
 
-@keyframes hero-marker-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.hero-marker {
-  position: relative;
-  display: inline-block;
-  border-radius: 2px;
-}
-
-.hero-marker__ink {
-  position: absolute;
-  inset: 0.08em -0.12em;
-  z-index: -1;
-  border-radius: 3px;
-  background: rgb(254 249 195 / 0.82);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.hero-marker__ink--run {
-  animation: hero-marker-draw 1.301s cubic-bezier(0.22, 1, 0.32, 1) forwards;
-}
-
-@media (hover: none) {
-  .hero-marker__ink--run {
-    animation-duration: 0.92s;
-  }
-}
-
-.hero-marker__ink--hold {
-  transform: scaleX(1);
-  opacity: 1;
-}
-
-@keyframes hero-marker-undraw {
-  from {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-  to {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-}
-
-.hero-marker__ink--reverse {
-  animation: hero-marker-undraw 1.301s cubic-bezier(0.22, 1, 0.32, 1) forwards;
-}
 
 /* No-hover hero subtext. Same column as the tagline (divisor 10.6).
    Desktop pair is a 4rem tagline and 1.25rem subtext, so the fluid size is
@@ -748,11 +694,6 @@ button:disabled,
   .hero-touch-intro--settled .hero-read-chunk {
     opacity: 1;
     animation: none;
-  }
-
-  .hero-touch-intro .hero-marker__ink--run,
-  .hero-touch-intro .hero-marker__ink--reverse {
-    animation-duration: 0.736s;
   }
 
   /* 0.576s is TOUCH_EMOJI_POP_MS. Delay stays 0 so the three faces finish together. */

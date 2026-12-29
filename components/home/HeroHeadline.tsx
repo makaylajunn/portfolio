@@ -1,12 +1,10 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
-  type AnimationEvent,
   type CSSProperties,
   type ReactNode,
 } from "react";
@@ -27,8 +25,7 @@ import sadSvg from "./sad.svg";
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-/** Touch / reduced-motion tagline: one centered phrase per line (6 steps). */
-const TOUCH_ATTUNED_LINE = "emotionally-attuned,";
+/** Touch / reduced-motion tagline: one centered phrase per line (5 lines, 4 stages). */
 const TOUCH_SOLUTIONS_LINE = "solutions for";
 const TOUCH_COMPLEX_TRUST_LINE = "complex, trust-driven";
 const TOUCH_SYSTEMS_LINE = "systems.";
@@ -86,9 +83,8 @@ const INTRO_STEP_MS = touchMs(520);
 const COMPLEX_RECEDE_MS = touchMs(560);
 /** Matches `.hero-touch-intro .hero-emoji-pop--anim` (0.576s, no stagger). */
 const TOUCH_EMOJI_POP_MS = 576;
-/** Faces start with “emotionally attuned”; the next phrase waits until the pop finishes. */
-const PSYCH_AFTER_ATTUNED_MS = TOUCH_EMOJI_POP_MS + touchMs(80);
-const TOUCH_MARKER_DRAW_MS = touchMs(920);
+/** Faces start with “psychology-driven”; the next phrase waits until the pop finishes. */
+const SOLUTIONS_AFTER_PSYCH_MS = TOUCH_EMOJI_POP_MS + touchMs(80);
 /** Full 30-char jump wave finishes at ~1157ms (29 * 24ms + 461ms); hold 1200ms before receding. */
 const COMPLEX_INTRO_MS = 1200;
 /** Portrait is visible before the tagline intro begins. */
@@ -140,10 +136,7 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
       >
         <span className="block whitespace-nowrap">{headlineLead}</span>
         <span className="block whitespace-nowrap">
-          <em className="italic">{TOUCH_ATTUNED_LINE}</em>
-        </span>
-        <span className="block whitespace-nowrap">
-          <em className="italic">{headlineItalic[1]}</em>
+          <em className="italic">{headlineItalic[0]}</em>
         </span>
         <span className="block whitespace-nowrap">{TOUCH_SOLUTIONS_LINE}</span>
         <span className="block whitespace-nowrap">
@@ -171,7 +164,7 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
             <em className="italic">{headlineItalic[0]}</em>
           </LandingDesktopTaglineLine>
           <LandingDesktopTaglineLine>
-            <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
+            {headlineBridge}{" "}
           </LandingDesktopTaglineLine>
           <LandingDesktopTaglineLine>
             <strong className="font-semibold whitespace-nowrap">
@@ -182,8 +175,7 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
       ) : (
         <>
           {headlineLead}{" "}
-          <em className="italic">{headlineItalic[0]}</em>{" "}
-          <em className="italic">{headlineItalic[1]}</em> {headlineBridge}{" "}
+          <em className="italic">{headlineItalic[0]}</em> {headlineBridge}{" "}
           <strong className="font-semibold">{headlineBold}</strong>
         </>
       )}
@@ -305,7 +297,7 @@ function EmojiPop({
   );
 }
 
-function AttunedPhraseHover({
+function PsychologyPhraseHover({
   index,
   reading,
   stacked = false,
@@ -353,13 +345,13 @@ function AttunedPhraseHover({
     <ReadChunk index={index} reading={reading}>
       <span
         tabIndex={0}
-        className="group/attuned relative mx-0.5 inline-block cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-deep/40"
+        className="group/psychology relative mx-0.5 inline-block cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-deep/40"
         onMouseEnter={activate}
         onMouseLeave={deactivate}
         onFocus={activate}
         onBlur={deactivate}
       >
-        <em className="italic">emotionally attuned,</em>
+        <em className="italic">psychology-driven</em>
         {!stacked && phase !== "idle" ? (
           <span
             key={burst}
@@ -400,10 +392,10 @@ function AttunedPhraseHover({
   );
 }
 
-function AttunedPhraseIntro({ visible }: { visible: boolean }) {
+function PsychologyPhraseIntro({ visible }: { visible: boolean }) {
   return (
     <ReadChunk visible={visible}>
-      <em className="mx-0.5 italic">{TOUCH_ATTUNED_LINE}</em>
+      <em className="mx-0.5 italic">psychology-driven</em>
     </ReadChunk>
   );
 }
@@ -439,112 +431,6 @@ function TouchTaglineFaces({
         </EmojiPop>
       </span>
     </span>
-  );
-}
-
-function PsychologyPhraseHover({ index, reading }: { index: number; reading: boolean }) {
-  const [run, setRun] = useState(false);
-  const [hold, setHold] = useState(false);
-  const [reverse, setReverse] = useState(false);
-  const hoveringRef = useRef(false);
-
-  const beginReverse = useCallback(() => {
-    setRun(false);
-    setHold(false);
-    setReverse(true);
-  }, []);
-
-  const resetHighlight = useCallback(() => {
-    hoveringRef.current = false;
-    if (!reverse && (run || hold)) beginReverse();
-  }, [beginReverse, hold, reverse, run]);
-
-  const playHighlight = useCallback(() => {
-    hoveringRef.current = true;
-    setReverse(false);
-    setHold(false);
-    setRun(false);
-    requestAnimationFrame(() => setRun(true));
-  }, []);
-
-  const onInkAnimationEnd = (e: AnimationEvent<HTMLSpanElement>) => {
-    if (e.animationName.includes("hero-marker-draw")) {
-      setRun(false);
-      if (hoveringRef.current) setHold(true);
-      else beginReverse();
-      return;
-    }
-    if (e.animationName.includes("hero-marker-undraw")) {
-      setReverse(false);
-    }
-  };
-
-  return (
-    <ReadChunk index={index} reading={reading}>
-      <span
-        tabIndex={0}
-        className="hero-marker mx-0.5 inline-block cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-slate-deep/35"
-        onMouseEnter={playHighlight}
-        onMouseLeave={resetHighlight}
-        onFocus={playHighlight}
-        onBlur={resetHighlight}
-      >
-        <span
-          aria-hidden
-          className={`hero-marker__ink ${run ? "hero-marker__ink--run" : ""} ${hold ? "hero-marker__ink--hold" : ""} ${reverse ? "hero-marker__ink--reverse" : ""}`}
-          onAnimationEnd={onInkAnimationEnd}
-        />
-        <em className="relative italic">psychology-driven</em>
-      </span>
-    </ReadChunk>
-  );
-}
-
-function PsychologyPhraseIntro({
-  visible,
-  highlightPinned,
-  animate = true,
-}: {
-  visible: boolean;
-  highlightPinned: boolean;
-  animate?: boolean;
-}) {
-  const [run, setRun] = useState(false);
-  const [drawn, setDrawn] = useState(false);
-  const played = useRef(!animate);
-
-  useEffect(() => {
-    if (!animate) {
-      played.current = true;
-      return;
-    }
-    if (!visible || played.current) return;
-    played.current = true;
-    const frame = requestAnimationFrame(() => setRun(true));
-    return () => cancelAnimationFrame(frame);
-  }, [animate, visible]);
-
-  const onInkAnimationEnd = (e: AnimationEvent<HTMLSpanElement>) => {
-    if (e.animationName.includes("hero-marker-draw")) {
-      setRun(false);
-      setDrawn(true);
-    }
-  };
-
-  const isRunning = animate && run;
-  const isHeld = (!animate && highlightPinned) || drawn;
-
-  return (
-    <ReadChunk visible={visible}>
-      <span className="hero-marker mx-0.5 inline-block">
-        <span
-          aria-hidden
-          className={`hero-marker__ink ${isRunning ? "hero-marker__ink--run" : ""} ${isHeld ? "hero-marker__ink--hold" : ""}`}
-          onAnimationEnd={onInkAnimationEnd}
-        />
-        <em className="relative italic">psychology-driven</em>
-      </span>
-    </ReadChunk>
   );
 }
 
@@ -814,7 +700,7 @@ function HeroHeadlineHover({
 }) {
   const narrowStacked = useHeroPhraseStacked();
   const phraseBreakStack = narrowStacked;
-  const [attunedFaces, setAttunedFaces] = useState(false);
+  const [psychologyFaces, setPsychologyFaces] = useState(false);
 
   const headlineClass = landingLayout
     ? `landing-hero-headline mx-0 max-w-none font-primary lg:text-landing-tagline text-pretty lg:leading-[1.4] tracking-normal hero-hover-stack rise ${pending ? "hero-touch-pending" : ""}`
@@ -827,17 +713,15 @@ function HeroHeadlineHover({
           <ReadChunk index={0} reading={false}>
             I design{" "}
           </ReadChunk>
-          <AttunedPhraseHover index={1} reading={false} stacked={false} />
+          <PsychologyPhraseHover index={1} reading={false} stacked={false} />
         </LandingDesktopTaglineLine>
         <LandingDesktopTaglineLine>
-          <PsychologyPhraseHover index={2} reading={false} />
-          <ReadChunk index={3} reading={false}>
-            {" "}
+          <ReadChunk index={2} reading={false}>
             solutions for{" "}
           </ReadChunk>
         </LandingDesktopTaglineLine>
         <LandingDesktopTaglineLine>
-          <ComplexCarePhraseHover index={4} reading={false} />
+          <ComplexCarePhraseHover index={3} reading={false} />
         </LandingDesktopTaglineLine>
       </h1>
     );
@@ -850,35 +734,32 @@ function HeroHeadlineHover({
           <ReadChunk index={0} reading={false}>
             I design
           </ReadChunk>
-          {narrowStacked ? <TouchTaglineFaces pinned={attunedFaces} /> : null}
+          {narrowStacked ? <TouchTaglineFaces pinned={psychologyFaces} /> : null}
         </span>
       </HoverPhrase>
       <HoverPhrase>
-        <AttunedPhraseHover
+        <PsychologyPhraseHover
           index={1}
           reading={false}
           stacked={narrowStacked}
-          onStackedFaces={setAttunedFaces}
+          onStackedFaces={setPsychologyFaces}
         />
-      </HoverPhrase>
-      <HoverPhrase>
-        <PsychologyPhraseHover index={2} reading={false} />
       </HoverPhrase>
       {phraseBreakStack ? (
         <>
           <HoverPhrase>
-            <ReadChunk index={3} reading={false}>
+            <ReadChunk index={2} reading={false}>
               solutions for
             </ReadChunk>
           </HoverPhrase>
-          <ComplexCarePhraseHover index={4} reading={false} multiline />
+          <ComplexCarePhraseHover index={3} reading={false} multiline />
         </>
       ) : (
         <HoverPhrase trailing={false}>
-          <ReadChunk index={3} reading={false}>
+          <ReadChunk index={2} reading={false}>
             solutions for
           </ReadChunk>{" "}
-          <ComplexCarePhraseHover index={4} reading={false} />
+          <ComplexCarePhraseHover index={3} reading={false} />
         </HoverPhrase>
       )}
     </h1>
@@ -893,8 +774,8 @@ function HeroHeadlineTouchIntro({
   const [settled, setSettled] = useState(
     () => shouldSkipTouchIntro() || window.scrollY > 48,
   );
-  /** 1–5: one phrase per stage (lines 5–6 reveal and animate together as one phrase). */
-  const [stage, setStage] = useState(() => (settled ? 5 : 0));
+  /** 1–4: one phrase per stage (lines 4–5 reveal and animate together as one phrase). */
+  const [stage, setStage] = useState(() => (settled ? 4 : 0));
   const [emojiPinned, setEmojiPinned] = useState(() => settled);
   const [playComplex, setPlayComplex] = useState(false);
 
@@ -915,7 +796,7 @@ function HeroHeadlineTouchIntro({
       timers.forEach(clearTimeout);
       timers.length = 0;
       setSettled(true);
-      setStage(5);
+      setStage(4);
       setEmojiPinned(true);
       setPlayComplex(false);
     });
@@ -925,8 +806,6 @@ function HeroHeadlineTouchIntro({
       img.src = src;
     });
 
-    const afterLine3Ms = Math.max(INTRO_STEP_MS, TOUCH_MARKER_DRAW_MS);
-
     let t = PORTRAIT_LEAD_MS;
     schedule(t, () => setStage(1));
     t += INTRO_STEP_MS;
@@ -934,13 +813,11 @@ function HeroHeadlineTouchIntro({
       setStage(2);
       setEmojiPinned(true);
     });
-    t += PSYCH_AFTER_ATTUNED_MS;
+    t += SOLUTIONS_AFTER_PSYCH_MS;
     schedule(t, () => setStage(3));
-    t += afterLine3Ms;
-    schedule(t, () => setStage(4));
     t += INTRO_STEP_MS;
     schedule(t, () => {
-      setStage(5);
+      setStage(4);
       setPlayComplex(true);
     });
     t += COMPLEX_INTRO_MS + COMPLEX_RECEDE_MS;
@@ -952,7 +829,7 @@ function HeroHeadlineTouchIntro({
     };
   }, [settled]);
 
-  const showLine = (line: 1 | 2 | 3 | 4 | 5) => stage >= line;
+  const showLine = (line: 1 | 2 | 3 | 4) => stage >= line;
 
   return (
     <div
@@ -968,20 +845,13 @@ function HeroHeadlineTouchIntro({
           </span>
         </TouchPhraseLine>
         <TouchPhraseLine>
-          <AttunedPhraseIntro visible={showLine(2)} />
+          <PsychologyPhraseIntro visible={showLine(2)} />
         </TouchPhraseLine>
         <TouchPhraseLine>
-          <PsychologyPhraseIntro
-            visible={showLine(3)}
-            highlightPinned={stage >= 3}
-            animate={!settled}
-          />
-        </TouchPhraseLine>
-        <TouchPhraseLine>
-          <ReadChunk visible={showLine(4)}>{TOUCH_SOLUTIONS_LINE}</ReadChunk>
+          <ReadChunk visible={showLine(3)}>{TOUCH_SOLUTIONS_LINE}</ReadChunk>
         </TouchPhraseLine>
         <TouchComplexSystemsIntro
-          visible={showLine(5)}
+          visible={showLine(4)}
           playOnce={playComplex}
         />
       </h1>
