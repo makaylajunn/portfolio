@@ -73,6 +73,7 @@ function Hero() {
         >
           <p className="text-ink">{ABOUT_HERO.creativeBlurb}</p>
           <p>{ABOUT_HERO.storyBlurb}</p>
+          <p>{ABOUT_HERO.beliefBlurb}</p>
         </div>
       </div>
     </section>

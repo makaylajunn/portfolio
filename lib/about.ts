@@ -15,9 +15,11 @@ export const ABOUT_HERO = {
   titleStart: "I love creating something",
   titleEm: "out of nothing.",
   creativeBlurb:
-    "Whether I create through product design, drawing, painting, singing, or writing, I love expressing myself creatively. I bring clarity, warmth, and structure to blank canvases and complex systems.",
+    "I love creating experiences that make a person feel seen and understood. Whether I'm designing a product, drawing, painting, singing, or writing, I invest emotionally in the work and keep the person receiving it at the forefront, so it resonates. I create emotionally resonant spaces that bring clarity, warmth, and structure to products and people, something I also model when mentoring other designers.",
   storyBlurb:
-    "My science and psychology background has given me a unique foundation in systems-level thinking and emotional design which enables me to create products that feel personal. I believe that when we lead with empathy, this personal connection is what transforms everyday usability into deep trust, loyalty, and business growth.",
+    "I pivoted into design from science, and my M.A. in Psychology still shapes how I work. Together, they taught me to think in systems, solve complex problems analytically, and understand the person before the screen. When I focus on someone's psychological and UX experience, trust in the product follows, and that trust drives business outcomes and economic impact. At CarePortal, designing for families in crisis and the neighbors who help them, that focus nearly doubled completed responses.",
+  beliefBlurb:
+    "I believe that when we lead with empathy, that personal connection turns everyday usability into deep trust, loyalty, and business growth.",
   photo: {
     src: "/images/about/portrait.jpg",
     alt: "Portrait of Makayla Jun smiling outdoors in a light blazer",
