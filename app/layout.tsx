@@ -13,6 +13,7 @@ const lora = Lora({
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 const dmMono = DM_Mono({
