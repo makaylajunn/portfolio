@@ -10,6 +10,7 @@ import { TextLink } from "@/components/TextLink";
 import type {
   CaseStudySnapshot,
   LandingWorkProject,
+  TextSegment,
 } from "@/lib/home/landing";
 
 function CompanyMark({
@@ -139,6 +140,53 @@ function CaseStudySnapshotCard({
   );
 }
 
+function renderTextSegments(segments: readonly TextSegment[]) {
+  return segments.map((seg, i) => {
+    const emphasisClass = `${seg.strong ? "font-bold" : ""} ${seg.italic ? "italic" : ""}`.trim();
+
+    if (seg.href) {
+      return (
+        <a
+          key={i}
+          href={seg.href}
+          target="_blank"
+          rel="noreferrer"
+          className={`underline decoration-from-font [text-underline-position:from-font] transition-colors duration-200 hover:text-ink active:text-slate-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${emphasisClass}`.trim()}
+        >
+          {seg.text}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      );
+    }
+
+    if (seg.strong && seg.italic) {
+      return (
+        <strong key={i} className="font-bold italic">
+          {seg.text}
+        </strong>
+      );
+    }
+
+    if (seg.strong) {
+      return (
+        <strong key={i} className="font-bold">
+          {seg.text}
+        </strong>
+      );
+    }
+
+    if (seg.italic) {
+      return (
+        <em key={i} className="italic">
+          {seg.text}
+        </em>
+      );
+    }
+
+    return <span key={i}>{seg.text}</span>;
+  });
+}
+
 type WorkProjectCardProps = {
   project: LandingWorkProject;
   className?: string;
@@ -204,32 +252,15 @@ export function WorkProjectCard({
 
         {/* Right col: Description paragraphs (aligned to Headline top baseline on lg+) */}
         <div className="work-project-card__description min-w-0 space-y-5 font-secondary text-base font-normal leading-[normal] text-landing-bio text-pretty lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:self-start">
-          {project.descriptionParagraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+          {project.descriptionParagraphs.map((paragraph, index) => (
+            <p key={index}>
+              {typeof paragraph === "string"
+                ? paragraph
+                : renderTextSegments(paragraph)}
+            </p>
           ))}
           {project.descriptionMetricsSegments ? (
-            <p>
-              {project.descriptionMetricsSegments.map((seg, i) =>
-                seg.href ? (
-                  <a
-                    key={i}
-                    href={seg.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`underline decoration-from-font [text-underline-position:from-font] transition-colors duration-200 hover:text-ink active:text-slate-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${seg.strong ? "font-bold" : ""}`.trim()}
-                  >
-                    {seg.text}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                ) : seg.strong ? (
-                  <strong key={i} className="font-bold">
-                    {seg.text}
-                  </strong>
-                ) : (
-                  <span key={i}>{seg.text}</span>
-                ),
-              )}
-            </p>
+            <p>{renderTextSegments(project.descriptionMetricsSegments)}</p>
           ) : project.descriptionMetrics ? (
             <p className="text-ink">{project.descriptionMetrics}</p>
           ) : null}

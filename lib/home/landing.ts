@@ -47,6 +47,7 @@ export type ScrapbookConfig = {
 export type TextSegment = {
   text: string;
   strong?: boolean;
+  italic?: boolean;
   href?: string;
 };
 
@@ -67,7 +68,7 @@ export type LandingWorkProject = {
   company: string;
   headline: string;
   period: string;
-  descriptionParagraphs: readonly string[];
+  descriptionParagraphs: readonly (string | readonly TextSegment[])[];
   descriptionMetrics?: string;
   descriptionMetricsSegments?: readonly TextSegment[];
   snapshots: readonly CaseStudySnapshot[];
@@ -243,16 +244,26 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
     company: "CarePortal",
     logoSrc: "/images/landing/careportal-logo.svg",
     headline:
-      "Design modernization of a high-trust, nationwide platform tackling the foster care crisis",
+      "Design modernization of a high-trust, nationwide platform uniting communities to tackle the foster care crisis together",
     period: "June 2022 – November 2025",
     descriptionParagraphs: [
-      "I led product design for CarePortal, a care-sharing platform connecting child welfare agencies and communities with vetted churches and responders to meet vulnerable families' real-time needs and prevent foster care entry.",
-      "Grounded in continuous discovery and research, I operated as a player-coach to lead our design team and ship end-to-end legacy modernizations, 0→1 features, and our first WCAG-accessible design system. I partnered closely with PMs, devs, marketing, data, training, and support from discovery through launch.",
+      [
+        {
+          text: "I led product design for CarePortal, a care-sharing platform where child welfare caseworkers share a family’s urgent needs and vetted churches and local communities meet them to help prevent foster care entry. In a platform that needs delicate stewardship, ",
+        },
+        { text: "trust is the product", italic: true },
+        {
+          text: ". Caseworkers, church leaders, responders, and the families they help all need to feel safe, capable, and informed throughout the care-sharing process.",
+        },
+      ],
+      "From founding designer to player-coach design manager, I led with psychology, usability principles, and user-focused research to redesign and build core infrastructure that continues to support the platform today. I redesigned the multi-role core experience, created an onboarding experience that led new users to their first response, built our first WCAG 2.1 AA-compliant design system and user research culture, and designed a live Impact Map that leaders pitch with.",
     ],
     descriptionMetrics:
-      "Together, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
+      "I partnered regularly with users, PMs, engineering, marketing, data, training, and support from discovery through launch. Together as a platform team, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
     descriptionMetricsSegments: [
-      { text: "Together, we sustained " },
+      {
+        text: "I partnered regularly with users, PMs, engineering, marketing, data, training, and support from discovery through launch. Together as a platform team, we sustained ",
+      },
       { text: "85% CSAT", strong: true },
       { text: " as annual economic impact scaled from " },
       {
