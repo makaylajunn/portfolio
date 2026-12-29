@@ -47,6 +47,7 @@ export type ScrapbookConfig = {
 export type TextSegment = {
   text: string;
   strong?: boolean;
+  italic?: boolean;
   href?: string;
 };
 
@@ -67,7 +68,7 @@ export type LandingWorkProject = {
   company: string;
   headline: string;
   period: string;
-  descriptionParagraphs: readonly string[];
+  descriptionParagraphs: readonly (string | readonly TextSegment[])[];
   descriptionMetrics?: string;
   descriptionMetricsSegments?: readonly TextSegment[];
   snapshots: readonly CaseStudySnapshot[];
@@ -80,7 +81,7 @@ export type LandingWorkProject = {
 
 export const LANDING_HERO = {
   headlineLead: "I design",
-  headlineItalic: ["emotionally attuned,", "psychology-driven"],
+  headlineItalic: ["psychology-driven"],
   headlineBridge: "solutions for",
   headlineBold: "complex, trust-driven systems.",
   bio: "I’m a Senior Product Designer with an M.A. in Psychology and 4+ years of experience shipping 0→1 products, legacy redesigns, and accessible design systems for multi-role platforms. As a player-coach designer, I invest in the future of design through mentoring: 6 designers and counting.",
@@ -243,16 +244,26 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
     company: "CarePortal",
     logoSrc: "/images/landing/careportal-logo.svg",
     headline:
-      "Design modernization of a high-trust, nationwide platform tackling the foster care crisis",
+      "Design modernization of a high-trust, nationwide platform uniting communities to tackle the foster care crisis together",
     period: "June 2022 – November 2025",
     descriptionParagraphs: [
-      "I led product design for CarePortal, a care-sharing platform connecting child welfare agencies and communities with vetted churches and responders to meet vulnerable families' real-time needs and prevent foster care entry.",
-      "Grounded in continuous discovery and research, I operated as a player-coach to lead our design team and ship end-to-end legacy modernizations, 0→1 features, and our first WCAG-accessible design system. I partnered closely with PMs, devs, marketing, data, training, and support from discovery through launch.",
+      [
+        {
+          text: "I led product design for CarePortal, a care-sharing platform where child welfare caseworkers share a family’s urgent needs and vetted churches and local communities meet them to help prevent foster care entry. In a platform that needs delicate stewardship, ",
+        },
+        { text: "trust is the product", italic: true },
+        {
+          text: ". Caseworkers, church leaders, responders, and the families they help all need to feel safe, capable, and informed throughout the care-sharing process.",
+        },
+      ],
+      "From founding designer to player-coach design manager, I led with psychology, usability principles, and user-focused research to redesign and build core infrastructure that continues to support the platform today. I redesigned the multi-role core experience, created an onboarding experience that led new users to their first response, built our first WCAG 2.1 AA-compliant design system and user research culture, and designed a live Impact Map that leaders pitch with.",
     ],
     descriptionMetrics:
-      "Together, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
+      "I partnered regularly with users, PMs, engineering, marketing, data, training, and support from discovery through launch. Together as a platform team, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
     descriptionMetricsSegments: [
-      { text: "Together, we sustained " },
+      {
+        text: "I partnered regularly with users, PMs, engineering, marketing, data, training, and support from discovery through launch. Together as a platform team, we sustained ",
+      },
       { text: "85% CSAT", strong: true },
       { text: " as annual economic impact scaled from " },
       {
@@ -273,9 +284,9 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         id: "redesigning-core-experience",
         href: "/work/carepotal-core-experience",
         title:
-          "Designing the “Uber of Foster Care”: A core experience redesign that nearly doubled response completion for families in need (30%→58%)",
+          "Designing the “Uber of Foster Care”: A Core Experience Redesign That Nearly Doubled Response Completion for Families in Need (30% → 58%)",
         subtext:
-          "I led the designs for our 22-feature initiative to transform a confusing, legacy workflow into a modern, user-focused platform. The redesign made it easier for anyone to aid the foster care crisis and enabled CarePortal Network Leaders to focus more on cultivating connections to grow the platform.",
+          "I led design for 17 features of CarePortal’s 22-feature core experience redesign to modernize the flows where churches, neighbors, and agency caseworkers come together to meet a vulnerable family’s needs. The legacy platform asked people to think like insiders before they could help, so I rebuilt browsing, giving, and church leadership flows around mental models people already trust.",
         media: {
           alt: "CarePortal core experience redesign preview",
           label: "Core experience UI",
@@ -289,66 +300,73 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
           "Social & Community",
           "Search & Discovery",
           "Multi-Role Workflows",
+          "Design Systems",
+          "WCAG Accessibility",
         ],
       },
       {
-        id: "onboarding-responder-dashboard",
+        id: "onboarding-and-responder-dashboard",
         href: "/work/onboarding-responder-dashboard",
         title:
           "Converting Sign-Ups into Active Responders: Lifting Onboarding Completion from ~60% to 74–78%",
         subtext:
-          "As a player-coach Product Design Manager, I led design and research across modernized onboarding, CarePortal’s first Responder Dashboard, and point-of-care trust and safety workflows—lifting first-month mobile app use from 18% to 34% (47% post-fix) and creating 125 new churches.",
+          "I led design for CarePortal’s new-responder journey, from account creation to a personal Responder Dashboard. Most new church responders signed up with real intention, then were dropped straight into browsing vulnerable families’ requests with zero guidance, and quietly disappeared. By stripping friction from signup, adding a safety net for people who couldn’t find their church, and building a guided dashboard, I helped convert sign-ups into active responders: onboarding completion rose from ~60% to 74–78%, checklist completers responded within 90 days at 22% versus 4.5% (and were 8× as likely to respond twice), overall 90-day activation rose from 20% to 23% (25% for early cohorts), and first-month mobile app use nearly doubled from 18% to 34% in year-over-year comparisons.",
         media: {
-          alt: "CarePortal Responder Dashboard and mobile onboarding preview",
+          alt: "CarePortal onboarding revamp and Responder Dashboard preview",
           label: "Onboarding & Responder Dashboard UI",
           ratio: "16/10",
         },
         topics: [
-          "Onboarding & Activation",
-          "0→1 Dashboard",
+          "Activation & Onboarding",
+          "Behavior Change",
+          "Friction Reduction",
+          "Progressive Disclosure",
           "Trust & Safety",
-          "Mobile & Web",
           "Continuous Discovery",
+          "Product Trio",
         ],
       },
       {
-        id: "design-foundations-culture",
+        id: "design-system-culture-accessibility",
         href: "/work/design-culture",
         title:
           "Leading CarePortal’s Design Foundations: Building a WCAG 2.1 AA Design System, Research Ops, and Design Culture from Scratch",
         subtext:
-          "I built CarePortal’s first WCAG 2.1 AA design system, continuous discovery research practice, and hiring/mentorship playbooks from zero—expanding accessibility across 4 departments and turning multi-year delivery timelines into months.",
+          "I joined CarePortal as one of two founding designers, with no design system, no research practice, and no accessibility standard in place. I led building all three from zero: a Figma design system aligned to engineering’s Filament and Tailwind stack, an org-wide WCAG 2.1 AA rollout across Engineering, Marketing, and Training, and a moderated and unmoderated user research practice that ran before kickoff and across prototypes. As a player-coach, I hired and mentored the designers who came next, and I set everything up so future design teams could run and scale it without me.",
         media: {
-          alt: "CarePortal WCAG 2.1 AA design system and research foundations preview",
-          label: "Design System & Foundations",
+          alt: "CarePortal WCAG 2.1 AA design system, Research Ops, and design culture preview",
+          label: "Design System & Accessibility",
           ratio: "16/10",
         },
         topics: [
-          "Design Systems",
+          "0→1 Design Systems",
           "WCAG 2.1 AA",
+          "Inclusive Design",
           "Research Ops",
-          "Design Leadership",
+          "Continuous Discovery",
+          "Design Ops",
+          "Player-Coach Leadership",
           "Mentorship",
         ],
       },
       {
-        id: "careportal-impact-map",
+        id: "impact-map",
         href: "/work/impact-map",
         title:
-          "Visualizing Live Impact for Partner Acquisition: An Interactive Storytelling Map Supporting Growth (2,835 → 7,844 Response Teams)",
+          "Visualizing Live Impact for Partner Acquisition: An Interactive Storytelling Map Supporting Growth (2,835 → 7,844 Response Teams, 2022–2025)",
         subtext:
-          "I co-led research and design for CarePortal’s public interactive storytelling map surfacing $215M+ in live economic impact and 566,000+ children served—still CarePortal’s flagship marketing visual 3+ years later.",
+          "I co-designed a 0→1 public Impact Map that turns state and county data into live proof CarePortal leaders and Marketing use to pitch the platform and attract new partners. It supported outreach alongside post-launch growth across active states, counties, churches, and response teams (2,835 → 7,844 from the 2022 pre-launch baseline to 2025), and it now surfaces $215M+ in all-time impact.",
         media: {
-          src: "/work/impact-map/desktop-impact-map.jpg",
-          alt: "CarePortal interactive Impact Map showing live national activity and network totals",
+          alt: "CarePortal interactive public Impact Map preview",
           label: "Impact Map UI",
           ratio: "16/10",
         },
         topics: [
-          "Data Storytelling",
           "0→1",
           "Partner Acquisition",
-          "Maps & Visualization",
+          "Data Storytelling",
+          "Interactive Maps",
+          "Stakeholder Enablement",
           "WCAG 2.1 AA",
         ],
       },
