@@ -306,6 +306,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       },
       {
         id: "onboarding-and-responder-dashboard",
+        href: "/work/onboarding-responder-dashboard",
         title:
           "Converting Sign-Ups into Active Responders: Lifting Onboarding Completion from ~60% to 74–78%",
         subtext:

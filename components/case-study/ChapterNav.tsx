@@ -3,36 +3,48 @@
 import { scrollToSectionId } from "@/lib/smoothScroll";
 import { useEffect, useState } from "react";
 
-export type Chapter = { id: string; label: string };
+export type CaseStudyNavItem = {
+  id: string;
+  label: string;
+  iconSrc: string;
+};
 
 /**
- * A small floating pill that shows where you are in the story and lets you
- * jump between chapters. The current chapter expands to show its name.
+ * Figma 2739:94 ("Case Studies - Navigation").
+ * Desktop (lg+): sticky vertical left rail with 14px icons + 16px DM Mono uppercase labels.
+ * Mobile / tablet (< lg): sticky horizontal scrollable bar directly beneath SiteNav.
  */
-export function ChapterNav({ chapters }: { chapters: Chapter[] }) {
-  const [active, setActive] = useState<string | null>(null);
+export function ChapterNav({
+  items,
+  variant = "desktop",
+}: {
+  items: CaseStudyNavItem[];
+  variant?: "desktop" | "mobile";
+}) {
+  const [active, setActive] = useState<string>(items[0]?.id ?? "context");
 
   useEffect(() => {
-    const els = chapters
+    const els = items
       .map((c) => document.getElementById(c.id))
       .filter((el): el is HTMLElement => el !== null);
+    if (!els.length) return;
 
-    // A chapter is "current" while it crosses the middle band of the screen.
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(e.target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
         }
       },
-      { rootMargin: "-45% 0px -50% 0px" },
+      { rootMargin: "-25% 0px -60% 0px" },
     );
+
     els.forEach((el) => io.observe(el));
 
-    // Clear the pill when you scroll back above the first chapter.
     const onScroll = () => {
-      const first = els[0];
-      if (first && first.getBoundingClientRect().top > window.innerHeight * 0.55) {
-        setActive(null);
+      if (window.scrollY < 160 && items[0]) {
+        setActive(items[0].id);
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -41,42 +53,97 @@ export function ChapterNav({ chapters }: { chapters: Chapter[] }) {
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-  }, [chapters]);
+  }, [items]);
+
+  if (variant === "mobile") {
+    return (
+      <nav
+        aria-label="Case study sections"
+        className="sticky top-[4.5rem] z-30 -mx-6 mb-8 border-b border-divider/70 bg-oatmeal/90 px-6 py-3 backdrop-blur-md lg:hidden"
+      >
+        <ul className="flex items-center gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {items.map((item) => {
+            const isCurrent = active === item.id;
+            return (
+              <li key={item.id} className="shrink-0">
+                <a
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActive(item.id);
+                    scrollToSectionId(item.id);
+                  }}
+                  aria-current={isCurrent ? "location" : undefined}
+                  className={`inline-flex min-h-8 items-center gap-2 rounded-lg font-mono text-sm uppercase leading-none whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+                    isCurrent
+                      ? "font-medium text-ink"
+                      : "text-landing-bio hover:text-ink"
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.iconSrc}
+                    alt=""
+                    aria-hidden="true"
+                    width={14}
+                    height={14}
+                    className={`size-3.5 shrink-0 transition-opacity duration-200 ${
+                      isCurrent ? "opacity-100" : "opacity-65"
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    );
+  }
 
   return (
     <nav
-      aria-label="Chapters"
-      className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-4"
+      aria-label="Case study sections"
+      className="sticky top-32 hidden self-start lg:block"
     >
-      <ol className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/70 bg-white/50 p-1.5 shadow-glass backdrop-blur-xl backdrop-saturate-150">
-        {chapters.map((c, i) => {
-          const on = active === c.id;
+      <ul className="flex flex-col gap-6">
+        {items.map((item) => {
+          const isCurrent = active === item.id;
           return (
-            <li key={c.id}>
+            <li key={item.id}>
               <a
-                href={`#${c.id}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  setActive(c.id);
-                  scrollToSectionId(c.id);
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActive(item.id);
+                  scrollToSectionId(item.id);
                 }}
-                aria-current={on ? "location" : undefined}
-                className={`flex h-9 items-center gap-2 rounded-full px-3 font-secondary text-xs font-medium whitespace-nowrap transition-[background-color,color,padding] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
-                  on
-                    ? "bg-slate-deep text-white"
-                    : "text-ink-muted hover:bg-white/80 hover:text-ink"
+                aria-current={isCurrent ? "location" : undefined}
+                className={`group inline-flex min-h-7 items-center gap-2 rounded-lg font-mono text-base uppercase leading-none whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep ${
+                  isCurrent
+                    ? "font-medium text-ink"
+                    : "font-normal text-landing-bio hover:text-ink"
                 }`}
               >
-                <span className="font-mono text-label">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className={on ? "inline" : "hidden"}>{c.label}</span>
-                {on ? null : <span className="sr-only">{c.label}</span>}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.iconSrc}
+                  alt=""
+                  aria-hidden="true"
+                  width={14}
+                  height={14}
+                  className={`size-3.5 shrink-0 transition-opacity duration-200 ${
+                    isCurrent
+                      ? "opacity-100"
+                      : "opacity-65 group-hover:opacity-100"
+                  }`}
+                />
+                <span>{item.label}</span>
               </a>
             </li>
           );
         })}
-      </ol>
+      </ul>
     </nav>
   );
 }

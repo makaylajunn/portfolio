@@ -14,8 +14,8 @@ export async function generateMetadata({
   const study = getCaseStudy(slug);
   if (!study) return {};
   return {
-    title: `${study.hero.title} · Makayla Jun`,
-    description: study.hero.summary,
+    title: `${study.title} · Makayla Jun`,
+    description: study.summary,
   };
 }
 
