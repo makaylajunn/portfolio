@@ -292,16 +292,65 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         ],
       },
       {
-        id: "careportal-next-case-study",
-        title: "Title",
-        subtext: "Subtext",
+        id: "onboarding-responder-dashboard",
+        href: "/work/onboarding-responder-dashboard",
+        title:
+          "Converting Sign-Ups into Active Responders: Lifting Onboarding Completion from ~60% to 74–78%",
+        subtext:
+          "As a player-coach Product Design Manager, I led design and research across modernized onboarding, CarePortal’s first Responder Dashboard, and point-of-care trust and safety workflows—lifting first-month mobile app use from 18% to 34% (47% post-fix) and creating 125 new churches.",
         media: {
-          alt: "Upcoming CarePortal case study preview placeholder",
-          label: "Upcoming case study",
+          alt: "CarePortal Responder Dashboard and mobile onboarding preview",
+          label: "Onboarding & Responder Dashboard UI",
           ratio: "16/10",
         },
-        topics: ["Topic"],
-        placeholder: true,
+        topics: [
+          "Onboarding & Activation",
+          "0→1 Dashboard",
+          "Trust & Safety",
+          "Mobile & Web",
+          "Continuous Discovery",
+        ],
+      },
+      {
+        id: "design-foundations-culture",
+        href: "/work/design-culture",
+        title:
+          "Leading CarePortal’s Design Foundations: Building a WCAG 2.1 AA Design System, Research Ops, and Design Culture from Scratch",
+        subtext:
+          "I built CarePortal’s first WCAG 2.1 AA design system, continuous discovery research practice, and hiring/mentorship playbooks from zero—expanding accessibility across 4 departments and turning multi-year delivery timelines into months.",
+        media: {
+          alt: "CarePortal WCAG 2.1 AA design system and research foundations preview",
+          label: "Design System & Foundations",
+          ratio: "16/10",
+        },
+        topics: [
+          "Design Systems",
+          "WCAG 2.1 AA",
+          "Research Ops",
+          "Design Leadership",
+          "Mentorship",
+        ],
+      },
+      {
+        id: "careportal-impact-map",
+        href: "/work/impact-map",
+        title:
+          "Visualizing Live Impact for Partner Acquisition: An Interactive Storytelling Map Supporting Growth (2,835 → 7,844 Response Teams)",
+        subtext:
+          "I co-led research and design for CarePortal’s public interactive storytelling map surfacing $215M+ in live economic impact and 566,000+ children served—still CarePortal’s flagship marketing visual 3+ years later.",
+        media: {
+          src: "/work/impact-map/desktop-impact-map.jpg",
+          alt: "CarePortal interactive Impact Map showing live national activity and network totals",
+          label: "Impact Map UI",
+          ratio: "16/10",
+        },
+        topics: [
+          "Data Storytelling",
+          "0→1",
+          "Partner Acquisition",
+          "Maps & Visualization",
+          "WCAG 2.1 AA",
+        ],
       },
     ],
     memoriesLabel: "view my memories",
