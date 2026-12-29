@@ -3105,4 +3105,38 @@ body:has(dialog[open]) {
   }
 }
 
+/* ==========================================================================
+   CAREER TIMELINE (landing Work section)
+   ========================================================================== */
+
+@keyframes timeline-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.timeline-panel-enter {
+  animation: timeline-panel-in 260ms var(--ease-enter) both;
+}
+
+.timeline-mobile-strip {
+  scrollbar-width: none;
+}
+
+.timeline-mobile-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-panel-enter {
+    animation: none;
+  }
+}
+
+
 
