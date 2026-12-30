@@ -142,7 +142,12 @@ function CaseStudySnapshotCard({
 
 function renderTextSegments(segments: readonly TextSegment[]) {
   return segments.map((seg, i) => {
-    const emphasisClass = `${seg.strong ? "font-bold" : ""} ${seg.italic ? "italic" : ""}`.trim();
+    const weightClass = seg.strong
+      ? "font-bold"
+      : seg.semibold
+        ? "font-semibold"
+        : "";
+    const emphasisClass = `${weightClass} ${seg.italic ? "italic" : ""}`.trim();
 
     if (seg.href) {
       return (
@@ -175,6 +180,14 @@ function renderTextSegments(segments: readonly TextSegment[]) {
       );
     }
 
+    if (seg.semibold) {
+      return (
+        <strong key={i} className="font-semibold">
+          {seg.text}
+        </strong>
+      );
+    }
+
     if (seg.italic) {
       return (
         <em key={i} className="italic">
@@ -193,11 +206,8 @@ type WorkProjectCardProps = {
 };
 
 /**
- * Figma 2645:162 (CarePortal tenure summary) + 2691:916 (stacked full-width case study snapshots).
- * Mobile stack: logo → title/dates + view memories CTA (16px below dates) → description → press → snapshots.
- * Desktop (lg+): logo row above; two-column tenure summary (480px left / 425px right) aligned on top baseline
- * with view memories 16px below dates and press links pinned to bottom-left; 56px gap to the stacked
- * full-width case study snapshots list (2691:916).
+ * Figma 2645:113 (CarePortal tenure summary + clickable Featured In logos) +
+ * 2691:916 (stacked full-width case study snapshots).
  */
 export function WorkProjectCard({
   project,
@@ -215,69 +225,112 @@ export function WorkProjectCard({
       className={`work-project-card flex flex-col border-t border-ink/10 pt-12 first:border-t-0 first:pt-0 ${className}`.trim()}
     >
       {/* Tenure summary — Figma 2645:113 */}
-      <div className="work-project-card__tenure grid grid-cols-1 gap-y-6 lg:grid-cols-[minmax(0,30rem)_minmax(0,26.5625rem)] lg:grid-rows-[auto_auto_1fr] lg:justify-between lg:gap-x-8 lg:gap-y-0">
-        {/* Row 1: Logo + Company name (spans full width above the 2 columns) */}
-        <div className="work-project-card__logo flex min-w-0 items-center gap-3 lg:col-span-2 lg:mb-6">
+      <div className="work-project-card__tenure flex flex-col gap-6">
+        {/* Row 1: Logo + Company name & subtitle */}
+        <div className="work-project-card__logo flex min-w-0 items-center gap-4">
           <CompanyMark company={project.company} logoSrc={project.logoSrc} />
-          <p className="work-project-card__company-name font-secondary text-lg font-normal leading-[normal] text-landing-bio">
-            {project.company}
-          </p>
-        </div>
-
-        {/* Left col top: Headline + Period (8px gap) + view memories CTA (16px gap) */}
-        <div className="flex flex-col items-start gap-4 lg:col-start-1 lg:row-start-2 lg:self-start">
-          <div className="flex w-full flex-col items-start gap-2">
-            <h2 className="work-project-card__title max-w-[27.125rem] font-primary text-2xl font-normal leading-[normal] text-ink">
-              {project.headline}
-            </h2>
-            <p className="work-project-card__period font-secondary text-base font-normal leading-[normal] uppercase text-landing-bio">
-              {project.period}
+          <div className="flex min-w-0 flex-col items-start leading-normal">
+            <p className="work-project-card__company-name font-secondary text-lg font-normal leading-snug text-ink">
+              {project.company}
             </p>
+            {project.companySubtitle ? (
+              <p className="font-secondary text-xs font-normal leading-snug text-landing-bio">
+                {project.companySubtitle}
+              </p>
+            ) : null}
           </div>
-          <button
-            type="button"
-            onClick={openMemories}
-            {...ctaPointer}
-            aria-haspopup="dialog"
-            className="work-project-card__memories memories-cta-scene inline-flex h-10 w-fit items-center justify-center rounded-lg border border-ink/15 bg-white/50 px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink transition-[border-color,box-shadow] duration-300 hover:border-white/50 hover:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11"
-          >
-            <span className="relative z-1 inline-flex items-center justify-center gap-2 text-ink">
-              {project.memoriesIconSrc ? (
-                <MemoriesIcon className="size-icon-md shrink-0" />
-              ) : null}
-              <span>{project.memoriesLabel}</span>
-            </span>
-          </button>
         </div>
 
-        {/* Right col: Description paragraphs (aligned to Headline top baseline on lg+) */}
-        <div className="work-project-card__description min-w-0 space-y-5 font-secondary text-base font-normal leading-[normal] text-landing-bio text-pretty lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:self-start">
-          {project.descriptionParagraphs.map((paragraph, index) => (
-            <p key={index}>
-              {typeof paragraph === "string"
-                ? paragraph
-                : renderTextSegments(paragraph)}
-            </p>
-          ))}
-          {project.descriptionMetricsSegments ? (
-            <p>{renderTextSegments(project.descriptionMetricsSegments)}</p>
-          ) : project.descriptionMetrics ? (
-            <p className="text-ink">{project.descriptionMetrics}</p>
-          ) : null}
-        </div>
+        {/* Row 2: Two-column tenure summary (360px left / 500px right on lg+) */}
+        <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-[minmax(0,22.5rem)_minmax(0,31.25rem)] lg:items-start lg:justify-between lg:gap-x-8">
+          {/* Left col: Headline + Period (8px gap) + view memories CTA (24px gap) */}
+          <div className="flex flex-col items-start gap-6">
+            <div className="flex w-full flex-col items-start gap-2">
+              <h2 className="work-project-card__title max-w-[21.25rem] font-primary text-2xl font-normal leading-[1.3] text-ink text-balance">
+                {project.headline}
+              </h2>
+              <p className="work-project-card__period font-secondary text-base font-normal leading-normal uppercase text-landing-bio">
+                {project.period}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={openMemories}
+              {...ctaPointer}
+              aria-haspopup="dialog"
+              className="work-project-card__memories memories-cta-scene inline-flex h-10 w-fit cursor-pointer items-center justify-center rounded-lg border border-landing-bio bg-white/50 px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink transition-[border-color,box-shadow] duration-300 hover:border-white/50 hover:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11"
+            >
+              <span className="relative z-1 inline-flex items-center justify-center gap-2 text-ink">
+                {project.memoriesIconSrc ? (
+                  <MemoriesIcon className="size-icon-md shrink-0" />
+                ) : null}
+                <span>{project.memoriesLabel}</span>
+              </span>
+            </button>
 
-        {/* Left col bottom: Press links pinned to align with description bottom */}
-        <div className="work-project-card__press-links flex flex-col items-start gap-2 lg:col-start-1 lg:row-start-3 lg:mt-8 lg:self-end">
-          {project.headerPressLinks.map((link) => (
-            <TextLink key={link.label} href={link.href} weight="medium" compact>
-              {link.label}
-            </TextLink>
-          ))}
+            {/* Fallback text press links if a project has no logo strip */}
+            {!project.featuredIn?.length && project.headerPressLinks.length > 0 ? (
+              <div className="work-project-card__press-links flex flex-col items-start gap-2 pt-2">
+                {project.headerPressLinks.map((link) => (
+                  <TextLink key={link.label} href={link.href} weight="medium" compact>
+                    {link.label}
+                  </TextLink>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          {/* Right col: Description paragraphs */}
+          <div className="work-project-card__description min-w-0 space-y-4 font-secondary text-base font-normal leading-relaxed text-landing-bio text-pretty">
+            {project.descriptionParagraphs.map((paragraph, index) => (
+              <p key={index}>
+                {typeof paragraph === "string"
+                  ? paragraph
+                  : renderTextSegments(paragraph)}
+              </p>
+            ))}
+            {project.descriptionMetricsSegments ? (
+              <p>{renderTextSegments(project.descriptionMetricsSegments)}</p>
+            ) : project.descriptionMetrics ? (
+              <p className="text-ink">{project.descriptionMetrics}</p>
+            ) : null}
+          </div>
         </div>
       </div>
 
-      {/* Case Study Snapshots — Figma 2691:916 (56px below tenure summary, stacked full-width) */}
-      <div className="work-case-snapshots mt-14 flex flex-col gap-6">
+      {/* Featured In — Figma 2760:648 (clickable press logos) */}
+      {project.featuredIn && project.featuredIn.length > 0 ? (
+        <div className="mt-14 flex w-full flex-col items-center justify-center gap-7 md:mt-20 md:gap-9 lg:mt-[6.5rem]">
+          <p className="font-secondary text-base font-normal leading-normal uppercase text-landing-bio">
+            featured in
+          </p>
+          <div className="flex w-full flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-16 lg:gap-x-[6.25rem]">
+            {project.featuredIn.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`CarePortal featured in ${item.name} (opens in a new tab)`}
+                className="group inline-flex min-h-11 items-center justify-center rounded-control p-1 transition-[opacity,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
+              >
+                <span className={`relative block shrink-0 ${item.displayClassName}`}>
+                  <Image
+                    src={item.src}
+                    alt={item.name}
+                    fill
+                    sizes="220px"
+                    className="object-contain grayscale opacity-85 transition-[opacity,filter] duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Case Study Snapshots — Figma 2691:916 (stacked full-width) */}
+      <div className="work-case-snapshots mt-14 flex flex-col gap-6 md:mt-20">
         {project.snapshots.map((snapshot) => (
           <CaseStudySnapshotCard key={snapshot.id} snapshot={snapshot} />
         ))}

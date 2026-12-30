@@ -5,6 +5,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type AnimationEvent,
   type CSSProperties,
   type ReactNode,
 } from "react";
@@ -27,7 +28,7 @@ const useIsomorphicLayoutEffect =
 
 /** Touch / reduced-motion tagline: one centered phrase per line (5 lines, 4 stages). */
 const TOUCH_SOLUTIONS_LINE = "solutions for";
-const TOUCH_COMPLEX_TRUST_LINE = "complex, trust-driven";
+const TOUCH_COMPLEX_REGULATED_LINE = "complex, regulated";
 const TOUCH_SYSTEMS_LINE = "systems.";
 
 type HeroEmotion = "happy" | "nervous" | "sad";
@@ -136,11 +137,14 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
       >
         <span className="block whitespace-nowrap">{headlineLead}</span>
         <span className="block whitespace-nowrap">
-          <em className="italic">{headlineItalic[0]}</em>
+          <span className="hero-marker mx-0.5 inline-block">
+            <span aria-hidden className="hero-marker__ink hero-marker__ink--hold" />
+            <em className="relative italic">{headlineItalic[0]}</em>
+          </span>
         </span>
         <span className="block whitespace-nowrap">{TOUCH_SOLUTIONS_LINE}</span>
         <span className="block whitespace-nowrap">
-          <strong className="font-semibold">{TOUCH_COMPLEX_TRUST_LINE}</strong>
+          <strong className="font-semibold">{TOUCH_COMPLEX_REGULATED_LINE}</strong>
         </span>
         <span className="block whitespace-nowrap">
           <strong className="font-semibold">{TOUCH_SYSTEMS_LINE}</strong>
@@ -161,21 +165,31 @@ function HeroHeadlineStatic({ landingLayout = false }: { landingLayout?: boolean
         <>
           <LandingDesktopTaglineLine>
             {headlineLead}{" "}
-            <em className="italic">{headlineItalic[0]}</em>
+            <span className="hero-marker mx-0.5 inline-block">
+              <span aria-hidden className="hero-marker__ink hero-marker__ink--hold" />
+              <em className="relative italic">{headlineItalic[0]}</em>
+            </span>
           </LandingDesktopTaglineLine>
           <LandingDesktopTaglineLine>
             {headlineBridge}{" "}
+            <strong className="font-semibold whitespace-nowrap">
+              {DESKTOP_COMPLEX_LINE_A}
+            </strong>
           </LandingDesktopTaglineLine>
           <LandingDesktopTaglineLine>
             <strong className="font-semibold whitespace-nowrap">
-              {headlineBold}
+              {DESKTOP_COMPLEX_LINE_B}
             </strong>
           </LandingDesktopTaglineLine>
         </>
       ) : (
         <>
           {headlineLead}{" "}
-          <em className="italic">{headlineItalic[0]}</em> {headlineBridge}{" "}
+          <span className="hero-marker mx-0.5 inline-block">
+            <span aria-hidden className="hero-marker__ink hero-marker__ink--hold" />
+            <em className="relative italic">{headlineItalic[0]}</em>
+          </span>{" "}
+          {headlineBridge}{" "}
           <strong className="font-semibold">{headlineBold}</strong>
         </>
       )}
@@ -312,12 +326,69 @@ function PsychologyPhraseHover({
   const [phase, setPhase] = useState<"idle" | "in" | "out">("idle");
   const exitDone = useRef(0);
 
+  const [run, setRun] = useState(false);
+  const [hold, setHold] = useState(false);
+  const [reverse, setReverse] = useState(false);
+  const hoveringRef = useRef(false);
+  const rafRef = useRef<number | null>(null);
+
   const popWrap = (extra: string) =>
     `hero-emoji-pop relative hero-emoji-pop--shown ${
       phase === "out" ? "hero-emoji-pop--exit" : "hero-emoji-pop--anim"
     } ${extra}`;
 
+  const beginReverse = () => {
+    setHold(false);
+    setRun(false);
+    setReverse(false);
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = requestAnimationFrame(() => {
+        setReverse(true);
+      });
+    });
+  };
+
+  const playHighlight = () => {
+    hoveringRef.current = true;
+    setReverse(false);
+    setHold(false);
+    setRun(false);
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = requestAnimationFrame(() => {
+        setRun(true);
+      });
+    });
+  };
+
+  const resetHighlight = () => {
+    hoveringRef.current = false;
+    if (hold) {
+      beginReverse();
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const onInkAnimationEnd = (e: AnimationEvent<HTMLSpanElement>) => {
+    if (e.animationName.includes("hero-marker-draw")) {
+      setRun(false);
+      if (hoveringRef.current) setHold(true);
+      else beginReverse();
+      return;
+    }
+    if (e.animationName.includes("hero-marker-undraw")) {
+      setReverse(false);
+    }
+  };
+
   const activate = () => {
+    playHighlight();
     if (stacked) {
       onStackedFaces?.(true);
       return;
@@ -328,6 +399,7 @@ function PsychologyPhraseHover({
   };
 
   const deactivate = () => {
+    resetHighlight();
     if (stacked) {
       onStackedFaces?.(false);
       return;
@@ -345,13 +417,18 @@ function PsychologyPhraseHover({
     <ReadChunk index={index} reading={reading}>
       <span
         tabIndex={0}
-        className="group/psychology relative mx-0.5 inline-block cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-deep/40"
+        className="hero-marker group/psychology relative mx-0.5 inline-block cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-deep/40"
         onMouseEnter={activate}
         onMouseLeave={deactivate}
         onFocus={activate}
         onBlur={deactivate}
       >
-        <em className="italic">psychology-driven</em>
+        <span
+          aria-hidden
+          className={`hero-marker__ink ${run ? "hero-marker__ink--run" : ""} ${hold ? "hero-marker__ink--hold" : ""} ${reverse ? "hero-marker__ink--reverse" : ""}`}
+          onAnimationEnd={onInkAnimationEnd}
+        />
+        <em className="relative italic">psychology-driven</em>
         {!stacked && phase !== "idle" ? (
           <span
             key={burst}
@@ -392,10 +469,50 @@ function PsychologyPhraseHover({
   );
 }
 
-function PsychologyPhraseIntro({ visible }: { visible: boolean }) {
+function PsychologyPhraseIntro({
+  visible,
+  highlightPinned,
+  animate = true,
+}: {
+  visible: boolean;
+  highlightPinned: boolean;
+  animate?: boolean;
+}) {
+  const [run, setRun] = useState(false);
+  const [drawn, setDrawn] = useState(false);
+  const played = useRef(!animate);
+
+  useEffect(() => {
+    if (!animate) {
+      played.current = true;
+      return;
+    }
+    if (!visible || played.current) return;
+    played.current = true;
+    const frame = requestAnimationFrame(() => setRun(true));
+    return () => cancelAnimationFrame(frame);
+  }, [animate, visible]);
+
+  const onInkAnimationEnd = (e: AnimationEvent<HTMLSpanElement>) => {
+    if (e.animationName.includes("hero-marker-draw")) {
+      setRun(false);
+      setDrawn(true);
+    }
+  };
+
+  const isRunning = animate && run;
+  const isHeld = (!animate && highlightPinned) || drawn;
+
   return (
     <ReadChunk visible={visible}>
-      <em className="mx-0.5 italic">psychology-driven</em>
+      <span className="hero-marker mx-0.5 inline-block">
+        <span
+          aria-hidden
+          className={`hero-marker__ink ${isRunning ? "hero-marker__ink--run" : ""} ${isHeld ? "hero-marker__ink--hold" : ""}`}
+          onAnimationEnd={onInkAnimationEnd}
+        />
+        <em className="relative italic">psychology-driven</em>
+      </span>
     </ReadChunk>
   );
 }
@@ -434,11 +551,15 @@ function TouchTaglineFaces({
   );
 }
 
-const COMPLEX_CARE_TEXT = "complex, trust-driven systems.";
-/** Desktop hover / landing stack beside “solutions for”. */
-const COMPLEX_CARE_LINE_A = "complex, trust-driven";
+const COMPLEX_CARE_TEXT = "complex, regulated systems.";
+/** Mobile / narrow hover stack: keep original 2-line order ("complex, regulated" / "systems."). */
+const COMPLEX_CARE_LINE_A = "complex, regulated";
 const COMPLEX_CARE_LINE_B = "systems.";
 const COMPLEX_CARE_B_START = COMPLEX_CARE_TEXT.indexOf(COMPLEX_CARE_LINE_B);
+/** Desktop landing tagline (Figma 2618:17565): "solutions for complex," / "regulated systems." */
+const DESKTOP_COMPLEX_LINE_A = "complex,";
+const DESKTOP_COMPLEX_LINE_B = "regulated systems.";
+const DESKTOP_COMPLEX_B_START = COMPLEX_CARE_TEXT.indexOf(DESKTOP_COMPLEX_LINE_B);
 
 function ComplexCareJumpLetters({
   text,
@@ -495,10 +616,12 @@ function ComplexCarePhraseHover({
   index,
   reading,
   multiline = false,
+  desktopWithBridge = false,
 }: {
   index: number;
   reading: boolean;
   multiline?: boolean;
+  desktopWithBridge?: boolean;
 }) {
   const [phase, setPhase] = useState<"idle" | "engaged" | "receding">("idle");
   const recedeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -532,6 +655,47 @@ function ComplexCarePhraseHover({
       <span className="hero-shine absolute inset-0 rounded-sm" />
     </span>
   );
+
+  if (desktopWithBridge) {
+    return (
+      <>
+        <LandingDesktopTaglineLine>
+          <ReadChunk index={2} reading={reading}>
+            solutions for{" "}
+          </ReadChunk>
+          <ReadChunk index={index} reading={reading}>
+            <strong
+              tabIndex={0}
+              className={strongClass}
+              onMouseEnter={engage}
+              onMouseLeave={recede}
+              onFocus={engage}
+              onBlur={recede}
+            >
+              {shine}
+              <ComplexCareJumpLetters text={DESKTOP_COMPLEX_LINE_A} indexOffset={0} />
+            </strong>
+          </ReadChunk>
+        </LandingDesktopTaglineLine>
+        <LandingDesktopTaglineLine>
+          <ReadChunk index={index} reading={reading}>
+            <strong
+              tabIndex={-1}
+              className={strongClass}
+              onMouseEnter={engage}
+              onMouseLeave={recede}
+            >
+              {shine}
+              <ComplexCareJumpLetters
+                text={DESKTOP_COMPLEX_LINE_B}
+                indexOffset={DESKTOP_COMPLEX_B_START}
+              />
+            </strong>
+          </ReadChunk>
+        </LandingDesktopTaglineLine>
+      </>
+    );
+  }
 
   if (multiline) {
     return (
@@ -587,7 +751,7 @@ function ComplexCarePhraseHover({
   );
 }
 
-/** Touch lines 5–6: reveal and animate "complex, trust-driven" + "systems." together with zero delay. */
+/** Touch lines 4–5: reveal and animate "complex, regulated" + "systems." together with zero delay. */
 function TouchComplexSystemsIntro({
   visible,
   playOnce,
@@ -619,7 +783,7 @@ function TouchComplexSystemsIntro({
                 <ComplexCareJumpLetters text={COMPLEX_CARE_LINE_A} indexOffset={0} />
               </>
             ) : (
-              TOUCH_COMPLEX_TRUST_LINE
+              TOUCH_COMPLEX_REGULATED_LINE
             )}
           </strong>
         </ReadChunk>
@@ -715,14 +879,7 @@ function HeroHeadlineHover({
           </ReadChunk>
           <PsychologyPhraseHover index={1} reading={false} stacked={false} />
         </LandingDesktopTaglineLine>
-        <LandingDesktopTaglineLine>
-          <ReadChunk index={2} reading={false}>
-            solutions for{" "}
-          </ReadChunk>
-        </LandingDesktopTaglineLine>
-        <LandingDesktopTaglineLine>
-          <ComplexCarePhraseHover index={3} reading={false} />
-        </LandingDesktopTaglineLine>
+        <ComplexCarePhraseHover index={3} reading={false} desktopWithBridge />
       </h1>
     );
   }
@@ -845,7 +1002,11 @@ function HeroHeadlineTouchIntro({
           </span>
         </TouchPhraseLine>
         <TouchPhraseLine>
-          <PsychologyPhraseIntro visible={showLine(2)} />
+          <PsychologyPhraseIntro
+            visible={showLine(2)}
+            highlightPinned={stage >= 2}
+            animate={!settled}
+          />
         </TouchPhraseLine>
         <TouchPhraseLine>
           <ReadChunk visible={showLine(3)}>{TOUCH_SOLUTIONS_LINE}</ReadChunk>

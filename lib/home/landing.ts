@@ -47,8 +47,19 @@ export type ScrapbookConfig = {
 export type TextSegment = {
   text: string;
   strong?: boolean;
+  semibold?: boolean;
   italic?: boolean;
   href?: string;
+};
+
+export type FeaturedPressLogo = {
+  id: string;
+  name: string;
+  href: string;
+  src: string;
+  width: number;
+  height: number;
+  displayClassName: string;
 };
 
 export type CaseStudySnapshot = {
@@ -66,6 +77,7 @@ export type CaseStudySnapshot = {
 export type LandingWorkProject = {
   slug: string;
   company: string;
+  companySubtitle?: string;
   headline: string;
   period: string;
   descriptionParagraphs: readonly (string | readonly TextSegment[])[];
@@ -76,6 +88,7 @@ export type LandingWorkProject = {
   memoriesIconSrc?: string;
   scrapbook: ScrapbookConfig;
   headerPressLinks: readonly { label: string; href: string }[];
+  featuredIn?: readonly FeaturedPressLogo[];
   logoSrc?: string;
 };
 
@@ -83,11 +96,27 @@ export const LANDING_HERO = {
   headlineLead: "I design",
   headlineItalic: ["psychology-driven"],
   headlineBridge: "solutions for",
-  headlineBold: "complex, trust-driven systems.",
-  bio: "I’m a Senior Product Designer with an M.A. in Psychology and 4+ years of experience shipping 0→1 products, legacy redesigns, and accessible design systems for multi-role platforms. As a player-coach designer, I invest in the future of design through mentoring: 6 designers and counting.",
-  bioLead:
-    "I’m a Senior Product Designer with an M.A. in Psychology and 4+ years of experience shipping 0→1 products, legacy redesigns, and accessible design systems for multi-role platforms. As a player-coach designer, I invest in the future of design through mentoring:",
-  bioClosing: "6 designers and counting.",
+  headlineBold: "complex, regulated systems.",
+  bio: "I’m a Senior Product Designer with an M.A. in Psychology, 7+ years of professional experience in high-stakes, regulated environments, and 4+ years of experience shipping 0→1 products, legacy redesigns, and WCAG 2.1 AA design systems for multi-sided business models.",
+  bioSegments: [
+    { text: "I’m a " },
+    { text: "Senior Product Designer", strong: true },
+    { text: " with an " },
+    { text: "M.A. in Psychology", strong: true },
+    { text: ", " },
+    { text: "7+ years", strong: true },
+    {
+      text: " of professional experience in high-stakes, regulated environments, and ",
+    },
+    { text: "4+ years", strong: true },
+    { text: " of experience shipping " },
+    { text: "0→1", strong: true },
+    { text: " products, " },
+    { text: "legacy redesigns", strong: true },
+    { text: ", and " },
+    { text: "WCAG 2.1 AA design systems", strong: true },
+    { text: " for multi-sided business models." },
+  ] satisfies readonly TextSegment[],
   portrait: {
     src: "/images/landing/hero-portrait.svg",
     alt: "Line illustration portrait of Makayla Jun",
@@ -242,27 +271,37 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
   {
     slug: "careportal-core-experience",
     company: "CarePortal",
+    companySubtitle: "a Global Orphan Project company",
     logoSrc: "/images/landing/careportal-logo.svg",
     headline:
-      "Design modernization of a high-trust, nationwide platform uniting communities to tackle the foster care crisis together",
+      "Modernizing a nationwide platform solving the foster care crisis",
     period: "June 2022 – November 2025",
     descriptionParagraphs: [
       [
+        { text: "Famously labeled “" },
+        { text: "The Uber of Foster Care", semibold: true },
+        { text: "” by " },
+        { text: "The Wall Street Journal", italic: true },
         {
-          text: "I led product design for CarePortal, a care-sharing platform where child welfare caseworkers share a family’s urgent needs and vetted churches and local communities meet them to help prevent foster care entry. In a platform that needs delicate stewardship, ",
-        },
-        { text: "trust is the product", italic: true },
-        {
-          text: ". Caseworkers, church leaders, responders, and the families they help all need to feel safe, capable, and informed throughout the care-sharing process.",
+          text: ", CarePortal is a regulated digital platform that bridges vetted government child welfare agencies with local churches, community organizations, and everyday neighbors to meet real-time requests of families in need.",
         },
       ],
-      "From founding designer to player-coach design manager, I led with psychology, usability principles, and user-focused research to redesign and build core infrastructure that continues to support the platform today. I redesigned the multi-role core experience, created an onboarding experience that led new users to their first response, built our first WCAG 2.1 AA-compliant design system and user research culture, and designed a live Impact Map that leaders pitch with.",
+      "CarePortal’s mission is to keep children in the care of healthy, loving families. As a non-profit, their North Star metric focuses on family needs being met and number of children served.",
+      [
+        { text: "From a " },
+        { text: "Founding Designer", semibold: true },
+        { text: " to " },
+        { text: "Product Design Manager", semibold: true },
+        {
+          text: ", I led design as a player-coach and partnered across the entire organization to build CarePortal's modern product experience and design infrastructure from the ground up.",
+        },
+      ],
     ],
     descriptionMetrics:
-      "I partnered regularly with users, PMs, engineering, marketing, data, training, and support from discovery through launch. Together as a platform team, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
+      "I worked directly with the Founder & President, VP of Platform operations, PMs, engineering, marketing, training, and support teams from discovery through launch. Together as a platform team, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
     descriptionMetricsSegments: [
       {
-        text: "I partnered regularly with users, PMs, engineering, marketing, data, training, and support from discovery through launch. Together as a platform team, we sustained ",
+        text: "I worked directly with the Founder & President, VP of Platform operations, PMs, engineering, marketing, training, and support teams from discovery through launch. Together as a platform team, we sustained ",
       },
       { text: "85% CSAT", strong: true },
       { text: " as annual economic impact scaled from " },
@@ -386,6 +425,44 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       {
         label: "fox news feature",
         href: "https://www.foxnews.com/video/6347390733112",
+      },
+    ],
+    featuredIn: [
+      {
+        id: "wsj",
+        name: "The Wall Street Journal",
+        href: "https://www.wsj.com/opinion/the-uber-of-foster-care-593866cd",
+        src: "/images/landing/featured/wsj.png",
+        width: 601,
+        height: 350,
+        displayClassName: "h-10 w-[4.3rem] md:h-[3.125rem] md:w-[5.375rem]",
+      },
+      {
+        id: "white-house",
+        name: "The White House",
+        href: "https://blog.careportal.org/article/careportal-at-white-house/",
+        src: "/images/landing/featured/white-house.png",
+        width: 2361,
+        height: 1455,
+        displayClassName: "h-10 w-[5.25rem] md:h-[3.125rem] md:w-[6.5rem]",
+      },
+      {
+        id: "fox-news",
+        name: "Fox News",
+        href: "https://www.foxnews.com/video/6347390733112",
+        src: "/images/landing/featured/fox-news.png",
+        width: 1280,
+        height: 1280,
+        displayClassName: "size-10 md:size-[3.125rem]",
+      },
+      {
+        id: "beast-philanthropy",
+        name: "Beast Philanthropy",
+        href: "https://system.careportal.org/request-engagement/requests/253524",
+        src: "/images/landing/featured/beast-philanthropy.png",
+        width: 900,
+        height: 208,
+        displayClassName: "h-10 w-[10.5rem] md:h-[3.125rem] md:w-[13.125rem]",
       },
     ],
   },

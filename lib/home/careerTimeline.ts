@@ -65,6 +65,40 @@ export type CareerMilestone = {
   storyLinkLabel?: string;
 };
 
+export type TimelineSegmentId =
+  | "now"
+  | "2022"
+  | "2021"
+  | "2020"
+  | "2017"
+  | "my-roots";
+
+export type TimelineSegment = {
+  id: TimelineSegmentId;
+  label: string;
+  milestoneIds: readonly string[];
+  isCarePortal?: boolean;
+};
+
+export const DEFAULT_TIMELINE_SEGMENT_ID: TimelineSegmentId = "2022";
+
+export const TIMELINE_SEGMENTS: readonly TimelineSegment[] = [
+  { id: "now", label: "now", milestoneIds: ["sahm-mentor"] },
+  { id: "2022", label: "2022", milestoneIds: ["careportal"], isCarePortal: true },
+  {
+    id: "2021",
+    label: "2021",
+    milestoneIds: ["ma-psychology", "bubble-meets", "google-ux"],
+  },
+  {
+    id: "2020",
+    label: "2020",
+    milestoneIds: ["graphic-freelance", "microbiology"],
+  },
+  { id: "2017", label: "2017", milestoneIds: ["lab-research"] },
+  { id: "my-roots", label: "my roots", milestoneIds: ["creative-roots"] },
+];
+
 export const DEFAULT_MILESTONE_ID = "careportal";
 
 /**
