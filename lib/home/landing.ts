@@ -60,6 +60,8 @@ export type FeaturedPressLogo = {
   width: number;
   height: number;
   displayClassName: string;
+  /** When true, renders as a tinted CSS alpha mask to match Figma's monochrome treatment. */
+  mask?: boolean;
 };
 
 export type CaseStudySnapshot = {
@@ -67,7 +69,7 @@ export type CaseStudySnapshot = {
   /** Case study route when published; omit for placeholder cards. */
   href?: string;
   title: string;
-  subtext: string;
+  subtext: string | readonly string[];
   media: ImageSpec;
   topics: readonly string[];
   /** Marks an upcoming placeholder card slot. */
@@ -322,10 +324,11 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       {
         id: "redesigning-core-experience",
         href: "/work/carepotal-core-experience",
-        title:
-          "Designing the “Uber of Foster Care”: A Core Experience Redesign That Nearly Doubled Response Completion for Families in Need (30% → 58%)",
-        subtext:
-          "I led design for 17 features of CarePortal’s 22-feature core experience redesign to modernize the flows where churches, neighbors, and agency caseworkers come together to meet a vulnerable family’s needs. The legacy platform asked people to think like insiders before they could help, so I rebuilt browsing, giving, and church leadership flows around mental models people already trust.",
+        title: "Core Experience Redesign",
+        subtext: [
+          "A 22-feature redesign I led to modernize the flows where churches, neighbors, and agency caseworkers come together to meet a vulnerable family’s needs.",
+          "The legacy interface was confusing and required insider knowledge, which limited a user’s confidence using the platform, so I rebuilt browsing, giving, and church leadership flows around mental models people already understand.",
+        ],
         media: {
           alt: "CarePortal core experience redesign preview",
           label: "Core experience UI",
@@ -335,9 +338,9 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
           "Legacy Modernization",
           "0→1",
           "Trust & Safety",
+          "Search & Discovery",
           "Checkout & Payments",
           "Social & Community",
-          "Search & Discovery",
           "Multi-Role Workflows",
           "Design Systems",
           "WCAG Accessibility",
@@ -346,8 +349,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       {
         id: "onboarding-and-responder-dashboard",
         href: "/work/onboarding-responder-dashboard",
-        title:
-          "Converting Sign-Ups into Active Responders: Lifting Onboarding Completion from ~60% to 74–78%",
+        title: "Onboarding & User Dashboards",
         subtext:
           "I led design for CarePortal’s new-responder journey, from account creation to a personal Responder Dashboard. Most new church responders signed up with real intention, then were dropped straight into browsing vulnerable families’ requests with zero guidance, and quietly disappeared. By stripping friction from signup, adding a safety net for people who couldn’t find their church, and building a guided dashboard, I helped convert sign-ups into active responders: onboarding completion rose from ~60% to 74–78%, checklist completers responded within 90 days at 22% versus 4.5% (and were 8× as likely to respond twice), overall 90-day activation rose from 20% to 23% (25% for early cohorts), and first-month mobile app use nearly doubled from 18% to 34% in year-over-year comparisons.",
         media: {
@@ -356,45 +358,35 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
           ratio: "16/10",
         },
         topics: [
-          "Activation & Onboarding",
-          "Behavior Change",
-          "Friction Reduction",
-          "Progressive Disclosure",
-          "Trust & Safety",
-          "Continuous Discovery",
-          "Product Trio",
+          "0→1",
+          "Legacy Modernization",
+          "Personalization & Adaptive UX",
+          "Onboarding & Activation",
+          "Security & Verification",
+          "Auth & Social SSO",
+          "Email & Push Notifications",
+          "Permissions & Roles",
         ],
       },
       {
         id: "design-system-culture-accessibility",
         href: "/work/design-culture",
-        title:
-          "Leading CarePortal’s Design Foundations: Building a WCAG 2.1 AA Design System, Research Ops, and Design Culture from Scratch",
+        title: "Design Leadership",
         subtext:
-          "I joined CarePortal as one of two founding designers, with no design system, no research practice, and no accessibility standard in place. I led building all three from zero: a Figma design system aligned to engineering’s Filament and Tailwind stack, an org-wide WCAG 2.1 AA rollout across Engineering, Marketing, and Training, and a moderated and unmoderated user research practice that ran before kickoff and across prototypes. As a player-coach, I hired and mentored the designers who came next, and I set everything up so future design teams could run and scale it without me.",
+          "I led the design direction for a 22-feature modernization, turning confusing legacy workflows into an intuitive platform so anyone can support families in crisis and leaders can focus on building relationships. This redesign nearly doubled response completion (30%→58%).",
         media: {
           alt: "CarePortal WCAG 2.1 AA design system, Research Ops, and design culture preview",
           label: "Design System & Accessibility",
           ratio: "16/10",
         },
-        topics: [
-          "0→1 Design Systems",
-          "WCAG 2.1 AA",
-          "Inclusive Design",
-          "Research Ops",
-          "Continuous Discovery",
-          "Design Ops",
-          "Player-Coach Leadership",
-          "Mentorship",
-        ],
+        topics: ["Design Systems", "WCAG Accessibility"],
       },
       {
         id: "impact-map",
         href: "/work/impact-map",
-        title:
-          "Visualizing Live Impact for Partner Acquisition: An Interactive Storytelling Map Supporting Growth (2,835 → 7,844 Response Teams, 2022–2025)",
+        title: "Data Visualization",
         subtext:
-          "I co-designed a 0→1 public Impact Map that turns state and county data into live proof CarePortal leaders and Marketing use to pitch the platform and attract new partners. It supported outreach alongside post-launch growth across active states, counties, churches, and response teams (2,835 → 7,844 from the 2022 pre-launch baseline to 2025), and it now surfaces $215M+ in all-time impact.",
+          "I co-designed an impact map that turned state and county data into live proof that CarePortal Leaders could use to pitch the platform and attract new partners.",
         media: {
           alt: "CarePortal interactive public Impact Map preview",
           label: "Impact Map UI",
@@ -402,11 +394,12 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         },
         topics: [
           "0→1",
-          "Partner Acquisition",
-          "Data Storytelling",
+          "Data Visualization",
           "Interactive Maps",
-          "Stakeholder Enablement",
-          "WCAG 2.1 AA",
+          "Partner Acquisition",
+          "Top-of-Funnel Acquisition",
+          "Search & Filtering",
+          "Geolocation",
         ],
       },
     ],
@@ -433,35 +426,36 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         name: "The Wall Street Journal",
         href: "https://www.wsj.com/opinion/the-uber-of-foster-care-593866cd",
         src: "/images/landing/featured/wsj.png",
-        width: 601,
-        height: 350,
-        displayClassName: "h-10 w-[4.3rem] md:h-[3.125rem] md:w-[5.375rem]",
+        width: 1536,
+        height: 864,
+        displayClassName: "h-10 w-[4.45rem] md:h-[3.1875rem] md:w-[5.5625rem]",
       },
       {
         id: "white-house",
         name: "The White House",
         href: "https://blog.careportal.org/article/careportal-at-white-house/",
         src: "/images/landing/featured/white-house.png",
-        width: 2361,
-        height: 1455,
-        displayClassName: "h-10 w-[5.25rem] md:h-[3.125rem] md:w-[6.5rem]",
+        width: 1536,
+        height: 1024,
+        displayClassName: "h-10 w-[4.65rem] md:h-[3.125rem] md:w-[5.8125rem]",
       },
       {
         id: "fox-news",
         name: "Fox News",
         href: "https://www.foxnews.com/video/6347390733112",
-        src: "/images/landing/featured/fox-news.png",
-        width: 1280,
-        height: 1280,
-        displayClassName: "size-10 md:size-[3.125rem]",
+        src: "/images/landing/featured/fox-news-mask.png",
+        width: 106,
+        height: 100,
+        displayClassName: "h-10 w-[2.65rem] md:h-[3.125rem] md:w-[3.3125rem]",
+        mask: true,
       },
       {
         id: "beast-philanthropy",
         name: "Beast Philanthropy",
         href: "https://system.careportal.org/request-engagement/requests/253524",
-        src: "/images/landing/featured/beast-philanthropy.png",
-        width: 900,
-        height: 208,
+        src: "/images/landing/featured/beast-philanthropy.svg",
+        width: 210,
+        height: 50,
         displayClassName: "h-10 w-[10.5rem] md:h-[3.125rem] md:w-[13.125rem]",
       },
     ],
