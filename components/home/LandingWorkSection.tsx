@@ -8,18 +8,24 @@ import { WorkProjectCard } from "@/components/home/WorkProjectCard";
 import { CursorIcon } from "@/components/icons/UiIcons";
 import {
   CAREER_MILESTONES,
-  DEFAULT_MILESTONE_ID,
+  DEFAULT_TIMELINE_SEGMENT_ID,
+  TIMELINE_SEGMENTS,
+  type TimelineSegmentId,
 } from "@/lib/home/careerTimeline";
 import { LANDING_WORK_PROJECTS } from "@/lib/home/landing";
 
 export function LandingWorkSection() {
-  const [selectedMilestoneId, setSelectedMilestoneId] =
-    useState<string>(DEFAULT_MILESTONE_ID);
+  const [selectedSegmentId, setSelectedSegmentId] =
+    useState<TimelineSegmentId>(DEFAULT_TIMELINE_SEGMENT_ID);
 
-  const selectedMilestone =
-    CAREER_MILESTONES.find((m) => m.id === selectedMilestoneId) ??
-    CAREER_MILESTONES.find((m) => m.id === DEFAULT_MILESTONE_ID) ??
-    CAREER_MILESTONES[0];
+  const selectedSegment =
+    TIMELINE_SEGMENTS.find((s) => s.id === selectedSegmentId) ??
+    TIMELINE_SEGMENTS.find((s) => s.id === DEFAULT_TIMELINE_SEGMENT_ID) ??
+    TIMELINE_SEGMENTS[1];
+
+  const selectedMilestones = selectedSegment.milestoneIds
+    .map((id) => CAREER_MILESTONES.find((m) => m.id === id))
+    .filter((m): m is (typeof CAREER_MILESTONES)[number] => Boolean(m));
 
   return (
     <section
@@ -42,31 +48,38 @@ export function LandingWorkSection() {
 
         <div className="reveal mt-6 md:mt-8">
           <CareerTimeline
-            selectedId={selectedMilestone.id}
-            onSelect={setSelectedMilestoneId}
+            selectedId={selectedSegment.id}
+            onSelect={setSelectedSegmentId}
           />
         </div>
 
         <div
           id="timeline-work-panel"
           role="tabpanel"
-          aria-labelledby={`timeline-tab-${selectedMilestone.id}`}
-          className="reveal mt-10 md:mt-12"
+          aria-labelledby={`timeline-tab-${selectedSegment.id}`}
+          className="reveal mt-10 md:mt-14"
         >
-          {selectedMilestone.isCarePortal ? (
-            <div key={selectedMilestone.id} className="timeline-panel-enter">
+          {selectedSegment.isCarePortal ? (
+            <div key={selectedSegment.id} className="timeline-panel-enter">
               {LANDING_WORK_PROJECTS.map((project) => (
                 <WorkProjectCard key={project.slug} project={project} />
               ))}
             </div>
           ) : (
-            <TimelineMilestoneDetail
-              key={selectedMilestone.id}
-              milestone={selectedMilestone}
-              onSelectCarePortal={() =>
-                setSelectedMilestoneId(DEFAULT_MILESTONE_ID)
-              }
-            />
+            <div
+              key={selectedSegment.id}
+              className="timeline-panel-enter flex flex-col gap-12 divide-y divide-ink/10 [&>*+*]:pt-12"
+            >
+              {selectedMilestones.map((milestone) => (
+                <TimelineMilestoneDetail
+                  key={milestone.id}
+                  milestone={milestone}
+                  onSelectCarePortal={() =>
+                    setSelectedSegmentId(DEFAULT_TIMELINE_SEGMENT_ID)
+                  }
+                />
+              ))}
+            </div>
           )}
         </div>
       </div>
