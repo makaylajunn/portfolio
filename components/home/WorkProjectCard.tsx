@@ -62,7 +62,7 @@ function TopicChips({ topics }: { topics: readonly string[] }) {
     <ul className="flex flex-wrap items-center gap-2">
       {topics.map((topic) => (
         <li key={topic}>
-          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-sand-deep px-2.5 py-1 font-secondary text-xs font-normal leading-normal text-ink">
+          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-divider px-2.5 py-1 font-secondary text-xs font-normal leading-normal text-ink">
             {topic}
           </span>
         </li>
@@ -72,27 +72,29 @@ function TopicChips({ topics }: { topics: readonly string[] }) {
 }
 
 /**
- * Full-width case-study snapshot card — Figma 2691:916.
+ * Case-study snapshot card — Figma 2691:916 (2x2 grid on md+, 300px media height).
  * Published snapshots wrap the card in a Next.js Link with a translucent white
  * resting surface and a light, soft warm hover tint (`bg-sand/40`) + airy
  * `shadow-card` elevation while keeping the landing-bio gray outline.
- * Snapshots without a published route render as a non-interactive card matching
- * the same resting surface.
  */
 function CaseStudySnapshotCard({
   snapshot,
 }: {
   snapshot: CaseStudySnapshot;
 }) {
+  const paragraphs = Array.isArray(snapshot.subtext)
+    ? snapshot.subtext
+    : [snapshot.subtext];
+
   const inner = (
     <>
-      <div className="work-project-card__media relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder md:aspect-auto md:h-[28.125rem]">
+      <div className="work-project-card__media relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder md:aspect-auto md:h-[18.75rem]">
         {snapshot.media.src ? (
           <Image
             src={snapshot.media.src}
             alt={snapshot.media.alt}
             fill
-            sizes="(min-width: 1024px) 60.5rem, 100vw"
+            sizes="(min-width: 768px) 30rem, 100vw"
             className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02]"
           />
         ) : (
@@ -104,20 +106,22 @@ function CaseStudySnapshotCard({
         )}
       </div>
 
-      <div className="work-project-card__outcome flex w-full min-w-0 flex-col items-start gap-4">
+      <div className="work-project-card__outcome flex w-full min-w-0 flex-1 flex-col items-start gap-4">
         <h3 className="work-project-card__outcome-headline w-full font-primary text-lg font-medium leading-snug text-ink">
           {snapshot.title}
         </h3>
-        <p className="w-full font-secondary text-base font-normal leading-normal text-landing-bio text-pretty transition-colors duration-300 group-hover:text-ink-muted group-focus-visible:text-ink-muted touch:group-active:text-ink-muted">
-          {snapshot.subtext}
-        </p>
+        <div className="w-full space-y-4 font-secondary text-base font-normal leading-normal text-landing-bio text-pretty transition-colors duration-300 group-hover:text-ink-muted group-focus-visible:text-ink-muted touch:group-active:text-ink-muted">
+          {paragraphs.map((text, index) => (
+            <p key={index}>{text}</p>
+          ))}
+        </div>
         <TopicChips topics={snapshot.topics} />
       </div>
     </>
   );
 
   const cardBase =
-    "work-case-card flex w-full min-w-0 flex-col gap-4 rounded-2xl border border-landing-bio bg-white/50 p-4 text-left";
+    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-2xl border border-landing-bio bg-white/50 p-4 text-left";
 
   if (snapshot.href) {
     return (
@@ -298,7 +302,7 @@ export function WorkProjectCard({
         </div>
       </div>
 
-      {/* Featured In — Figma 2760:648 (clickable press logos) */}
+      {/* Featured In — Figma 2760:648 (clickable monochrome press logos) */}
       {project.featuredIn && project.featuredIn.length > 0 ? (
         <div className="mt-14 flex w-full flex-col items-center justify-center gap-7 md:mt-20 md:gap-9 lg:mt-[6.5rem]">
           <p className="font-secondary text-base font-normal leading-normal uppercase text-landing-bio">
@@ -315,13 +319,31 @@ export function WorkProjectCard({
                 className="group inline-flex min-h-11 items-center justify-center rounded-control p-1 transition-[opacity,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
               >
                 <span className={`relative block shrink-0 ${item.displayClassName}`}>
-                  <Image
-                    src={item.src}
-                    alt={item.name}
-                    fill
-                    sizes="220px"
-                    className="object-contain grayscale opacity-85 transition-[opacity,filter] duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
-                  />
+                  {item.mask ? (
+                    <span
+                      role="img"
+                      aria-label={item.name}
+                      className="block size-full bg-[#7f7e7c] transition-colors duration-200 group-hover:bg-ink group-focus-visible:bg-ink"
+                      style={{
+                        maskImage: `url("${item.src}")`,
+                        WebkitMaskImage: `url("${item.src}")`,
+                        maskSize: "contain",
+                        WebkitMaskSize: "contain",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskPosition: "center",
+                        WebkitMaskPosition: "center",
+                      }}
+                    />
+                  ) : (
+                    <Image
+                      src={item.src}
+                      alt={item.name}
+                      fill
+                      sizes="220px"
+                      className="object-contain opacity-90 transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:brightness-75 group-focus-visible:opacity-100 group-focus-visible:brightness-75"
+                    />
+                  )}
                 </span>
               </a>
             ))}
@@ -329,8 +351,8 @@ export function WorkProjectCard({
         </div>
       ) : null}
 
-      {/* Case Study Snapshots — Figma 2691:916 (stacked full-width) */}
-      <div className="work-case-snapshots mt-14 flex flex-col gap-6 md:mt-20">
+      {/* Case Study Snapshots — Figma 2691:916 (2x2 grid on md+) */}
+      <div className="work-case-snapshots mt-14 grid grid-cols-1 gap-6 md:mt-20 md:grid-cols-2 lg:mt-[6.5rem]">
         {project.snapshots.map((snapshot) => (
           <CaseStudySnapshotCard key={snapshot.id} snapshot={snapshot} />
         ))}
