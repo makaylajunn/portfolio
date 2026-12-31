@@ -324,71 +324,16 @@ function PsychologyPhraseHover({
 }) {
   const [burst, setBurst] = useState(0);
   const [phase, setPhase] = useState<"idle" | "in" | "out">("idle");
+  const [highlighted, setHighlighted] = useState(false);
   const exitDone = useRef(0);
-
-  const [run, setRun] = useState(false);
-  const [hold, setHold] = useState(false);
-  const [reverse, setReverse] = useState(false);
-  const hoveringRef = useRef(false);
-  const rafRef = useRef<number | null>(null);
 
   const popWrap = (extra: string) =>
     `hero-emoji-pop relative hero-emoji-pop--shown ${
       phase === "out" ? "hero-emoji-pop--exit" : "hero-emoji-pop--anim"
     } ${extra}`;
 
-  const beginReverse = () => {
-    setHold(false);
-    setRun(false);
-    setReverse(false);
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = requestAnimationFrame(() => {
-        setReverse(true);
-      });
-    });
-  };
-
-  const playHighlight = () => {
-    hoveringRef.current = true;
-    setReverse(false);
-    setHold(false);
-    setRun(false);
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = requestAnimationFrame(() => {
-        setRun(true);
-      });
-    });
-  };
-
-  const resetHighlight = () => {
-    hoveringRef.current = false;
-    if (hold) {
-      beginReverse();
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
-
-  const onInkAnimationEnd = (e: AnimationEvent<HTMLSpanElement>) => {
-    if (e.animationName.includes("hero-marker-draw")) {
-      setRun(false);
-      if (hoveringRef.current) setHold(true);
-      else beginReverse();
-      return;
-    }
-    if (e.animationName.includes("hero-marker-undraw")) {
-      setReverse(false);
-    }
-  };
-
   const activate = () => {
-    playHighlight();
+    setHighlighted(true);
     if (stacked) {
       onStackedFaces?.(true);
       return;
@@ -399,7 +344,7 @@ function PsychologyPhraseHover({
   };
 
   const deactivate = () => {
-    resetHighlight();
+    setHighlighted(false);
     if (stacked) {
       onStackedFaces?.(false);
       return;
@@ -425,8 +370,7 @@ function PsychologyPhraseHover({
       >
         <span
           aria-hidden
-          className={`hero-marker__ink ${run ? "hero-marker__ink--run" : ""} ${hold ? "hero-marker__ink--hold" : ""} ${reverse ? "hero-marker__ink--reverse" : ""}`}
-          onAnimationEnd={onInkAnimationEnd}
+          className={`hero-marker__ink hero-marker__ink--hover ${highlighted ? "hero-marker__ink--hover-on" : ""}`}
         />
         <em className="relative italic">psychology-driven</em>
         {!stacked && phase !== "idle" ? (
