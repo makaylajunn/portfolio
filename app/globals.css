@@ -935,7 +935,6 @@ body:has(dialog[open]) {
   tap-highlight-color: transparent;
   touch-action: manipulation;
   -webkit-touch-callout: none;
-  contain: paint;
 }
 
 .nav-pill-scene::before {
@@ -1143,12 +1142,12 @@ body:has(dialog[open]) {
    * previous pill after a tap — do not brighten on :active or ghost squares linger.
    */
   .nav-pill-scene:not(.nav-pill-scene--active) {
-    background-color: rgb(255 255 255 / 0.4) !important;
+    background-color: color-mix(in srgb, var(--color-sand) 55%, transparent) !important;
     box-shadow: var(--shadow-glass) !important;
   }
 
   .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible, :focus-within) {
-    background-color: rgb(255 255 255 / 0.4) !important;
+    background-color: color-mix(in srgb, var(--color-sand) 55%, transparent) !important;
     outline: none;
     box-shadow: var(--shadow-glass) !important;
   }
