@@ -46,11 +46,11 @@ function glassCtaPointerHandlers() {
 
 /** Frosted liquid-glass surface shared by SiteNav, CareerTimeline, and snapshot cards. */
 const contactGlassCtaBase =
-  "contact-cta--glass rounded-full border border-white/70 bg-white/40 text-ink shadow-glass backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow,transform] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep";
+  "contact-cta--glass rounded-full border border-white/70 bg-white/40 text-ink shadow-glass backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow,scale] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep";
 
 const footerIconBtn = `${contactGlassCtaBase} grid size-11 place-items-center motion-safe:hover:scale-105`;
 
-const footerPillBtn = `${contactGlassCtaBase} inline-flex h-11 items-center gap-2 px-4 font-secondary text-sm font-medium motion-safe:hover:scale-105`;
+const footerPillBtn = `${contactGlassCtaBase} inline-flex h-11 items-center gap-2 px-4 font-secondary text-sm font-medium motion-safe:hover:scale-102`;
 
 /** 18px glyphs, same ink as the copy button stroke icons. */
 const footerIconGlyph = "relative z-1 text-ink";
