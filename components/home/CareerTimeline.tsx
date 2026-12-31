@@ -175,7 +175,7 @@ export function CareerTimeline({
             aria-label="Career timeline"
             className="relative flex w-full items-center justify-between"
           >
-            {/* Sliding frosted-glass active pill */}
+            {/* Sliding active pill matching Contact section CTA styling */}
             <span
               aria-hidden
               style={{
@@ -183,7 +183,7 @@ export function CareerTimeline({
                 width: `${indicator.width}px`,
                 opacity: indicator.ready ? 1 : 0,
               }}
-              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-full border border-white/80 bg-white/60 shadow-glass backdrop-blur-xl backdrop-saturate-150 transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none"
+              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-full border border-ink/15 bg-white transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none"
             />
 
             {TIMELINE_SEGMENTS.map((segment, index) => {
@@ -205,7 +205,7 @@ export function CareerTimeline({
                   className={`group relative z-1 inline-flex h-11 cursor-pointer items-center justify-center gap-3 rounded-full px-5 font-primary text-base font-medium leading-none whitespace-nowrap transition-[background-color,color] duration-200 lg:gap-4 lg:px-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
                     isSelected
                       ? "text-ink"
-                      : "text-landing-bio hover:bg-white/35 hover:text-ink"
+                      : "text-landing-bio hover:bg-white/50 hover:text-ink"
                   }`}
                 >
                   <StatusDot active={isSelected} />
@@ -261,8 +261,8 @@ export function CareerTimeline({
                     }}
                     className={`group flex min-h-11 w-full cursor-pointer items-center gap-3.5 rounded-full px-4 py-2.5 text-left font-primary text-base font-medium leading-none text-ink transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
                       isSelected
-                        ? "border border-white/80 bg-white/65 shadow-glass backdrop-blur-md"
-                        : "border border-transparent hover:border-white/50 hover:bg-white/40"
+                        ? "border border-ink/15 bg-white"
+                        : "border border-transparent hover:border-ink/15 hover:bg-white/60"
                     }`}
                   >
                     <StatusDot active={isSelected} />
