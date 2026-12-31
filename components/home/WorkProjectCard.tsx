@@ -136,7 +136,7 @@ function CaseStudySnapshotCard({
         <h3 className="work-project-card__outcome-headline w-full font-primary text-lg font-medium leading-snug text-ink">
           {snapshot.title}
         </h3>
-        <div className="w-full space-y-4 font-secondary text-base font-normal leading-normal text-landing-bio text-pretty transition-colors duration-300 group-hover:text-ink-muted group-focus-visible:text-ink-muted touch:group-active:text-ink-muted">
+        <div className="w-full flex-1 space-y-4 font-secondary text-base font-normal leading-normal text-landing-bio text-pretty transition-colors duration-300 group-hover:text-ink-muted group-focus-visible:text-ink-muted touch:group-active:text-ink-muted">
           {paragraphs.map((text, index) => (
             <p key={index}>{text}</p>
           ))}
