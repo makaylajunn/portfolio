@@ -436,9 +436,9 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         name: "The White House",
         href: "https://blog.careportal.org/article/careportal-at-white-house/",
         src: "/images/landing/featured/white-house.png",
-        width: 1536,
-        height: 1024,
-        displayClassName: "h-10 w-[4.65rem] md:h-[3.125rem] md:w-[5.8125rem]",
+        width: 282,
+        height: 150,
+        displayClassName: "h-10 w-[4.7rem] md:h-[3.125rem] md:w-[5.875rem]",
         mask: true,
       },
       {
