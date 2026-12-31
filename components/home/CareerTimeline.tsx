@@ -202,8 +202,10 @@ export function CareerTimeline({
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => onSelect(segment.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`group relative z-1 inline-flex h-11 cursor-pointer items-center justify-center gap-3 rounded-full px-5 font-primary text-lg font-medium leading-none whitespace-nowrap text-ink transition-[background-color,color] duration-200 lg:gap-4 lg:px-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
-                    isSelected ? "" : "hover:bg-white/35"
+                  className={`group relative z-1 inline-flex h-11 cursor-pointer items-center justify-center gap-3 rounded-full px-5 font-primary text-base font-medium leading-none whitespace-nowrap transition-[background-color,color] duration-200 lg:gap-4 lg:px-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+                    isSelected
+                      ? "text-ink"
+                      : "text-landing-bio hover:bg-white/35 hover:text-ink"
                   }`}
                 >
                   <StatusDot active={isSelected} />
@@ -226,7 +228,7 @@ export function CareerTimeline({
           aria-controls="mobile-timeline-listbox"
           className="flex h-14 w-full cursor-pointer items-center justify-between rounded-full border border-white/70 bg-white/40 px-5 shadow-glass backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-200 hover:bg-white/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
         >
-          <span className="inline-flex items-center gap-3.5 font-primary text-lg font-medium leading-none text-ink">
+          <span className="inline-flex items-center gap-3.5 font-primary text-base font-medium leading-none text-ink">
             <StatusDot active />
             <span>{selectedSegment.label}</span>
           </span>
@@ -257,7 +259,7 @@ export function CareerTimeline({
                       setDropdownOpen(false);
                       triggerRef.current?.focus();
                     }}
-                    className={`group flex min-h-11 w-full cursor-pointer items-center gap-3.5 rounded-full px-4 py-2.5 text-left font-primary text-lg font-medium leading-none text-ink transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+                    className={`group flex min-h-11 w-full cursor-pointer items-center gap-3.5 rounded-full px-4 py-2.5 text-left font-primary text-base font-medium leading-none text-ink transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
                       isSelected
                         ? "border border-white/80 bg-white/65 shadow-glass backdrop-blur-md"
                         : "border border-transparent hover:border-white/50 hover:bg-white/40"
