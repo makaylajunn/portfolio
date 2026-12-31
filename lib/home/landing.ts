@@ -488,3 +488,47 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
 
 /** @deprecated Use LANDING_WORK_PROJECTS[0] */
 export const FEATURED_WORK = LANDING_WORK_PROJECTS[0];
+
+export type LandingExperiencePlaceholder = {
+  id: string;
+  monogram: string;
+  organization: string;
+  title: string;
+  period: string;
+  role: string;
+  placeholderNote: string;
+};
+
+export const LANDING_EXPERIENCE_PLACEHOLDERS: readonly LandingExperiencePlaceholder[] =
+  [
+    {
+      id: "bubble-meets",
+      monogram: "BM",
+      organization: "Bubble Meets",
+      title: "My Time at Bubble Meets",
+      period: "August 2021 – February 2022",
+      role: "Product Designer",
+      placeholderNote:
+        "Placeholder for Bubble Meets role overview, highlights, and project snapshots.",
+    },
+    {
+      id: "speed-laboratory",
+      monogram: "SL",
+      organization: "Speed Laboratory",
+      title: "My Time at Speed Laboratory",
+      period: "August 2019 – September 2020",
+      role: "Lead Microbiologist",
+      placeholderNote:
+        "Placeholder for Speed Laboratory role overview, highlights, and reflections.",
+    },
+    {
+      id: "georgia-gwinnett-college",
+      monogram: "GGC",
+      organization: "Georgia Gwinnett College",
+      title: "My Time at Georgia Gwinnett College",
+      period: "February 2017 – May 2019",
+      role: "Lab Assistant & Undergraduate Researcher",
+      placeholderNote:
+        "Placeholder for Georgia Gwinnett College research, lab work, and campus design highlights.",
+    },
+  ];

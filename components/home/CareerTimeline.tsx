@@ -53,6 +53,10 @@ function StatusDot({ active }: { active: boolean }) {
 }
 
 /**
+ * SHELVED: Kept for potential future reuse. To restore, re-import and render
+ * `<CareerTimeline />` (with `TimelineMilestoneDetail` and `lib/home/careerTimeline.ts`)
+ * inside `components/home/LandingWorkSection.tsx`.
+ *
  * Interactive career timeline — Figma 2761:721.
  * - Desktop (md+): frosted-glass rounded pill bar matching SiteNav with a smooth
  *   sliding glass pill indicator and glowing cyan status dot for the active segment.
