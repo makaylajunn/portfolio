@@ -114,7 +114,7 @@ function CaseStudySnapshotCard({
 
   const inner = (
     <>
-      <div className="work-project-card__media relative z-1 aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder md:aspect-auto md:h-[18.75rem]">
+      <div className="work-project-card__media relative z-1 aspect-[16/10] w-full shrink-0 overflow-hidden rounded-image bg-placeholder md:aspect-auto md:h-[18.75rem]">
         {snapshot.media.src ? (
           <Image
             src={snapshot.media.src}
@@ -147,7 +147,7 @@ function CaseStudySnapshotCard({
   );
 
   const cardBase =
-    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-2xl border border-white/70 bg-white/40 p-4 text-left shadow-glass backdrop-blur-xl backdrop-saturate-150";
+    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-card border border-white/70 bg-white/40 p-4 text-left shadow-glass backdrop-blur-xl backdrop-saturate-150";
 
   if (snapshot.href) {
     return (
