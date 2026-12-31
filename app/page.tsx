@@ -359,7 +359,7 @@ function FunTile({
       </span>
 
       <div className="absolute inset-x-4 bottom-4 z-10 translate-y-4 opacity-0 transition-[opacity,translate] duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 touch:translate-y-0 touch:opacity-100">
-        <div className="rounded-2xl border border-white/70 bg-white/65 p-4 backdrop-blur-xl backdrop-saturate-150">
+        <div className="rounded-card border border-white/70 bg-white/65 p-4 backdrop-blur-xl backdrop-saturate-150">
           <p className="font-primary text-lg leading-6 font-semibold">
             {project.title}
           </p>
