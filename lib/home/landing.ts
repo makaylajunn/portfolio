@@ -280,7 +280,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
     period: "June 2022 – November 2025",
     descriptionParagraphs: [
       [
-        { text: "Famously labeled “" },
+        { text: "Iconically labeled “" },
         { text: "The Uber of Foster Care", semibold: true },
         { text: "” by " },
         { text: "The Wall Street Journal", italic: true },
