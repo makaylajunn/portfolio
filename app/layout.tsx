@@ -29,10 +29,23 @@ const vibur = Vibur({
   weight: "400",
 });
 
+const SITE_URL =
+  process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://makaylajun.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Makayla Jun ✦ Senior Product Designer",
   description:
     "Systems builder with an M.A. in Psychology and 4+ years as a founding player-coach designer. Legacy redesigns, 0→1 SaaS, design systems, and accessibility.",
+  openGraph: {
+    type: "website",
+    siteName: "Makayla Jun",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
