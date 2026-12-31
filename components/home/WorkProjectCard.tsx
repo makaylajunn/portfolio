@@ -245,18 +245,37 @@ export function WorkProjectCard({
           </div>
         </div>
 
-        {/* Row 2: Two-column tenure summary (360px left / 500px right on lg+) */}
-        <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-[minmax(0,22.5rem)_minmax(0,31.25rem)] lg:items-start lg:justify-between lg:gap-x-8">
-          {/* Left col: Headline + Period (8px gap) + view memories CTA (24px gap) */}
-          <div className="flex flex-col items-start gap-6">
-            <div className="flex w-full flex-col items-start gap-2">
-              <h2 className="work-project-card__title max-w-[21.25rem] font-primary text-2xl font-normal leading-[1.3] text-ink text-balance">
-                {project.headline}
-              </h2>
-              <p className="work-project-card__period font-secondary text-base font-normal leading-normal uppercase text-landing-bio">
-                {project.period}
+        {/* Row 2: Mobile stacks Headline+Period → Description → memories CTA (right before featured in);
+            lg+ keeps two columns (360px left: Headline+Period + 24px + memories CTA; 500px right: Description). */}
+        <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-[minmax(0,22.5rem)_minmax(0,31.25rem)] lg:grid-rows-[auto_1fr] lg:items-start lg:justify-between lg:gap-x-8 lg:gap-y-6">
+          {/* Headline + Period (8px gap) */}
+          <div className="flex w-full flex-col items-start gap-2 lg:col-start-1 lg:row-start-1">
+            <h2 className="work-project-card__title max-w-[21.25rem] font-primary text-2xl font-normal leading-[1.3] text-ink text-balance">
+              {project.headline}
+            </h2>
+            <p className="work-project-card__period font-secondary text-base font-normal leading-normal uppercase text-landing-bio">
+              {project.period}
+            </p>
+          </div>
+
+          {/* Description paragraphs (2nd on mobile; right col spanning rows 1–2 on lg+) */}
+          <div className="work-project-card__description min-w-0 space-y-4 font-secondary text-base font-normal leading-relaxed text-landing-bio text-pretty lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+            {project.descriptionParagraphs.map((paragraph, index) => (
+              <p key={index}>
+                {typeof paragraph === "string"
+                  ? paragraph
+                  : renderTextSegments(paragraph)}
               </p>
-            </div>
+            ))}
+            {project.descriptionMetricsSegments ? (
+              <p>{renderTextSegments(project.descriptionMetricsSegments)}</p>
+            ) : project.descriptionMetrics ? (
+              <p className="text-ink">{project.descriptionMetrics}</p>
+            ) : null}
+          </div>
+
+          {/* View memories CTA (right before "featured in" on mobile; col 1 row 2 on lg+) */}
+          <div className="flex flex-col items-start gap-6 lg:col-start-1 lg:row-start-2 lg:self-start">
             <button
               type="button"
               onClick={openMemories}
@@ -281,22 +300,6 @@ export function WorkProjectCard({
                   </TextLink>
                 ))}
               </div>
-            ) : null}
-          </div>
-
-          {/* Right col: Description paragraphs */}
-          <div className="work-project-card__description min-w-0 space-y-4 font-secondary text-base font-normal leading-relaxed text-landing-bio text-pretty">
-            {project.descriptionParagraphs.map((paragraph, index) => (
-              <p key={index}>
-                {typeof paragraph === "string"
-                  ? paragraph
-                  : renderTextSegments(paragraph)}
-              </p>
-            ))}
-            {project.descriptionMetricsSegments ? (
-              <p>{renderTextSegments(project.descriptionMetricsSegments)}</p>
-            ) : project.descriptionMetrics ? (
-              <p className="text-ink">{project.descriptionMetrics}</p>
             ) : null}
           </div>
         </div>
