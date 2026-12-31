@@ -3410,21 +3410,13 @@ body:has(dialog[open]) {
   animation: timeline-panel-in 260ms var(--ease-enter) both;
 }
 
-/* Timeline segmented control: smooth liquid-glass capsule + luminous inner pill */
+/* Timeline segmented control: airy frosted-glass capsule matching SiteNav with a soft, natural inner pill */
 .timeline-track--glass {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(
-    180deg,
-    rgb(64 58 58 / 0.055) 0%,
-    rgb(64 58 58 / 0.03) 100%
-  );
-  border: 1px solid rgb(255 255 255 / 0.88);
-  box-shadow:
-    inset 0 1px 2px rgb(64 58 58 / 0.07),
-    inset 0 -1px 1px rgb(255 255 255 / 0.85),
-    0 0 0 1px rgb(64 58 58 / 0.06),
-    0 8px 24px -10px rgb(64 58 58 / 0.14);
+  background-color: rgb(255 255 255 / 0.36);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: var(--shadow-glass);
 }
 
 .timeline-pill--glass {
@@ -3433,18 +3425,11 @@ body:has(dialog[open]) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 0.96);
-  background: linear-gradient(
-    155deg,
-    rgb(255 255 255 / 0.92) 0%,
-    rgb(255 255 255 / 0.72) 55%,
-    rgb(255 255 255 / 0.82) 100%
-  );
+  border: 1px solid rgb(255 255 255 / 0.9);
+  background-color: rgb(255 255 255 / 0.68);
   box-shadow:
-    inset 0 1px 0.5px rgb(255 255 255 / 0.98),
-    inset 0 -1px 2px rgb(64 58 58 / 0.04),
-    0 2px 10px -2px rgb(64 58 58 / 0.14),
-    0 0 0 0.5px rgb(64 58 58 / 0.05);
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 2px 10px -4px rgb(64 58 58 / 0.1);
 }
 
 .timeline-pill--glass::before {
@@ -3456,9 +3441,9 @@ body:has(dialog[open]) {
   pointer-events: none;
   background-image: radial-gradient(
     8rem circle at calc(var(--glass-x) * 1%) calc(var(--glass-y) * 1%),
-    rgb(255 255 255 / 0.55) 0%,
-    rgb(255 255 255 / 0.12) 48%,
-    transparent 76%
+    rgb(255 255 255 / 0.32) 0%,
+    rgb(255 255 255 / 0.08) 50%,
+    transparent 78%
   );
 }
 
