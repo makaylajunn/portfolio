@@ -280,7 +280,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
     period: "June 2022 – November 2025",
     descriptionParagraphs: [
       [
-        { text: "Famously labeled “" },
+        { text: "Iconically labeled “" },
         { text: "The Uber of Foster Care", semibold: true },
         { text: "” by " },
         { text: "The Wall Street Journal", italic: true },
@@ -300,10 +300,10 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       ],
     ],
     descriptionMetrics:
-      "I worked directly with the Founder & President, VP of Platform operations, PMs, engineering, marketing, training, and support teams from discovery through launch. Together as a platform team, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
+      "I worked directly with the Founder & President, VP of Platform Operations, PMs, engineering, marketing, training, and support teams from discovery through launch. Together as a platform team, we sustained 85% CSAT as annual economic impact scaled from $16.6M in 2022 to $47.5M in 2025.",
     descriptionMetricsSegments: [
       {
-        text: "I worked directly with the Founder & President, VP of Platform operations, PMs, engineering, marketing, training, and support teams from discovery through launch. Together as a platform team, we sustained ",
+        text: "I worked directly with the Founder & President, VP of Platform Operations, PMs, engineering, marketing, training, and support teams from discovery through launch. Together as a platform team, we sustained ",
       },
       { text: "85% CSAT", strong: true },
       { text: " as annual economic impact scaled from " },
