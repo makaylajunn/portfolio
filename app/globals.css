@@ -927,10 +927,25 @@ body:has(dialog[open]) {
   --pill-x: 50;
   --pill-y: 50;
   --nav-pill-size: clamp(1.75rem, 9.21cqi, 2.75rem);
+  --nav-pill-bevel-bg: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.52) 0%,
+    rgb(255 255 255 / 0.18) 54%,
+    rgb(255 255 255 / 0.34) 100%
+  );
+  --nav-pill-bevel-shadow:
+    inset 0 1.5px 1px rgb(255 255 255 / 0.96),
+    inset 1px 0 1px rgb(255 255 255 / 0.52),
+    inset 0 -1.5px 2px rgb(64 58 58 / 0.065),
+    inset -1px 0 1.5px rgb(64 58 58 / 0.035),
+    0 1px 2px rgb(64 58 58 / 0.07),
+    0 6px 18px -6px rgb(64 58 58 / 0.14);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border-radius: 9999px;
+  background-image: var(--nav-pill-bevel-bg);
+  box-shadow: var(--nav-pill-bevel-shadow);
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -990,6 +1005,12 @@ body:has(dialog[open]) {
 }
 
 @media (hover: hover) {
+  .nav-pill-scene:hover,
+  .nav-pill-scene:focus-visible,
+  .nav-pill-scene--active {
+    box-shadow: var(--shadow-pill);
+  }
+
   .nav-pill-scene:hover::before,
   .nav-pill-scene--active::before {
     opacity: 1;
@@ -1143,13 +1164,15 @@ body:has(dialog[open]) {
    */
   .nav-pill-scene:not(.nav-pill-scene--active) {
     background-color: rgb(255 255 255 / 0.4) !important;
-    box-shadow: var(--shadow-glass) !important;
+    background-image: var(--nav-pill-bevel-bg) !important;
+    box-shadow: var(--nav-pill-bevel-shadow) !important;
   }
 
   .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible, :focus-within) {
     background-color: rgb(255 255 255 / 0.4) !important;
+    background-image: var(--nav-pill-bevel-bg) !important;
     outline: none;
-    box-shadow: var(--shadow-glass) !important;
+    box-shadow: var(--nav-pill-bevel-shadow) !important;
   }
 
   /* Active: capsule + label + scene mesh (clipped inside pill) */
