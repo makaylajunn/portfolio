@@ -97,10 +97,10 @@ function glassCardPointerHandlers() {
 
 /**
  * Case-study snapshot card — Figma 2691:916 (2x2 grid on md+, 300px media height).
- * Uses the same frosted-glass surface as SiteNav (`border-white/70 bg-white/40
- * backdrop-blur-xl backdrop-saturate-150`) with a lighter drop shadow
- * (`shadow-glass-card`). On hover/focus, published cards catch colorless
- * liquid-glass specular rim highlights and sheen with no color tint.
+ * Uses the exact frosted-glass surface shared by SiteNav and CareerTimeline
+ * (`border-white/70 bg-white/40 shadow-glass backdrop-blur-xl backdrop-saturate-150`).
+ * On hover/focus, published cards catch colorless liquid-glass specular rim
+ * highlights and sheen with no color tint.
  */
 function CaseStudySnapshotCard({
   snapshot,
@@ -147,7 +147,7 @@ function CaseStudySnapshotCard({
   );
 
   const cardBase =
-    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-2xl border border-white/70 bg-white/40 p-4 text-left shadow-glass-card backdrop-blur-xl backdrop-saturate-150";
+    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-2xl border border-white/70 bg-white/40 p-4 text-left shadow-glass backdrop-blur-xl backdrop-saturate-150";
 
   if (snapshot.href) {
     return (
