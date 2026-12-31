@@ -19,7 +19,7 @@ export function BeforeAfter({
 
   return (
     <div
-      className={`relative isolate overflow-hidden rounded-image bg-[#e6e3de] select-none ${ratioClass(after.ratio)}`}
+      className={`relative isolate overflow-hidden rounded-card bg-[#e6e3de] select-none ${ratioClass(after.ratio)}`}
     >
       <ImageSlot image={after} tone="from-[#dfe8d6] to-[#c5d6b8]" side="right" />
 

@@ -46,7 +46,7 @@ export function ImpactMetrics({ stats }: { stats: ImpactStat[] }) {
               sizes={CONTAINER_IMAGE_SIZES}
               className="object-cover"
             />
-            <div className="relative z-10 mt-auto max-w-xl rounded-card border border-white/70 bg-oatmeal/92 p-5 shadow-card backdrop-blur-md">
+            <div className="relative z-10 mt-auto max-w-xl rounded-image border border-white/70 bg-oatmeal/92 p-5 shadow-card backdrop-blur-md">
               <p className="font-primary text-xl font-medium leading-snug text-statistic md:text-2xl">
                 {activeStat.detailTitle}
               </p>
@@ -104,7 +104,7 @@ export function ImpactMetrics({ stats }: { stats: ImpactStat[] }) {
                 {activeStat.detailHighlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="rounded-card border border-white/60 bg-oatmeal/85 px-4 py-3 font-secondary text-sm leading-snug text-ink"
+                    className="rounded-image border border-white/60 bg-oatmeal/85 px-4 py-3 font-secondary text-sm leading-snug text-ink"
                   >
                     {highlight}
                   </li>

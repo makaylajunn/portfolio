@@ -107,8 +107,8 @@
 
   /* Radius scale */
   --radius-control: 0.75rem; /* 12px small controls */
-  --radius-image: 0.625rem; /* 10px media inside cards */
-  --radius-card: 0.625rem; /* 10px rectangular cards and framed images */
+  --radius-image: 0.875rem; /* 14px nested media inside padded cards */
+  --radius-card: 1.25rem; /* 20px soft rectangular cards and standalone media */
   --radius-panel: 2.5rem; /* 40px large panels */
 
   /* Motion */
