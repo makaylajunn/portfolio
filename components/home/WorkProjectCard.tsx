@@ -309,7 +309,7 @@ export function WorkProjectCard({
               {...ctaPointer}
               aria-haspopup="dialog"
               aria-expanded={memoriesOpen}
-              className={`work-project-card__memories memories-cta-scene inline-flex h-10 w-fit cursor-pointer items-center justify-center rounded-lg border px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11 ${
+              className={`work-project-card__memories memories-cta-scene inline-flex h-10 w-fit cursor-pointer items-center justify-center rounded-full border px-4 py-2 font-secondary text-base font-medium leading-normal text-ink backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11 ${
                 memoriesOpen
                   ? "memories-cta-scene--active border-white/40 bg-transparent shadow-pill"
                   : "border-white/70 bg-white/40 shadow-glass hover:border-white/50 hover:shadow-pill active:border-white/40 active:shadow-pill focus-visible:border-white/50 focus-visible:shadow-pill"
