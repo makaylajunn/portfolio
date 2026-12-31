@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { CareerTimeline } from "@/components/home/CareerTimeline";
-import { LandingWorkDivider } from "@/components/home/LandingWorkDivider";
 import { TimelineMilestoneDetail } from "@/components/home/TimelineMilestoneDetail";
 import { WorkProjectCard } from "@/components/home/WorkProjectCard";
 import { CursorIcon } from "@/components/icons/UiIcons";
@@ -33,7 +32,7 @@ export function LandingWorkSection() {
       className="home-work-snap bg-oatmeal px-6 md:px-10"
     >
       <div className="home-work-handoff mx-auto w-full max-w-layout-landing pt-14 pb-48 md:pt-8">
-        <LandingWorkDivider />
+        {/* Shelved: <LandingWorkDivider /> (components/home/LandingWorkDivider.tsx) — re-import & render here to restore the desktop hand-drawn divider and doodle pen. */}
         <div className="home-work-label reveal flex min-h-11 items-center">
           <p className="inline-flex items-center gap-2 font-mono text-base font-normal leading-none uppercase text-landing-bio">
             <span
