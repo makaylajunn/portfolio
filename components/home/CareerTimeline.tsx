@@ -166,16 +166,16 @@ export function CareerTimeline({
 
   return (
     <div className="career-timeline" aria-label="Career milestones timeline">
-      {/* Desktop (md+): frosted-glass rounded pill bar matching SiteNav */}
+      {/* Desktop (md+): exact SiteNav height (h-14) and frosted-glass styling */}
       <div className="hidden md:block">
-        <div className="rounded-full border border-white/70 bg-white/40 p-1.5 shadow-glass backdrop-blur-xl backdrop-saturate-150">
+        <div className="flex h-14 items-center rounded-full border border-white/70 bg-white/40 px-1.5 shadow-glass backdrop-blur-xl backdrop-saturate-150">
           <div
             ref={trackRef}
             role="tablist"
             aria-label="Career timeline"
             className="relative flex w-full items-center justify-between"
           >
-            {/* Sliding frosted-glass active pill */}
+            {/* Sliding active pill matching prod standalone NavPill styling */}
             <span
               aria-hidden
               style={{
@@ -183,8 +183,10 @@ export function CareerTimeline({
                 width: `${indicator.width}px`,
                 opacity: indicator.ready ? 1 : 0,
               }}
-              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-full border border-white/80 bg-white/60 shadow-glass backdrop-blur-xl backdrop-saturate-150 transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none"
-            />
+              className="pointer-events-none absolute top-0 bottom-0 left-0 transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none"
+            >
+              <span className="timeline-pill--glass block size-full rounded-full backdrop-blur-xl backdrop-saturate-150" />
+            </span>
 
             {TIMELINE_SEGMENTS.map((segment, index) => {
               const isSelected = segment.id === selectedSegment.id;
@@ -202,8 +204,10 @@ export function CareerTimeline({
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => onSelect(segment.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`group relative z-1 inline-flex h-11 cursor-pointer items-center justify-center gap-3 rounded-full px-5 font-primary text-lg font-medium leading-none whitespace-nowrap text-ink transition-[background-color,color] duration-200 lg:gap-4 lg:px-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
-                    isSelected ? "" : "hover:bg-white/35"
+                  className={`group relative z-1 inline-flex h-10 cursor-pointer items-center justify-center gap-3 rounded-full px-5 font-primary text-base font-medium leading-none whitespace-nowrap transition-[background-color,color] duration-200 lg:gap-4 lg:px-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+                    isSelected
+                      ? "text-ink"
+                      : "text-landing-bio hover:bg-white/35 hover:text-ink"
                   }`}
                 >
                   <StatusDot active={isSelected} />
@@ -215,7 +219,7 @@ export function CareerTimeline({
         </div>
       </div>
 
-      {/* Mobile (<md): frosted-glass rounded-pill dropdown matching SiteNav (default: 2022) */}
+      {/* Mobile (<md): exact SiteNav height (h-14) and frosted-glass dropdown */}
       <div ref={dropdownRef} className="relative md:hidden">
         <button
           ref={triggerRef}
@@ -226,7 +230,7 @@ export function CareerTimeline({
           aria-controls="mobile-timeline-listbox"
           className="flex h-14 w-full cursor-pointer items-center justify-between rounded-full border border-white/70 bg-white/40 px-5 shadow-glass backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-200 hover:bg-white/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
         >
-          <span className="inline-flex items-center gap-3.5 font-primary text-lg font-medium leading-none text-ink">
+          <span className="inline-flex items-center gap-3.5 font-primary text-base font-medium leading-none text-ink">
             <StatusDot active />
             <span>{selectedSegment.label}</span>
           </span>
@@ -242,7 +246,7 @@ export function CareerTimeline({
             id="mobile-timeline-listbox"
             role="listbox"
             aria-label="Career timeline"
-            className="mt-2 flex flex-col gap-1 rounded-card border border-white/70 bg-white/55 p-2 shadow-glass backdrop-blur-xl backdrop-saturate-150"
+            className="mt-2 flex flex-col gap-1 rounded-card border border-white/70 bg-white/40 p-2 shadow-glass backdrop-blur-xl backdrop-saturate-150"
           >
             {TIMELINE_SEGMENTS.map((segment) => {
               const isSelected = segment.id === selectedSegment.id;
@@ -257,14 +261,16 @@ export function CareerTimeline({
                       setDropdownOpen(false);
                       triggerRef.current?.focus();
                     }}
-                    className={`group flex min-h-11 w-full cursor-pointer items-center gap-3.5 rounded-full px-4 py-2.5 text-left font-primary text-lg font-medium leading-none text-ink transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+                    className={`group flex min-h-11 w-full cursor-pointer items-center gap-3.5 rounded-full px-4 py-2.5 text-left font-primary text-base font-medium leading-none text-ink transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
                       isSelected
-                        ? "border border-white/80 bg-white/65 shadow-glass backdrop-blur-md"
+                        ? "timeline-pill--glass backdrop-blur-xl backdrop-saturate-150"
                         : "border border-transparent hover:border-white/50 hover:bg-white/40"
                     }`}
                   >
-                    <StatusDot active={isSelected} />
-                    <span>{segment.label}</span>
+                    <span className="relative z-1 inline-flex items-center gap-3.5">
+                      <StatusDot active={isSelected} />
+                      <span>{segment.label}</span>
+                    </span>
                   </button>
                 </li>
               );
