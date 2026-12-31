@@ -12,14 +12,14 @@ import type { ImageSpec } from "@/lib/case-studies/types";
  */
 export const ABOUT_HERO = {
   eyebrow: "About me",
-  titleStart: "I love creating experiences that make a person feel",
-  titleEm: "seen and understood.",
+  titleStart: "I love creating experiences that",
+  titleEm: "just make sense.",
   creativeBlurb:
-    "Whether I'm designing a product, drawing, painting, singing, or writing, I invest emotionally in the work and keep the person receiving it at the forefront, so it resonates. I create emotionally resonant spaces that bring clarity, warmth, and structure to products and people, something I also model when mentoring other designers.",
+    "Whether it's a feature I design, a song I lead, people I mentor, an event I coordinate, or teaching my 3yo how to read, I'm always thinking about what the end-user will receive from the experiences I create.",
   storyBlurb:
-    "I pivoted into design from science, and my M.A. in Psychology still shapes how I work. Together, they taught me to think in systems, solve complex problems analytically, and understand the person before the screen. When I focus on someone's psychological and UX experience, trust in the product follows, and that trust drives business outcomes and economic impact. At CarePortal, designing for families in crisis and the neighbors who help them, that focus nearly doubled completed responses.",
+    "My time working in labs taught me how to think in systems and solve complex problems analytically. With an M.A. in Psychology, the way I design bridges system thinking, analytical rigor, and human behavior to craft personalized experiences that make users feel seen and understood.",
   beliefBlurb:
-    "I believe that when we lead with empathy, that personal connection turns everyday usability into deep trust, loyalty, and business growth.",
+    "However, the core of my designer philosophy isn't rooted in my background, it's actually rooted in empathy. I believe the more we lead with empathy, the more that personal connection turns everyday usability into deep trust, loyalty, and business growth.",
   photo: {
     src: "/images/about/portrait.jpg",
     alt: "Portrait of Makayla Jun smiling outdoors in a light blazer",
