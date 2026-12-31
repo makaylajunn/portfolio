@@ -8,6 +8,16 @@
   /* Design tokens: oatmeal canvas, warm ink, deep slate accents */
   --background: #faf9f7; /* Oatmeal */
   --foreground: #403a3a;
+  /* Sculpted frosted glass bevel + rim shared by NavPill and memories CTA */
+  --nav-pill-bevel-shadow:
+    inset 0 1.5px 0.5px rgb(255 255 255 / 0.96),
+    inset 1px 0 0.5px rgb(255 255 255 / 0.72),
+    inset 0 -1.5px 1px rgb(255 255 255 / 0.72),
+    inset -1px 0 1px rgb(255 255 255 / 0.55),
+    inset 0 -3px 8px rgb(64 58 58 / 0.04),
+    0 0 0 1px rgb(64 58 58 / 0.07),
+    0 8px 32px -8px rgb(64 58 58 / 0.16),
+    0 2px 6px -2px rgb(64 58 58 / 0.06);
 }
 
 @theme inline {
@@ -944,15 +954,6 @@ body:has(dialog[open]) {
   --pill-x: 50;
   --pill-y: 50;
   --nav-pill-size: clamp(1.75rem, 9.21cqi, 2.75rem);
-  --nav-pill-bevel-shadow:
-    inset 0 1.5px 0.5px rgb(255 255 255 / 0.96),
-    inset 1px 0 0.5px rgb(255 255 255 / 0.72),
-    inset 0 -1.5px 1px rgb(255 255 255 / 0.72),
-    inset -1px 0 1px rgb(255 255 255 / 0.55),
-    inset 0 -3px 8px rgb(64 58 58 / 0.04),
-    0 0 0 1px rgb(64 58 58 / 0.07),
-    0 8px 32px -8px rgb(64 58 58 / 0.16),
-    0 2px 6px -2px rgb(64 58 58 / 0.06);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1280,7 +1281,7 @@ body:has(dialog[open]) {
     radial-gradient(at 88% 38%, #d8a8f0 0px, transparent 42%);
 }
 
-/* ---------- CarePortal memories CTA: liquid-glass pill button with CarePortal hover & selected mesh ---------- */
+/* ---------- CarePortal memories CTA: prod NavPill liquid-glass bevel with CarePortal hover & selected mesh ---------- */
 
 .memories-cta-scene {
   --cta-x: 50;
@@ -1289,6 +1290,7 @@ body:has(dialog[open]) {
   isolation: isolate;
   overflow: hidden;
   border-radius: 9999px;
+  box-shadow: var(--nav-pill-bevel-shadow);
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -1350,6 +1352,10 @@ body:has(dialog[open]) {
   background-size: 120px 120px;
 }
 
+.memories-cta-scene--active {
+  box-shadow: var(--shadow-pill);
+}
+
 .memories-cta-scene--active::before {
   opacity: 1;
   transform: scale(1);
@@ -1360,6 +1366,12 @@ body:has(dialog[open]) {
 }
 
 @media (hover: hover) {
+  .memories-cta-scene:hover,
+  .memories-cta-scene:focus-visible,
+  .memories-cta-scene:active {
+    box-shadow: var(--shadow-pill);
+  }
+
   .memories-cta-scene:hover::before,
   .memories-cta-scene:focus-visible::before,
   .memories-cta-scene:active::before {
@@ -1375,6 +1387,10 @@ body:has(dialog[open]) {
 }
 
 @media (hover: none) {
+  .memories-cta-scene:active {
+    box-shadow: var(--shadow-pill);
+  }
+
   .memories-cta-scene:active::before {
     opacity: 1;
     transform: scale(1);
