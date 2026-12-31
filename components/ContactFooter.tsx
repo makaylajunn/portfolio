@@ -219,7 +219,10 @@ function ContactFooterHeadline({ variant }: { variant: "home" | "about" }) {
   }, []);
 
   useEffect(() => {
-    if (consumeSectionEnter("contact")) playFadeIn();
+    if (consumeSectionEnter("contact")) {
+      const id = requestAnimationFrame(() => playFadeIn());
+      return () => cancelAnimationFrame(id);
+    }
   }, [playFadeIn]);
 
   useEffect(() => {

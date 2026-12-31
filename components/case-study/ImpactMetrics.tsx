@@ -34,7 +34,7 @@ export function ImpactMetrics({ stats }: { stats: ImpactStat[] }) {
       <div
         role="region"
         aria-live="polite"
-        aria-label={activeStat.detailTitle}
+        aria-label={`Metric breakdown: ${activeStat.detailTitle}`}
         className="relative flex min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-card bg-placeholder p-6 sm:min-h-[340px] sm:p-8 md:min-h-[450px] md:p-10"
       >
         {activeStat.media?.src ? (

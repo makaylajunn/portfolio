@@ -5,6 +5,8 @@ type SectionLabelProps = {
   icon: ReactNode;
   children: ReactNode;
   className?: string;
+  as?: "p" | "h2" | "h3";
+  id?: string;
 };
 
 /** Mono eyebrow with pixel icon (Work, Fun, About). Icon and label share one vertical center. */
@@ -12,9 +14,12 @@ export function SectionLabel({
   icon,
   children,
   className = "",
+  as: Component = "p",
+  id,
 }: SectionLabelProps) {
   return (
-    <p
+    <Component
+      id={id}
       className={`${MONO_LABEL} inline-flex items-center gap-2 leading-none ${className}`.trim()}
     >
       <span
@@ -24,6 +29,6 @@ export function SectionLabel({
         {icon}
       </span>
       <span className="inline-flex items-center">{children}</span>
-    </p>
+    </Component>
   );
 }

@@ -971,12 +971,13 @@ export function AboutStorybook() {
     >
       {/* Left-aligned section header matching "ABOUT ME" */}
       <div>
-        <SectionLabel icon={<ReadIcon />}>
+        <SectionLabel
+          icon={<ReadIcon />}
+          as="h2"
+          id="storybook-heading"
+        >
           {ABOUT_STORYBOOK.sectionTitle}
         </SectionLabel>
-        <h2 id="storybook-heading" className="sr-only">
-          {ABOUT_STORYBOOK.sectionTitle}
-        </h2>
       </div>
 
       {/* ================= DESKTOP: TWO-PAGE PHYSICAL BOOK ================= */}
