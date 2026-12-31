@@ -187,7 +187,7 @@ function renderTextSegments(segments: readonly TextSegment[]) {
           href={seg.href}
           target="_blank"
           rel="noreferrer"
-          className={`underline decoration-from-font [text-underline-position:from-font] transition-colors duration-200 hover:text-ink active:text-slate-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${emphasisClass}`.trim()}
+          className={`underline decoration-from-font [text-underline-position:from-font] transition-colors duration-200 hover:text-link active:text-slate-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${emphasisClass}`.trim()}
         >
           {seg.text}
           <span className="sr-only"> (opens in a new tab)</span>
@@ -265,7 +265,7 @@ export function WorkProjectCard({
               {project.company}
             </p>
             {project.companySubtitle ? (
-              <p className="font-secondary text-xs font-normal leading-snug text-landing-bio">
+              <p className="font-secondary text-xs font-normal leading-snug text-ink">
                 {project.companySubtitle}
               </p>
             ) : null}
@@ -280,13 +280,13 @@ export function WorkProjectCard({
             <h2 className="work-project-card__title max-w-[21.25rem] font-primary text-2xl font-normal leading-[1.3] text-ink text-balance">
               {project.headline}
             </h2>
-            <p className="work-project-card__period font-secondary text-base font-normal leading-normal uppercase text-landing-bio">
+            <p className="work-project-card__period font-secondary text-lg font-normal leading-normal uppercase text-landing-bio">
               {project.period}
             </p>
           </div>
 
           {/* Description paragraphs (2nd on mobile; right col spanning rows 1–2 on lg+) */}
-          <div className="work-project-card__description min-w-0 space-y-4 font-secondary text-base font-normal leading-relaxed text-landing-bio text-pretty lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <div className="work-project-card__description min-w-0 space-y-4 font-secondary text-base font-normal leading-relaxed text-ink text-pretty lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             {project.descriptionParagraphs.map((paragraph, index) => (
               <p key={index}>
                 {typeof paragraph === "string"
@@ -340,7 +340,7 @@ export function WorkProjectCard({
       {/* Featured In — Figma 2760:648 (clickable monochrome press logos) */}
       {project.featuredIn && project.featuredIn.length > 0 ? (
         <div className="mt-14 flex w-full flex-col items-center justify-center gap-7 md:mt-20 md:gap-9 lg:mt-[6.5rem]">
-          <p className="font-secondary text-base font-normal leading-normal uppercase text-landing-bio">
+          <p className="font-secondary text-lg font-normal leading-normal uppercase text-landing-bio">
             featured in
           </p>
           <div className="flex w-full flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-16 lg:gap-x-[6.25rem]">
