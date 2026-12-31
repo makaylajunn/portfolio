@@ -944,15 +944,24 @@ body:has(dialog[open]) {
   --pill-x: 50;
   --pill-y: 50;
   --nav-pill-size: clamp(1.75rem, 9.21cqi, 2.75rem);
+  --nav-pill-bevel-shadow:
+    inset 0 1.5px 0.5px rgb(255 255 255 / 0.96),
+    inset 1px 0 0.5px rgb(255 255 255 / 0.72),
+    inset 0 -1.5px 1px rgb(255 255 255 / 0.72),
+    inset -1px 0 1px rgb(255 255 255 / 0.55),
+    inset 0 -3px 8px rgb(64 58 58 / 0.04),
+    0 0 0 1px rgb(64 58 58 / 0.07),
+    0 8px 32px -8px rgb(64 58 58 / 0.16),
+    0 2px 6px -2px rgb(64 58 58 / 0.06);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border-radius: 9999px;
+  box-shadow: var(--nav-pill-bevel-shadow);
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
   touch-action: manipulation;
   -webkit-touch-callout: none;
-  contain: paint;
 }
 
 .nav-pill-scene::before {
@@ -1008,6 +1017,12 @@ body:has(dialog[open]) {
 }
 
 @media (hover: hover) {
+  .nav-pill-scene:hover,
+  .nav-pill-scene:focus-visible,
+  .nav-pill-scene--active {
+    box-shadow: var(--shadow-pill);
+  }
+
   .nav-pill-scene:hover::before,
   .nav-pill-scene--active::before {
     opacity: 1;
@@ -1066,8 +1081,6 @@ body:has(dialog[open]) {
     flex-shrink: 0;
     font-size: 0.8125rem;
     contain: none;
-    clip-path: inset(0 round 9999px);
-    -webkit-clip-path: inset(0 round 9999px);
     transition:
       padding 0.34s var(--ease-enter),
       border-color 0.28s ease,
@@ -1158,18 +1171,18 @@ body:has(dialog[open]) {
   }
 
   /*
-   * Inactive circles: one stable fill. iOS can keep :active/:focus on the
+   * Inactive circles: match ContactFooter frosted glass CTAs. iOS can keep :active/:focus on the
    * previous pill after a tap — do not brighten on :active or ghost squares linger.
    */
   .nav-pill-scene:not(.nav-pill-scene--active) {
-    background-color: rgb(255 255 255 / 0.5) !important;
-    box-shadow: none !important;
+    background-color: rgb(255 255 255 / 0.4) !important;
+    box-shadow: var(--nav-pill-bevel-shadow) !important;
   }
 
   .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible, :focus-within) {
-    background-color: rgb(255 255 255 / 0.5) !important;
+    background-color: rgb(255 255 255 / 0.4) !important;
     outline: none;
-    box-shadow: none !important;
+    box-shadow: var(--nav-pill-bevel-shadow) !important;
   }
 
   /* Active: capsule + label + scene mesh (clipped inside pill) */
