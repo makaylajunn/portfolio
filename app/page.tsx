@@ -3,7 +3,12 @@
 import Image from "next/image";
 import { ContactFooter } from "@/components/ContactFooter";
 import { PETALTIMER } from "@/lib/fun/petaltimer";
-import { CONTAINER, CONTAINER_IMAGE_SIZES } from "@/components/case-study/shared";
+import {
+  CONTAINER,
+  CONTAINER_IMAGE_SIZES,
+  MONO_LABEL,
+} from "@/components/case-study/shared";
+import { SectionLabel } from "@/components/SectionLabel";
 import { LandingHero } from "@/components/home/LandingHero";
 import { LandingWorkSection } from "@/components/home/LandingWorkSection";
 import { usePageEnterReplay } from "@/lib/pageEnterReplay";
@@ -15,7 +20,6 @@ import {
   useRef,
   useState,
   type PointerEvent,
-  type ReactNode,
 } from "react";
 
 function setPillPointerOnTile(
@@ -76,9 +80,6 @@ function FunMascotCover({
    12 columns · 24px gutters · 1000px max rail · 8px baseline.
    Every spacing value below is a multiple of 8. Press "G" to see the grid.
    ========================================================================== */
-
-const MONO_LABEL =
-  "font-mono text-label uppercase text-ink-muted";
 
 /* ==========================================================================
    CONTENT  (placeholders are marked TODO)
@@ -243,21 +244,6 @@ function ImageSlot({
         {label}
       </span>
     </div>
-  );
-}
-
-function SectionLabel({
-  icon,
-  children,
-}: {
-  icon: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <p className={`${MONO_LABEL} flex items-center gap-2`}>
-      {icon}
-      {children}
-    </p>
   );
 }
 
@@ -517,7 +503,7 @@ function SideQuests() {
   return (
     <section id="play" className="px-6 pb-48 md:px-10">
       <div className="mx-auto w-full max-w-layout-landing">
-        <SectionLabel icon={<FrogIcon className="size-icon-md md:size-icon-section touch:size-icon-md" />}>
+        <SectionLabel icon={<FrogIcon />}>
           Fun
         </SectionLabel>
 
