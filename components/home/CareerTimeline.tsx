@@ -190,14 +190,14 @@ export function CareerTimeline({
     <div className="career-timeline" aria-label="Career milestones timeline">
       {/* Desktop (md+): frosted-glass rounded pill bar matching SiteNav */}
       <div className="hidden md:block">
-        <div className="rounded-full border border-white/70 bg-white/40 p-1.5 shadow-glass backdrop-blur-xl backdrop-saturate-150">
+        <div className="rounded-full border border-white/70 bg-white/40 p-1 shadow-glass backdrop-blur-xl backdrop-saturate-150">
           <div
             ref={trackRef}
             role="tablist"
             aria-label="Career timeline"
             className="relative flex w-full items-center justify-between"
           >
-            {/* Sliding liquid-glass active pill matching Contact section CTAs */}
+            {/* Sliding smooth frosted-glass active pill */}
             <span
               aria-hidden
               style={{
@@ -209,7 +209,7 @@ export function CareerTimeline({
             >
               <span
                 ref={indicatorGlassRef}
-                className="contact-cta--glass contact-cta--glass-active block size-full rounded-full border border-white/70 bg-white/40 shadow-glass backdrop-blur-xl backdrop-saturate-150"
+                className="timeline-pill--glass block size-full rounded-full border backdrop-blur-xl backdrop-saturate-150"
               />
             </span>
 
@@ -254,7 +254,7 @@ export function CareerTimeline({
                   onPointerLeave={
                     isSelected ? resetIndicatorGlassPointer : undefined
                   }
-                  className={`group relative z-1 inline-flex h-11 cursor-pointer items-center justify-center gap-3 rounded-full px-5 font-primary text-base font-medium leading-none whitespace-nowrap transition-[background-color,color] duration-200 lg:gap-4 lg:px-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+                  className={`group relative z-1 inline-flex h-9 cursor-pointer items-center justify-center gap-3 rounded-full px-5 font-primary text-base font-medium leading-none whitespace-nowrap transition-[background-color,color] duration-200 lg:gap-4 lg:px-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
                     isSelected
                       ? "text-ink"
                       : "text-landing-bio hover:bg-white/35 hover:text-ink"
@@ -278,7 +278,7 @@ export function CareerTimeline({
           aria-expanded={dropdownOpen}
           aria-haspopup="listbox"
           aria-controls="mobile-timeline-listbox"
-          className="contact-cta--glass flex h-14 w-full cursor-pointer items-center justify-between rounded-full border border-white/70 bg-white/40 px-5 shadow-glass backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
+          className="timeline-pill--glass flex h-12 w-full cursor-pointer items-center justify-between rounded-full border px-5 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
         >
           <span className="relative z-1 inline-flex items-center gap-3.5 font-primary text-base font-medium leading-none text-ink">
             <StatusDot active />
@@ -311,9 +311,9 @@ export function CareerTimeline({
                       setDropdownOpen(false);
                       triggerRef.current?.focus();
                     }}
-                    className={`group flex min-h-11 w-full cursor-pointer items-center gap-3.5 rounded-full px-4 py-2.5 text-left font-primary text-base font-medium leading-none text-ink transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+                    className={`group flex min-h-11 w-full cursor-pointer items-center gap-3.5 rounded-full px-4 py-2 text-left font-primary text-base font-medium leading-none text-ink transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
                       isSelected
-                        ? "contact-cta--glass contact-cta--glass-active border border-white/70 bg-white/40 shadow-glass backdrop-blur-xl backdrop-saturate-150"
+                        ? "timeline-pill--glass border backdrop-blur-xl backdrop-saturate-150"
                         : "border border-transparent hover:border-white/50 hover:bg-white/40"
                     }`}
                   >
