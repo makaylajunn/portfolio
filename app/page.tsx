@@ -3,7 +3,12 @@
 import Image from "next/image";
 import { ContactFooter } from "@/components/ContactFooter";
 import { PETALTIMER } from "@/lib/fun/petaltimer";
-import { CONTAINER, CONTAINER_IMAGE_SIZES } from "@/components/case-study/shared";
+import {
+  CONTAINER,
+  CONTAINER_IMAGE_SIZES,
+  MONO_LABEL,
+} from "@/components/case-study/shared";
+import { SectionLabel } from "@/components/SectionLabel";
 import { LandingHero } from "@/components/home/LandingHero";
 import { LandingWorkSection } from "@/components/home/LandingWorkSection";
 import { usePageEnterReplay } from "@/lib/pageEnterReplay";
@@ -15,7 +20,6 @@ import {
   useRef,
   useState,
   type PointerEvent,
-  type ReactNode,
 } from "react";
 
 function setPillPointerOnTile(
@@ -76,9 +80,6 @@ function FunMascotCover({
    12 columns · 24px gutters · 1000px max rail · 8px baseline.
    Every spacing value below is a multiple of 8. Press "G" to see the grid.
    ========================================================================== */
-
-const MONO_LABEL =
-  "font-mono text-label uppercase text-ink-muted";
 
 /* ==========================================================================
    CONTENT  (placeholders are marked TODO)
@@ -246,21 +247,6 @@ function ImageSlot({
   );
 }
 
-function SectionLabel({
-  icon,
-  children,
-}: {
-  icon: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <p className={`${MONO_LABEL} flex items-center gap-2`}>
-      {icon}
-      {children}
-    </p>
-  );
-}
-
 /* ==========================================================================
    GRID OVERLAY  (press G)
    ========================================================================== */
@@ -359,7 +345,7 @@ function FunTile({
       </span>
 
       <div className="absolute inset-x-4 bottom-4 z-10 translate-y-4 opacity-0 transition-[opacity,translate] duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 touch:translate-y-0 touch:opacity-100">
-        <div className="rounded-2xl border border-white/70 bg-white/65 p-4 backdrop-blur-xl backdrop-saturate-150">
+        <div className="rounded-card border border-white/70 bg-white/65 p-4 backdrop-blur-xl backdrop-saturate-150">
           <p className="font-primary text-lg leading-6 font-semibold">
             {project.title}
           </p>
@@ -517,7 +503,7 @@ function SideQuests() {
   return (
     <section id="play" className="px-6 pb-48 md:px-10">
       <div className="mx-auto w-full max-w-layout-landing">
-        <SectionLabel icon={<FrogIcon className="size-icon-md md:size-icon-section touch:size-icon-md" />}>
+        <SectionLabel icon={<FrogIcon />}>
           Fun
         </SectionLabel>
 

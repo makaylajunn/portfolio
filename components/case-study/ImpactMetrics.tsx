@@ -35,7 +35,7 @@ export function ImpactMetrics({ stats }: { stats: ImpactStat[] }) {
         role="region"
         aria-live="polite"
         aria-label={activeStat.detailTitle}
-        className="relative flex min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-[0.625rem] bg-placeholder p-6 sm:min-h-[340px] sm:p-8 md:min-h-[450px] md:p-10"
+        className="relative flex min-h-[260px] w-full flex-col justify-between overflow-hidden rounded-card bg-placeholder p-6 sm:min-h-[340px] sm:p-8 md:min-h-[450px] md:p-10"
       >
         {activeStat.media?.src ? (
           <>
@@ -46,7 +46,7 @@ export function ImpactMetrics({ stats }: { stats: ImpactStat[] }) {
               sizes={CONTAINER_IMAGE_SIZES}
               className="object-cover"
             />
-            <div className="relative z-10 mt-auto max-w-xl rounded-[0.625rem] border border-white/70 bg-oatmeal/92 p-5 shadow-card backdrop-blur-md">
+            <div className="relative z-10 mt-auto max-w-xl rounded-card border border-white/70 bg-oatmeal/92 p-5 shadow-card backdrop-blur-md">
               <p className="font-primary text-xl font-medium leading-snug text-statistic md:text-2xl">
                 {activeStat.detailTitle}
               </p>
@@ -104,7 +104,7 @@ export function ImpactMetrics({ stats }: { stats: ImpactStat[] }) {
                 {activeStat.detailHighlights.map((highlight) => (
                   <li
                     key={highlight}
-                    className="rounded-[0.625rem] border border-white/60 bg-oatmeal/85 px-4 py-3 font-secondary text-sm leading-snug text-ink"
+                    className="rounded-card border border-white/60 bg-oatmeal/85 px-4 py-3 font-secondary text-sm leading-snug text-ink"
                   >
                     {highlight}
                   </li>
@@ -125,7 +125,7 @@ export function ImpactMetrics({ stats }: { stats: ImpactStat[] }) {
               type="button"
               onClick={() => setSelectedId(stat.id)}
               aria-pressed={isSelected}
-              className={`group flex min-w-0 cursor-pointer flex-col items-start gap-1 rounded-[0.625rem] bg-oatmeal p-4 text-left transition-[border-color,outline-color,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
+              className={`group flex min-w-0 cursor-pointer flex-col items-start gap-1 rounded-card bg-oatmeal p-4 text-left transition-[border-color,outline-color,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep ${
                 isSelected
                   ? "border border-transparent outline-1 outline-landing-bio bg-white/60"
                   : "border border-divider hover:border-landing-bio/70 hover:bg-white/40"

@@ -44,7 +44,7 @@ export function TimelineMilestoneDetail({
             </p>
           </div>
 
-          <div className="w-full rounded-2xl border border-ink/10 bg-sand/70 p-5">
+          <div className="w-full rounded-card border border-ink/10 bg-sand/70 p-5">
             <p className="font-mono text-label uppercase text-ink-muted">
               {milestone.bridgeLabel}
             </p>

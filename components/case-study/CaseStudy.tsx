@@ -64,7 +64,7 @@ function CaseStudyMedia({
   priority?: boolean;
 }) {
   return (
-    <div className="relative h-[240px] w-full overflow-hidden rounded-[0.625rem] bg-placeholder sm:h-[340px] md:h-[450px]">
+    <div className="relative h-[240px] w-full overflow-hidden rounded-card bg-placeholder sm:h-[340px] md:h-[450px]">
       {image.src ? (
         <Image
           src={image.src}
@@ -350,7 +350,7 @@ export function CaseStudy({
                       {content.context.scope.groups.map((group) => (
                         <div
                           key={group.title}
-                          className="flex flex-col gap-4 rounded-[0.625rem] border border-divider p-4"
+                          className="flex flex-col gap-4 rounded-card border border-divider p-4"
                         >
                           <h3 className="font-secondary text-base font-medium leading-snug text-ink">
                             {group.title}{" "}
@@ -433,7 +433,7 @@ export function CaseStudy({
                 ))}
 
                 {content.solution.foundationNote ? (
-                  <aside className="rounded-[0.625rem] border border-divider bg-white/50 p-5">
+                  <aside className="rounded-card border border-divider bg-white/50 p-5">
                     <p className="font-secondary text-base leading-relaxed text-ink text-pretty">
                       <strong className="font-bold">
                         {content.solution.foundationNote.label}:
@@ -496,7 +496,7 @@ export function CaseStudy({
                   {content.retro.takeaways.map((item) => (
                     <li
                       key={item.title}
-                      className="rounded-[0.625rem] border border-divider bg-white/40 p-5"
+                      className="rounded-card border border-divider bg-white/40 p-5"
                     >
                       <strong className="font-bold text-ink">
                         {item.title}
@@ -526,7 +526,7 @@ export function CaseStudy({
                       {content.retro.quotes.map((quote) => (
                         <figure
                           key={quote.text}
-                          className="flex flex-col justify-between gap-4 rounded-[0.625rem] border border-divider bg-white/50 p-5"
+                          className="flex flex-col justify-between gap-4 rounded-card border border-divider bg-white/50 p-5"
                         >
                           <blockquote className="font-primary text-base italic leading-relaxed text-ink text-pretty">
                             “{quote.text}”

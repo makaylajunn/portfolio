@@ -54,8 +54,8 @@ function Hero() {
               priority
             />
           </div>
-          <div className="absolute bottom-0 -left-3 w-[52%] -rotate-3 rounded-image bg-white p-1.5 shadow-card-hover sm:-left-2 sm:p-2 md:-left-3 md:w-[54%] lg:-left-6">
-            <div className="relative aspect-square overflow-hidden rounded-control bg-[#e6e3de]">
+          <div className="absolute bottom-0 -left-3 w-[52%] -rotate-3 rounded-card bg-white p-1.5 shadow-card-hover sm:-left-2 sm:p-2 md:-left-3 md:w-[54%] lg:-left-6">
+            <div className="relative aspect-square overflow-hidden rounded-md bg-[#e6e3de]">
               <ImageSlot
                 image={ABOUT_HERO.photoSecondary}
                 tone="from-[#dfe8d6] to-[#c5d6b8]"

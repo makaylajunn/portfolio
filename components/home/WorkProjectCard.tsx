@@ -114,7 +114,7 @@ function CaseStudySnapshotCard({
 
   const inner = (
     <>
-      <div className="work-project-card__media relative z-1 aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder md:aspect-auto md:h-[18.75rem]">
+      <div className="work-project-card__media relative z-1 aspect-[16/10] w-full shrink-0 overflow-hidden rounded-image bg-placeholder md:aspect-auto md:h-[18.75rem]">
         {snapshot.media.src ? (
           <Image
             src={snapshot.media.src}
@@ -147,7 +147,7 @@ function CaseStudySnapshotCard({
   );
 
   const cardBase =
-    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-2xl border border-white/70 bg-white/40 p-4 text-left shadow-glass backdrop-blur-xl backdrop-saturate-150";
+    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-card border border-white/70 bg-white/40 p-4 text-left shadow-glass backdrop-blur-xl backdrop-saturate-150";
 
   if (snapshot.href) {
     return (
@@ -309,7 +309,7 @@ export function WorkProjectCard({
               {...ctaPointer}
               aria-haspopup="dialog"
               aria-expanded={memoriesOpen}
-              className={`work-project-card__memories memories-cta-scene inline-flex h-10 w-fit cursor-pointer items-center justify-center rounded-lg border px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11 ${
+              className={`work-project-card__memories memories-cta-scene inline-flex h-10 w-fit cursor-pointer items-center justify-center rounded-full border px-4 py-2 font-secondary text-base font-medium leading-normal text-ink backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11 ${
                 memoriesOpen
                   ? "memories-cta-scene--active border-white/40 bg-transparent shadow-pill"
                   : "border-white/70 bg-white/40 shadow-glass hover:border-white/50 hover:shadow-pill active:border-white/40 active:shadow-pill focus-visible:border-white/50 focus-visible:shadow-pill"
@@ -351,7 +351,7 @@ export function WorkProjectCard({
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`CarePortal featured in ${item.name} (opens in a new tab)`}
-                className="group inline-flex min-h-11 items-center justify-center rounded-control p-1 transition-[opacity,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
+                className="group inline-flex min-h-11 items-center justify-center rounded-control p-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
               >
                 <span className={`relative block shrink-0 ${item.displayClassName}`}>
                   {item.mask ? (
@@ -376,7 +376,7 @@ export function WorkProjectCard({
                       alt={item.name}
                       fill
                       sizes="220px"
-                      className="object-contain opacity-90 transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:brightness-75 group-focus-visible:opacity-100 group-focus-visible:brightness-75"
+                      className="object-contain opacity-90 transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:brightness-50 group-focus-visible:opacity-100 group-focus-visible:brightness-50"
                     />
                   )}
                 </span>
