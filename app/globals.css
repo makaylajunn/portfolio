@@ -1145,12 +1145,12 @@ body:has(dialog[open]) {
    * previous pill after a tap — do not brighten on :active or ghost squares linger.
    */
   .nav-pill-scene:not(.nav-pill-scene--active) {
-    background-color: rgb(255 255 255 / 0.5) !important;
+    background-color: rgb(255 255 255 / 0.6) !important;
     box-shadow: none !important;
   }
 
   .nav-pill-scene:not(.nav-pill-scene--active):is(:active, :focus, :focus-visible, :focus-within) {
-    background-color: rgb(255 255 255 / 0.5) !important;
+    background-color: rgb(255 255 255 / 0.6) !important;
     outline: none;
     box-shadow: none !important;
   }
