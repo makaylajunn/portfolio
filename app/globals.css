@@ -2012,6 +2012,7 @@ body:has(dialog[open]) {
     position: relative;
   }
 
+  /* Shelved: styles for `LandingWorkDivider` (preserved for future reuse). */
   main.home-landing .home-landing-work-divider {
     position: relative;
     display: block;
@@ -2057,7 +2058,7 @@ body:has(dialog[open]) {
     animation: clear-sparkle-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  main.home-landing .home-work-label {
+  main.home-landing .home-landing-work-divider + .home-work-label {
     margin-top: 4.5rem;
   }
 

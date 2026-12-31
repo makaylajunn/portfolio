@@ -85,6 +85,12 @@ function PenOutlinePaths() {
 
 /**
  * Hand-drawn divider below the desktop landing hero.
+ *
+ * Currently shelved (not rendered in `LandingWorkSection.tsx`) and preserved intact for future
+ * reuse. Re-importing and rendering `<LandingWorkDivider />` above `.home-work-label` in
+ * `components/home/LandingWorkSection.tsx` restores the full drawing animation, pen doodling,
+ * CTAs, and divider spacing automatically.
+ *
  * - Draws left-to-right with the pen tip whenever the user scrolls down from centered `intro`,
  *   and quietly resets while hidden in `intro` so returning to the top replays cleanly.
  * - Once drawn, hovering the resting pen shows a "draw with me!" cursor pill; grabbing/clicking
