@@ -212,14 +212,14 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
         },
         {
           id: "p3-photo-4",
-          src: "/images/landing/scrapbook/cp-2025-chris-tomlin.webp",
-          alt: "Chris Tomlin & his wife (Lauren Bricken Tomlin) on stage and on the screen at CarePortal Conference 2025",
+          src: "/images/landing/scrapbook/cp-2025-chris-tomlin-stage.webp",
+          alt: "Chris Tomlin & his wife (Lauren Bricken Tomlin) on stage beside the CarePortal request screen at CarePortal Conference 2025",
           placeholderLabel: "Photo 4 · Conference moment",
           callouts: [
             {
               id: "chris-tomlin",
               label: "Chris Tomlin & his wife (Lauren Bricken Tomlin)",
-              position: "top-right",
+              position: "bottom-right",
             },
           ],
         },
@@ -241,14 +241,14 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
         },
         {
           id: "p4-photo-2",
-          src: "/images/landing/scrapbook/uxdx-2025-design-team-3.webp",
-          alt: "CarePortal design team street selfie in New York during UXDX NY Conference 2025",
+          src: "/images/landing/scrapbook/uxdx-2025-design-team-2.webp",
+          alt: "CarePortal design team laughing together in the auditorium at UXDX NY Conference 2025",
           placeholderLabel: "Photo 2 · Design team",
         },
         {
           id: "p4-photo-3",
-          src: "/images/landing/scrapbook/uxdx-2025-design-team-2.webp",
-          alt: "CarePortal design team laughing together in the auditorium at UXDX NY Conference 2025",
+          src: "/images/landing/scrapbook/uxdx-2025-design-team-3.webp",
+          alt: "CarePortal design team street selfie in New York during UXDX NY Conference 2025",
           placeholderLabel: "Photo 3 · Design team",
         },
       ],

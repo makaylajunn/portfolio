@@ -156,7 +156,7 @@ function CurvedAnnotationArrow({
   direction,
   className = "",
 }: {
-  direction: "down-right" | "up-left" | "down-left";
+  direction: "down-right" | "up-left" | "up-right" | "down-left";
   className?: string;
 }) {
   if (direction === "down-right") {
@@ -190,6 +190,23 @@ function CurvedAnnotationArrow({
       >
         <path d="M38 27C28 27 16 21 7 7" />
         <path d="M16 8.5L6.5 6L6 16" />
+      </svg>
+    );
+  }
+  if (direction === "up-right") {
+    return (
+      <svg
+        viewBox="0 0 42 32"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+        className={className}
+      >
+        <path d="M4 27C14 27 26 21 35 7" />
+        <path d="M26 8.5L35.5 6L36 16" />
       </svg>
     );
   }
@@ -805,8 +822,8 @@ function PageThreeConference2025({ page }: { page: ScrapbookPageData }) {
   const tomlinCallout = photo4.callouts?.[0];
 
   return (
-    <div className="relative mt-2.5 flex min-h-0 flex-1 flex-col justify-between gap-2">
-      <div className="relative mx-auto w-[84%]">
+    <div className="relative mt-2 flex min-h-0 flex-1 flex-col justify-between gap-1.5">
+      <div className="relative mx-auto w-[78%]">
         <WashiTape
           variant="grid"
           className="absolute -top-2 left-1/2 z-20 -translate-x-1/2 -rotate-2"
@@ -824,33 +841,33 @@ function PageThreeConference2025({ page }: { page: ScrapbookPageData }) {
       </div>
 
       <div className="relative mx-auto flex w-full flex-col items-center">
-        {tomlinCallout ? (
-          <div className="relative z-20 mb-1 flex w-full items-end justify-end gap-1 pr-4 sm:pr-6">
-            <span className="inline-block w-fit max-w-[11.75rem] rounded-md border border-ink/15 bg-white px-2.5 py-1 text-center font-secondary text-xs font-medium leading-tight text-ink shadow-xs">
-              {tomlinCallout.label}
-            </span>
-            <CurvedAnnotationArrow
-              direction="down-right"
-              className="-mb-4 h-7 w-9 shrink-0 text-ink"
-            />
-          </div>
-        ) : null}
-
-        <div className="relative w-[82%]">
+        <div className="relative w-[74%]">
           <WashiTape
             variant="blush"
             className="absolute -top-2 left-4 z-20 -rotate-12"
           />
-          <StickerBadge className="absolute -right-2.5 -bottom-2 z-20 rotate-12 bg-scrapbook-butter text-ink">
+          <StickerBadge className="absolute -top-2 -right-2.5 z-20 rotate-12 bg-scrapbook-butter text-ink">
             <StarDoodleIcon className="size-3.5" />
           </StickerBadge>
           <PolaroidPhoto
             photo={photo4}
-            aspectClass="aspect-[16/10]"
+            aspectClass="aspect-[3/2]"
             className="-rotate-1.5"
             compact
           />
         </div>
+
+        {tomlinCallout ? (
+          <div className="relative z-20 mt-0.5 flex w-full items-start justify-start gap-1 pl-2 sm:pl-9">
+            <span className="inline-block w-fit max-w-[12.25rem] rounded-md border border-ink/15 bg-white px-2 py-0.5 text-center font-secondary text-xs font-medium leading-tight text-ink shadow-xs">
+              {tomlinCallout.label}
+            </span>
+            <CurvedAnnotationArrow
+              direction="up-right"
+              className="-mt-3.5 h-7 w-9 shrink-0 text-ink"
+            />
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -869,7 +886,7 @@ function PageFourUxdx({ page }: { page: ScrapbookPageData }) {
           />
           <PolaroidPhoto
             photo={photo1}
-            aspectClass="aspect-[4/3]"
+            aspectClass="aspect-[16/10]"
             className="-rotate-2"
             compact
           />
@@ -882,7 +899,7 @@ function PageFourUxdx({ page }: { page: ScrapbookPageData }) {
           />
           <PolaroidPhoto
             photo={photo2}
-            aspectClass="aspect-[4/3]"
+            aspectClass="aspect-[16/10]"
             className="rotate-2"
             compact
           />
@@ -914,7 +931,7 @@ function PageFourUxdx({ page }: { page: ScrapbookPageData }) {
         />
         <PolaroidPhoto
           photo={photo3}
-          aspectClass="aspect-[16/9]"
+          aspectClass="aspect-[16/10]"
           className="rotate-1"
           compact
         />
