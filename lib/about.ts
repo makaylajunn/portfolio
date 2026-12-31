@@ -77,7 +77,7 @@ export const ABOUT_STORYBOOK = {
       pageNumber: 2,
       era: "2015 · High school",
       layout: "text-first",
-      body: "My journey into Product Design had unexpected moments. I discovered my love for coding and design when I learned HTML, CSS, and got exposed to the Adobe Suite products in high school Web Design classes. I got to mentor underclassmen to build websites and won 2nd place in a national FBLA competition for web design in 2015.",
+      body: "I discovered my love for coding and design when I learned HTML, CSS, and got exposed to the Adobe Suite products in high school Web Design classes. I got to mentor underclassmen to build websites and won 2nd place in a national FBLA competition for web design in 2015.",
       imageTone: "from-[#f6e4c8] to-[#ebd0a7]",
       image: {
         src: undefined,
@@ -94,7 +94,7 @@ export const ABOUT_STORYBOOK = {
       body: [
         "After high school, I pivoted to the sciences to, ",
         createElement("em", { key: "yes" }, "yes"),
-        ", become a doctor. I studied biochemistry, did undergraduate research on parasites, and worked as a Lead Microbiologist after graduating college in 2019. However, my love for design always stuck with me.",
+        ", become a doctor. I studied biochemistry, worked in labs, did undergraduate research on parasites, graduated college in 2019, and became a Lead Microbiologist. However, my love for design always stuck with me. A logo I designed for my college's Honors Program Science Tavern is still being used today!",
       ],
       imageTone: "from-[#dfe8f4] to-[#c5d4e8]",
       image: {
@@ -109,7 +109,7 @@ export const ABOUT_STORYBOOK = {
       pageNumber: 4,
       era: "2021–2022 · The leap",
       layout: "text-first",
-      body: "I eventually decided to take a leap and fully embrace my calling as a designer. I started my journey through freelance work. I designed video conferencing platforms and AR/AI enabled products. I completed my Google UX Design Certification and got a M.A. in Psychology in 2022.",
+      body: "I eventually decided to take a leap and fully embrace my calling as a designer. I started my journey through freelance work and then got my first UX/UI Designer internship in 2021 where I designed video conferencing platforms and AR/AI enabled products. I also completed my Google UX Design Certification and got an M.A. in Psychology in 2022.",
       imageTone: "from-[#dfe8d6] to-[#c5d6b8]",
       image: {
         src: undefined,
@@ -137,7 +137,7 @@ export const ABOUT_STORYBOOK = {
       pageNumber: 6,
       era: "2025–Now · Full circle",
       layout: "text-first",
-      body: "After successfully completing the projects I started at CarePortal, I was ready to take care of my family and develop myself further. I built systems for toddlerhood, reconnected with 2D art and singing, mentored aspiring designers, completed certifications, and went back full circle to my love of design and code through vibe coding.",
+      body: "After successfully completing the projects I started at CarePortal, I wanted to take care of my family and develop my skillsets further. I built systems for toddlerhood, reconnected with 2D art and singing, mentored aspiring designers, completed certifications, and went back full circle to my love of design and code through vibe coding.",
       imageTone: "from-[#dfe8d6] to-[#c5d6b8]",
       image: {
         src: undefined,
@@ -151,7 +151,7 @@ export const ABOUT_STORYBOOK = {
       pageNumber: 7,
       era: "Next chapter",
       layout: "image-first",
-      body: "My story is still being written, but I want my next chapter to continue being about building complex care systems. I'm passionate about designing solutions that emotionally resonate, people actually enjoy using, and leave an impact bigger than I can imagine.",
+      body: "My story is still being written, but I want my next chapter to continue being about building solutions for complex, regulated products. I'm passionate about designing solutions that emotionally resonate, people actually enjoy using, and leave an impact bigger than I can imagine.",
       imageTone: "from-[#f8dccb] to-[#dfe8f4]",
       image: {
         src: undefined,
@@ -165,7 +165,7 @@ export const ABOUT_STORYBOOK = {
       pageNumber: 8,
       era: "To be continued",
       layout: "text-first",
-      body: "Whether it's untangling a legacy platform, shaping a 0→1 product, or mentoring the next wave of designers, I'd love to build what comes next together.",
+      body: "Whether it's untangling a legacy platform, crafting a 0→1 product, or mentoring the next wave of designers, I'd love to build what comes next together.",
       imageTone: "from-[#f1ece4] to-[#e4dad0]",
       image: {
         src: undefined,
