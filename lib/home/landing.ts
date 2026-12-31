@@ -325,10 +325,8 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         id: "redesigning-core-experience",
         href: "/work/carepotal-core-experience",
         title: "Core Experience Redesign",
-        subtext: [
-          "A 22-feature redesign I led to modernize the flows where churches, neighbors, and agency caseworkers come together to meet a vulnerable family’s needs.",
-          "The legacy interface was confusing and required insider knowledge, which limited a user’s confidence using the platform, so I rebuilt browsing, giving, and church leadership flows around mental models people already understand.",
-        ],
+        subtext:
+          "A 22-feature redesign I led to modernize the flows where churches, neighbors, and agency caseworkers come together to meet a vulnerable family’s needs. I rebuilt browsing, giving, and church leadership flows around mental models people already understand and trust.",
         media: {
           alt: "CarePortal core experience redesign preview",
           label: "Core experience UI",
@@ -351,7 +349,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         href: "/work/onboarding-responder-dashboard",
         title: "Onboarding & User Dashboards",
         subtext:
-          "I led design for CarePortal’s new-responder journey, from account creation to a personal Responder Dashboard. Most new church responders signed up with real intention, then were dropped straight into browsing vulnerable families’ requests with zero guidance, and quietly disappeared. By stripping friction from signup, adding a safety net for people who couldn’t find their church, and building a guided dashboard, I helped convert sign-ups into active responders: onboarding completion rose from ~60% to 74–78%, checklist completers responded within 90 days at 22% versus 4.5% (and were 8× as likely to respond twice), overall 90-day activation rose from 20% to 23% (25% for early cohorts), and first-month mobile app use nearly doubled from 18% to 34% in year-over-year comparisons.",
+          "I operated as a player-coach and led the design direction to increase confidence of new church responders by modernizing sign-up flows and decreasing learning curves.",
         media: {
           alt: "CarePortal onboarding revamp and Responder Dashboard preview",
           label: "Onboarding & Responder Dashboard UI",
@@ -373,13 +371,20 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         href: "/work/design-culture",
         title: "Design Leadership",
         subtext:
-          "I led the design direction for a 22-feature modernization, turning confusing legacy workflows into an intuitive platform so anyone can support families in crisis and leaders can focus on building relationships. This redesign nearly doubled response completion (30%→58%).",
+          "As a Founding Product Designer turned Product Design Manager, I led the creation & platform-wide adoption of CarePortal’s first WCAG 2.1AA design system, user research practices, and design team operations.",
         media: {
           alt: "CarePortal WCAG 2.1 AA design system, Research Ops, and design culture preview",
           label: "Design System & Accessibility",
           ratio: "16/10",
         },
-        topics: ["Design Systems", "WCAG Accessibility"],
+        topics: [
+          "Design Systems",
+          "WCAG Accessibility",
+          "Research Ops",
+          "Design Ops",
+          "Player-Coach Leadership",
+          "Mentorship",
+        ],
       },
       {
         id: "impact-map",
