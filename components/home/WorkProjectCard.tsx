@@ -351,7 +351,7 @@ export function WorkProjectCard({
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`CarePortal featured in ${item.name} (opens in a new tab)`}
-                className="group inline-flex min-h-11 items-center justify-center rounded-control p-1 transition-[opacity,transform] duration-200 ease-out motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
+                className="group inline-flex min-h-11 items-center justify-center rounded-control p-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
               >
                 <span className={`relative block shrink-0 ${item.displayClassName}`}>
                   {item.mask ? (
@@ -376,7 +376,7 @@ export function WorkProjectCard({
                       alt={item.name}
                       fill
                       sizes="220px"
-                      className="object-contain opacity-90 transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:brightness-75 group-focus-visible:opacity-100 group-focus-visible:brightness-75"
+                      className="object-contain opacity-90 transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:brightness-50 group-focus-visible:opacity-100 group-focus-visible:brightness-50"
                     />
                   )}
                 </span>
