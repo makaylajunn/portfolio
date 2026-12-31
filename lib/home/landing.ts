@@ -149,22 +149,24 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
       photos: [
         {
           id: "p1-photo-1",
-          alt: "CarePortal’s founding designers at CarePortal Conference 2024",
+          src: "/images/landing/scrapbook/cp-2024-founding-designers.webp",
+          alt: "CarePortal’s founding designers smiling in front of the neon CarePortal tassel backdrop at CarePortal Conference 2024",
           placeholderLabel: "Photo 1 · Founding designers",
         },
         {
           id: "p1-photo-2",
-          alt: "CarePortal Founder & President beside the redesigned Yes, I Can Help CTA",
+          src: "/images/landing/scrapbook/cp-2024-founder-president.webp",
+          alt: "CarePortal’s Founder & President on stage pointing up at the redesigned Yes, I Can Help CTA button",
           placeholderLabel: "Photo 2 · Conference stage",
           callouts: [
             {
-              id: "founder",
-              label: "CP’s Founder & President",
+              id: "cta",
+              label: "Our redesigned ‘Yes, I Can Help!’ CTA",
               position: "top-left",
             },
             {
-              id: "cta",
-              label: "Our redesigned ‘Yes, I Can Help!’ CTA",
+              id: "founder",
+              label: "CP’s Founder & President",
               position: "bottom-right",
             },
           ],
@@ -181,12 +183,14 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
       photos: [
         {
           id: "p2-photo-1",
-          alt: "CarePortal platform team photo 1 at CarePortal Conference 2025",
+          src: "/images/landing/scrapbook/cp-2025-platform-team.webp",
+          alt: "CarePortal platform team gathered together at CarePortal Conference 2025",
           placeholderLabel: "Photo 1 · Platform team",
         },
         {
           id: "p2-photo-2",
-          alt: "CarePortal platform team photo 2 at CarePortal Conference 2025",
+          src: "/images/landing/scrapbook/cp-2025-design-team.webp",
+          alt: "CarePortal design teammates smiling in matching teal Caring Reimagined shirts at CarePortal Conference 2025",
           placeholderLabel: "Photo 2 · Platform team",
         },
       ],
@@ -200,20 +204,22 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
       photos: [
         {
           id: "p3-photo-3",
-          alt: "Meeting live needs at the CarePortal Conference 2025 featuring the request page design",
+          src: "/images/landing/scrapbook/cp-2025-live-needs.webp",
+          alt: "Hosts on stage meeting live needs at CarePortal Conference 2025 with the redesigned request page projected behind them",
           placeholderLabel: "Photo 3 · Live needs",
           caption:
-            "meeting live needs at the conference (ft. request page design)",
+            "meeting live needs at the conference\n(ft. request page design)",
         },
         {
           id: "p3-photo-4",
-          alt: "Chris Tomlin & his wife (Lauren Bricken Tomlin) at CarePortal Conference 2025",
+          src: "/images/landing/scrapbook/cp-2025-chris-tomlin-stage.webp",
+          alt: "Chris Tomlin & his wife (Lauren Bricken Tomlin) on stage beside the CarePortal request screen at CarePortal Conference 2025",
           placeholderLabel: "Photo 4 · Conference moment",
           callouts: [
             {
               id: "chris-tomlin",
-              label: "Chris Tomlin & his wife (Lauren Bricken Tomlin)",
-              position: "top-right",
+              label: "Chris Tomlin & his wife\n(Lauren Bricken Tomlin)",
+              position: "bottom-right",
             },
           ],
         },
@@ -229,17 +235,20 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
       photos: [
         {
           id: "p4-photo-1",
-          alt: "CarePortal design team photo 1 at UXDX NY Conference 2025",
+          src: "/images/landing/scrapbook/uxdx-2025-design-team-1.webp",
+          alt: "CarePortal design team smiling with coffee in the venue hallway at UXDX NY Conference 2025",
           placeholderLabel: "Photo 1 · Design team",
         },
         {
           id: "p4-photo-2",
-          alt: "CarePortal design team photo 2 at UXDX NY Conference 2025",
+          src: "/images/landing/scrapbook/uxdx-2025-design-team-2.webp",
+          alt: "CarePortal design team laughing together in the auditorium at UXDX NY Conference 2025",
           placeholderLabel: "Photo 2 · Design team",
         },
         {
           id: "p4-photo-3",
-          alt: "CarePortal design team photo 3 at UXDX NY Conference 2025",
+          src: "/images/landing/scrapbook/uxdx-2025-design-team-3.webp",
+          alt: "CarePortal design team street selfie in New York during UXDX NY Conference 2025",
           placeholderLabel: "Photo 3 · Design team",
         },
       ],
@@ -250,19 +259,27 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
       location: "UXDX NY Conference",
       year: "2025",
       layout: "uxdx-right",
+      groupCaption:
+        "Getting design inspo from\nMercer Labs interactive art museum",
       photos: [
         {
+          id: "p5-photo-1",
+          src: "/images/landing/scrapbook/uxdx-2025-askable.webp",
+          alt: "Trying Vegemite for the first time at Askable's booth during UXDX NY 2025",
+          placeholderLabel: "Photo 1 · Askable’s booth",
+          caption: "Trying Vegemite for the first time\nat Askable's booth",
+        },
+        {
           id: "p5-photo-2",
-          alt: "Trying Vegemite for the first time at Askable's booth at UXDX NY 2025",
-          placeholderLabel: "Photo 2 · Askable’s booth",
-          caption: "Trying Vegemite for the first time at Askable's booth",
+          src: "/images/landing/scrapbook/uxdx-2025-mercer-labs-1.webp",
+          alt: "Teammates smiling inside the immersive botanical projection room at Mercer Labs interactive art museum",
+          placeholderLabel: "Photo 2 · Mercer Labs",
         },
         {
           id: "p5-photo-3",
-          alt: "Getting design inspiration from Mercer Labs interactive art museum in New York",
+          src: "/images/landing/scrapbook/uxdx-2025-mercer-labs-2.webp",
+          alt: "Exploring the illuminated floral Taste Lab installation at Mercer Labs interactive art museum",
           placeholderLabel: "Photo 3 · Mercer Labs",
-          caption:
-            "Getting design inspo from Mercer Labs interactive art museum",
         },
       ],
     },

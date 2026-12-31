@@ -407,10 +407,11 @@ export function MemoriesScrapbookDialog({
         {/* ================================================================
             DESKTOP TWO-PAGE 3D BOOK (md and above)
             ================================================================ */}
-        <div className="scrapbook-stage relative hidden h-[min(600px,calc(100dvh-6rem))] w-[min(860px,calc(100vw-5rem))] overflow-visible md:block">
+        <div className="scrapbook-stage relative hidden overflow-visible md:block">
           <div
             className="scrapbook-book h-full w-full"
             data-position={bookPosition}
+            data-turning={turningSheets.length > 0 ? "true" : "false"}
             style={{ "--book-delay": `${bookDelay}ms` } as CSSProperties}
           >
             {/* Stationary rustic brown kraft boards framing the open pages from underneath */}
@@ -454,10 +455,14 @@ export function MemoriesScrapbookDialog({
                   : isBackActive && sheet.peekLeft
                     ? "left"
                     : undefined;
-              // Real physical sheet order in 3D space (+3px frontmost → -3px backmost):
-              // at 0deg sheet-0 (Front Cover) is closest to the camera; at -180deg
-              // rotateY inverts Z so the topmost flipped page is closest automatically.
+              // Real physical sheet order in 3D space (+3px frontmost → -3px backmost)
+              // while turning, and crisp z-index stacking on Z=0 while resting.
               const sheetZ = `${desktopSheets.length - 1 - idx * 2}px`;
+              const restingZIndex = isTurning
+                ? desktopSheets.length + 10 - idx
+                : flipped
+                  ? idx + 1
+                  : desktopSheets.length - idx;
               const flipDelay = `${flipDelays[idx] ?? 0}ms`;
 
               return (
@@ -471,6 +476,7 @@ export function MemoriesScrapbookDialog({
                     {
                       "--sheet-z": sheetZ,
                       "--flip-delay": flipDelay,
+                      zIndex: restingZIndex,
                     } as CSSProperties
                   }
                 >

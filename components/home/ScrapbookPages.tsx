@@ -122,7 +122,8 @@ function PolaroidPhoto({
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes="(min-width: 768px) 360px, 85vw"
+            sizes="(min-width: 768px) 680px, 95vw"
+            quality={92}
             className="object-cover"
           />
         ) : (
@@ -141,7 +142,7 @@ function PolaroidPhoto({
       </div>
 
       {footerNote ? (
-        <figcaption className="mt-1.5 px-0.5 text-center font-primary text-xs leading-snug italic text-ink text-pretty">
+        <figcaption className="mt-1.5 whitespace-pre-line px-0.5 text-center font-primary text-xs leading-snug italic text-ink md:mt-2 md:text-sm">
           {footerNote}
         </figcaption>
       ) : null}
@@ -156,56 +157,73 @@ function CurvedAnnotationArrow({
   direction,
   className = "",
 }: {
-  direction: "down-right" | "up-left" | "down-left";
+  direction: "down-right" | "up-left" | "up-right" | "down-left";
   className?: string;
 }) {
   if (direction === "down-right") {
     return (
       <svg
-        viewBox="0 0 42 32"
+        viewBox="0 0 36 36"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.85"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden
         className={className}
       >
-        <path d="M4 5C14 5 26 11 35 25" />
-        <path d="M26 23.5L35.5 26L36 16" />
+        <path d="M5 4C14 10 21 18 24 31" />
+        <path d="M16 25.5L24.5 31.5L29 22.5" />
       </svg>
     );
   }
   if (direction === "up-left") {
     return (
       <svg
-        viewBox="0 0 42 32"
+        viewBox="0 0 36 36"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.85"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden
         className={className}
       >
-        <path d="M38 27C28 27 16 21 7 7" />
-        <path d="M16 8.5L6.5 6L6 16" />
+        <path d="M31 32C22 25 15 17 10 5" />
+        <path d="M7.5 14.5L9.5 4.5L19 9" />
+      </svg>
+    );
+  }
+  if (direction === "up-right") {
+    return (
+      <svg
+        viewBox="0 0 36 36"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+        className={className}
+      >
+        <path d="M8 32C13 24 18 16 21 5" />
+        <path d="M13.5 10.5L21.5 4.5L25.5 14" />
       </svg>
     );
   }
   return (
     <svg
-      viewBox="0 0 42 32"
+      viewBox="0 0 36 36"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.75"
+      strokeWidth="1.85"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
       className={className}
     >
-      <path d="M38 5C28 6 16 12 7 26" />
-      <path d="M6.5 16.5L6.5 26.5L16.5 24" />
+      <path d="M31 4C22 10 15 18 12 31" />
+      <path d="M7 22.5L11.5 31.5L20 25.5" />
     </svg>
   );
 }
@@ -376,11 +394,11 @@ function PageChevronButton({
 /** Top page header: location/event left-aligned, year right-aligned (no page numbers). */
 function PageHeader({ location, year }: { location: string; year: string }) {
   return (
-    <header className="relative z-10 flex items-baseline justify-between gap-3 border-b border-scrapbook-espresso/15 pb-2">
-      <h3 className="min-w-0 font-primary text-base leading-tight font-semibold text-scrapbook-espresso sm:text-lg">
+    <header className="relative z-10 flex items-baseline justify-between gap-3 border-b border-scrapbook-espresso/15 pb-2 md:pb-2.5">
+      <h3 className="min-w-0 font-primary text-base leading-tight font-semibold text-scrapbook-espresso sm:text-lg md:text-xl">
         {location}
       </h3>
-      <span className="shrink-0 font-primary text-sm italic text-scrapbook-espresso/65 sm:text-base">
+      <span className="shrink-0 font-primary text-sm italic text-scrapbook-espresso/65 sm:text-base md:text-lg">
         {year}
       </span>
     </header>
@@ -664,13 +682,13 @@ export function ScrapbookContentPage({
 
 function PageOneConference2024({ page }: { page: ScrapbookPageData }) {
   const [photo1, photo2] = page.photos;
-  const founderCallout = photo2.callouts?.[0];
-  const ctaCallout = photo2.callouts?.[1];
+  const ctaCallout = photo2.callouts?.find((c) => c.id === "cta");
+  const founderCallout = photo2.callouts?.find((c) => c.id === "founder");
 
   return (
-    <div className="relative mt-2.5 flex min-h-0 flex-1 flex-col justify-between gap-2">
+    <div className="relative mt-2 flex min-h-0 flex-1 flex-col justify-between gap-1.5">
       {/* Photo 1 with cute scrapbooking elements around it */}
-      <div className="relative mx-auto w-[80%] pt-1.5">
+      <div className="relative mx-auto w-[78%] pt-1">
         <div
           aria-hidden
           className="scrapbook-kraft-scrap pointer-events-none absolute -top-1 -right-4 h-12 w-24 rotate-6"
@@ -697,48 +715,52 @@ function PageOneConference2024({ page }: { page: ScrapbookPageData }) {
 
         <PolaroidPhoto
           photo={photo1}
-          aspectClass="aspect-[16/9]"
+          aspectClass="aspect-[16/10]"
           className="-rotate-1.5"
           footerNote={page.groupCaption}
           compact
         />
       </div>
 
-      {/* Photo 2 with two hand-drawn arrow callouts */}
+      {/* Photo 2 with two hand-drawn arrow callouts anchored directly to CTA (top) and Founder & President (bottom) */}
       <div className="relative mx-auto flex w-full flex-col items-center pb-0.5">
-        {founderCallout ? (
-          <div className="relative z-20 mb-1 flex w-full items-end justify-start gap-1 pl-0.5">
-            <span className="inline-block rounded-md border border-ink/15 bg-white px-2 py-0.5 font-secondary text-xs font-medium leading-tight text-ink shadow-xs">
-              {founderCallout.label}
+        {ctaCallout ? (
+          <div className="relative z-20 mb-3.5 flex w-full items-end justify-start pl-1 md:mb-2.5 md:pl-14">
+            <span className="inline-block rounded-md border border-careportal-brand/35 bg-white px-2.5 py-0.5 font-primary text-xs leading-snug italic text-ink shadow-xs md:text-sm">
+              {ctaCallout.label}
             </span>
-            <CurvedAnnotationArrow
-              direction="down-right"
-              className="-mb-3 h-7 w-9 shrink-0 text-ink"
-            />
           </div>
         ) : null}
 
         <div className="relative w-[78%]">
           <WashiTape
             variant="grid"
-            className="absolute -top-2 right-4 z-20 rotate-6"
+            className="absolute -bottom-1.5 -left-2.5 z-20 -rotate-12"
           />
+          {ctaCallout ? (
+            <CurvedAnnotationArrow
+              direction="down-right"
+              className="pointer-events-none absolute -top-4.5 left-[64%] z-30 size-7 text-careportal-brand md:-top-5.5 md:size-9"
+            />
+          ) : null}
+          {founderCallout ? (
+            <CurvedAnnotationArrow
+              direction="up-left"
+              className="pointer-events-none absolute -bottom-6 left-[47%] z-30 size-7 text-ink md:-bottom-7 md:size-9"
+            />
+          ) : null}
           <PolaroidPhoto
             photo={photo2}
-            aspectClass="aspect-[16/9]"
+            aspectClass="aspect-[16/10]"
             className="rotate-1"
             compact
           />
         </div>
 
-        {ctaCallout ? (
-          <div className="relative z-20 mt-1 flex w-full items-start justify-end gap-1 pr-0.5">
-            <CurvedAnnotationArrow
-              direction="up-left"
-              className="-mt-3.5 h-7 w-9 shrink-0 text-careportal-brand"
-            />
-            <span className="inline-block rounded-md border border-careportal-brand/35 bg-white px-2 py-0.5 font-secondary text-xs font-medium leading-tight text-ink shadow-xs">
-              {ctaCallout.label}
+        {founderCallout ? (
+          <div className="relative z-20 mt-4 flex w-full items-start justify-end pr-1 md:mt-2 md:pr-16">
+            <span className="inline-block rounded-md border border-ink/15 bg-white px-2.5 py-0.5 font-primary text-xs leading-snug italic text-ink shadow-xs md:text-sm">
+              {founderCallout.label}
             </span>
           </div>
         ) : null}
@@ -751,8 +773,8 @@ function PageTwoConference2025({ page }: { page: ScrapbookPageData }) {
   const [photo1, photo2] = page.photos;
 
   return (
-    <div className="relative mt-3 flex min-h-0 flex-1 flex-col justify-between gap-2.5">
-      <div className="relative w-[82%] self-start">
+    <div className="relative mt-2.5 flex min-h-0 flex-1 flex-col justify-between gap-2 md:mt-3.5">
+      <div className="relative w-[80%] self-start">
         <WashiTape
           variant="kraft"
           className="absolute -top-2 left-6 z-20 -rotate-6"
@@ -762,22 +784,22 @@ function PageTwoConference2025({ page }: { page: ScrapbookPageData }) {
         </StickerBadge>
         <PolaroidPhoto
           photo={photo1}
-          aspectClass="aspect-[16/10]"
+          aspectClass="aspect-[3/2]"
           className="-rotate-2"
           compact
         />
       </div>
 
       <div className="relative z-10 -my-2 flex items-center justify-center">
-        <div className="scrapbook-lined-note relative inline-flex rotate-1 items-center gap-2 rounded-[4px] border border-ink/12 px-3.5 py-2">
+        <div className="scrapbook-lined-note relative inline-flex rotate-1 items-center gap-2 rounded-[4px] border border-ink/12 px-3.5 py-2 md:px-4 md:py-2.5">
           <ThumbtackDoodleIcon className="size-4 shrink-0 text-scrapbook-rose" />
-          <p className="font-primary text-sm leading-snug italic text-ink">
+          <p className="font-primary text-sm leading-snug italic text-ink md:text-base">
             {page.groupCaption}
           </p>
         </div>
       </div>
 
-      <div className="relative w-[82%] self-end">
+      <div className="relative w-[80%] self-end">
         <div
           aria-hidden
           className="scrapbook-kraft-scrap pointer-events-none absolute -bottom-2 -left-5 h-10 w-24 -rotate-6"
@@ -791,7 +813,7 @@ function PageTwoConference2025({ page }: { page: ScrapbookPageData }) {
         </StickerBadge>
         <PolaroidPhoto
           photo={photo2}
-          aspectClass="aspect-[16/10]"
+          aspectClass="aspect-[3/2]"
           className="rotate-1.5"
           compact
         />
@@ -805,8 +827,8 @@ function PageThreeConference2025({ page }: { page: ScrapbookPageData }) {
   const tomlinCallout = photo4.callouts?.[0];
 
   return (
-    <div className="relative mt-3 flex min-h-0 flex-1 flex-col justify-between gap-2.5">
-      <div className="relative mx-auto w-[86%]">
+    <div className="relative mt-2 flex min-h-0 flex-1 flex-col justify-between gap-1.5 md:mt-3">
+      <div className="relative mx-auto w-[78%]">
         <WashiTape
           variant="grid"
           className="absolute -top-2 left-1/2 z-20 -translate-x-1/2 -rotate-2"
@@ -816,7 +838,7 @@ function PageThreeConference2025({ page }: { page: ScrapbookPageData }) {
         </StickerBadge>
         <PolaroidPhoto
           photo={photo3}
-          aspectClass="aspect-[16/9]"
+          aspectClass="aspect-[16/10]"
           className="rotate-1"
           footerNote={photo3.caption}
           compact
@@ -824,33 +846,35 @@ function PageThreeConference2025({ page }: { page: ScrapbookPageData }) {
       </div>
 
       <div className="relative mx-auto flex w-full flex-col items-center">
-        {tomlinCallout ? (
-          <div className="relative z-20 mb-1.5 flex w-full items-end justify-end gap-1.5 pr-0.5">
-            <CurvedAnnotationArrow
-              direction="down-left"
-              className="-mb-3 h-7 w-9 shrink-0 text-ink"
-            />
-            <span className="inline-block w-fit max-w-[11.75rem] rounded-md border border-ink/15 bg-white px-2.5 py-1 text-center font-secondary text-xs font-medium leading-tight text-ink shadow-xs">
-              {tomlinCallout.label}
-            </span>
-          </div>
-        ) : null}
-
-        <div className="relative w-[82%]">
+        <div className="relative w-[76%]">
           <WashiTape
             variant="blush"
             className="absolute -top-2 left-4 z-20 -rotate-12"
           />
-          <StickerBadge className="absolute -right-2.5 -bottom-2 z-20 rotate-12 bg-scrapbook-butter text-ink">
+          <StickerBadge className="absolute -top-2 -right-2.5 z-20 rotate-12 bg-scrapbook-butter text-ink">
             <StarDoodleIcon className="size-3.5" />
           </StickerBadge>
+          {tomlinCallout ? (
+            <CurvedAnnotationArrow
+              direction="up-right"
+              className="pointer-events-none absolute -bottom-6 left-[59%] z-30 size-7 text-ink md:-bottom-7.5 md:size-9"
+            />
+          ) : null}
           <PolaroidPhoto
             photo={photo4}
-            aspectClass="aspect-[16/9]"
+            aspectClass="aspect-[3/2]"
             className="-rotate-1.5"
             compact
           />
         </div>
+
+        {tomlinCallout ? (
+          <div className="relative z-20 mt-1.5 flex w-full items-start justify-start pl-4 sm:pl-10 md:mt-2 md:pl-28">
+            <span className="inline-block w-fit whitespace-pre-line rounded-md border border-ink/15 bg-white px-2.5 py-1 text-center font-primary text-xs leading-snug italic text-ink shadow-xs md:text-sm">
+              {tomlinCallout.label}
+            </span>
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -860,8 +884,8 @@ function PageFourUxdx({ page }: { page: ScrapbookPageData }) {
   const [photo1, photo2, photo3] = page.photos;
 
   return (
-    <div className="relative mt-3 flex min-h-0 flex-1 flex-col justify-between gap-2">
-      <div className="grid grid-cols-2 items-start gap-3">
+    <div className="relative mt-3 flex min-h-0 flex-1 flex-col justify-between gap-2 md:mt-4">
+      <div className="grid grid-cols-2 items-start gap-3 md:gap-4">
         <div className="relative">
           <WashiTape
             variant="sage"
@@ -869,7 +893,7 @@ function PageFourUxdx({ page }: { page: ScrapbookPageData }) {
           />
           <PolaroidPhoto
             photo={photo1}
-            aspectClass="aspect-[4/3]"
+            aspectClass="aspect-[16/10]"
             className="-rotate-2"
             compact
           />
@@ -882,7 +906,7 @@ function PageFourUxdx({ page }: { page: ScrapbookPageData }) {
           />
           <PolaroidPhoto
             photo={photo2}
-            aspectClass="aspect-[4/3]"
+            aspectClass="aspect-[16/10]"
             className="rotate-2"
             compact
           />
@@ -893,8 +917,8 @@ function PageFourUxdx({ page }: { page: ScrapbookPageData }) {
         <StickerBadge className="-rotate-12 bg-scrapbook-blush text-scrapbook-rose">
           <TulipDoodleIcon className="size-3.5" />
         </StickerBadge>
-        <div className="scrapbook-lined-note -rotate-1 rounded-[4px] border border-ink/12 px-4 py-1.5">
-          <p className="font-primary text-base leading-snug italic text-ink">
+        <div className="scrapbook-lined-note -rotate-1 rounded-[4px] border border-ink/12 px-4 py-1.5 md:px-5 md:py-2">
+          <p className="font-primary text-base leading-snug italic text-ink md:text-lg">
             {page.groupCaption}
           </p>
         </div>
@@ -914,7 +938,7 @@ function PageFourUxdx({ page }: { page: ScrapbookPageData }) {
         />
         <PolaroidPhoto
           photo={photo3}
-          aspectClass="aspect-[16/9]"
+          aspectClass="aspect-[16/10]"
           className="rotate-1"
           compact
         />
@@ -924,11 +948,12 @@ function PageFourUxdx({ page }: { page: ScrapbookPageData }) {
 }
 
 function PageFiveUxdx({ page }: { page: ScrapbookPageData }) {
-  const [photo2, photo3] = page.photos;
+  const [askablePhoto, mercerPhoto1, mercerPhoto2] = page.photos;
 
   return (
-    <div className="relative mt-3 flex min-h-0 flex-1 flex-col justify-between gap-3">
-      <div className="relative mx-auto w-[85%]">
+    <div className="relative mt-2.5 flex min-h-0 flex-1 flex-col justify-between gap-2.5 md:mt-3.5">
+      {/* Top: Askable booth photo */}
+      <div className="relative mx-auto w-[72%]">
         <WashiTape
           variant="peach"
           className="absolute -top-2 left-5 z-20 -rotate-6"
@@ -937,33 +962,62 @@ function PageFiveUxdx({ page }: { page: ScrapbookPageData }) {
           <SmileyIcon className="size-3.5" />
         </StickerBadge>
         <PolaroidPhoto
-          photo={photo2}
-          aspectClass="aspect-[16/9]"
+          photo={askablePhoto}
+          aspectClass="aspect-[4/3]"
           className="-rotate-1.5"
-          footerNote={photo2.caption}
+          footerNote={askablePhoto.caption}
           compact
         />
       </div>
 
-      <div className="relative mx-auto w-[85%]">
+      {/* Bottom: Two Mercer Labs landscape photos paired with shared caption */}
+      <div className="relative flex flex-col gap-2 md:gap-2.5">
         <div
           aria-hidden
-          className="scrapbook-kraft-scrap pointer-events-none absolute -top-2 -left-4 h-10 w-20 -rotate-12"
+          className="scrapbook-kraft-scrap pointer-events-none absolute -top-2 -left-3 h-10 w-20 -rotate-12"
         />
-        <WashiTape
-          variant="blush"
-          className="absolute -top-2 right-5 z-20 rotate-8"
-        />
-        <StickerBadge className="absolute -bottom-2 -left-3 z-20 -rotate-6 bg-scrapbook-butter text-ink">
-          <SparklesIcon className="size-3.5" />
-        </StickerBadge>
-        <PolaroidPhoto
-          photo={photo3}
-          aspectClass="aspect-[16/9]"
-          className="rotate-1.5"
-          footerNote={photo3.caption}
-          compact
-        />
+        <div className="grid grid-cols-2 items-start gap-2.5 md:gap-3.5">
+          <div className="relative">
+            <WashiTape
+              variant="blush"
+              className="absolute -top-2 left-3 z-20 -rotate-8"
+            />
+            <PolaroidPhoto
+              photo={mercerPhoto1}
+              aspectClass="aspect-[4/3]"
+              className="-rotate-2"
+              compact
+            />
+          </div>
+
+          {mercerPhoto2 ? (
+            <div className="relative pt-1.5">
+              <WashiTape
+                variant="kraft"
+                className="absolute -top-0.5 right-2 z-20 rotate-10"
+              />
+              <StickerBadge className="absolute -right-2 -bottom-2 z-20 rotate-6 bg-scrapbook-butter text-ink">
+                <SparklesIcon className="size-3.5" />
+              </StickerBadge>
+              <PolaroidPhoto
+                photo={mercerPhoto2}
+                aspectClass="aspect-[4/3]"
+                className="rotate-2"
+                compact
+              />
+            </div>
+          ) : null}
+        </div>
+
+        {page.groupCaption ? (
+          <div className="relative z-10 flex items-center justify-center">
+            <div className="scrapbook-lined-note inline-flex -rotate-1 items-center gap-1.5 rounded-[4px] border border-ink/12 px-3 py-1 md:px-4 md:py-1.5">
+              <p className="whitespace-pre-line text-center font-primary text-xs leading-snug italic text-ink md:text-sm">
+                {page.groupCaption}
+              </p>
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );
