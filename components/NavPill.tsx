@@ -6,13 +6,13 @@ import type { MouseEvent, PointerEvent, ReactNode } from "react";
 export type NavPillScene = "work" | "fun" | "about" | "contact";
 
 const pillShared =
-  "nav-pill-scene group/pill inline-flex items-center justify-center rounded-full font-secondary text-[clamp(0.75rem,3.4cqi,0.875rem)] font-medium leading-none whitespace-nowrap transition-[border-color,box-shadow,gap] duration-300 @min-[36rem]:text-sm @min-[36rem]:focus-visible:gap-1.5 touch:outline-none";
+  "nav-pill-scene group/pill inline-flex items-center justify-center rounded-full border-0 font-secondary text-[clamp(0.75rem,3.4cqi,0.875rem)] font-medium leading-none whitespace-nowrap transition-[box-shadow,gap,background-color] duration-300 @min-[36rem]:text-sm @min-[36rem]:focus-visible:gap-1.5 touch:outline-none";
 
 /** Circles until the bar itself is wide enough for labels (`@container` on the nav). */
 /** Labeled capsules when nav @container >= 36rem; touch/narrow circles in globals.css */
-const pillDefault = `${pillShared} size-[clamp(1.75rem,9.21cqi,2.75rem)] max-w-full shrink p-0 @min-[36rem]:h-auto @min-[36rem]:w-auto @min-[36rem]:shrink-0 @min-[36rem]:px-3.5 @min-[36rem]:py-2 border border-ink/15 bg-white/50 text-ink hover:border-white/50 @min-[36rem]:hover:shadow-pill @min-[36rem]:hover:gap-1.5`;
+const pillDefault = `${pillShared} size-[clamp(1.75rem,9.21cqi,2.75rem)] max-w-full shrink p-0 @min-[36rem]:h-auto @min-[36rem]:w-auto @min-[36rem]:shrink-0 @min-[36rem]:px-3.5 @min-[36rem]:py-2 text-ink @min-[36rem]:hover:gap-1.5`;
 
-const pillActive = `${pillShared} nav-pill-scene--active h-[clamp(1.75rem,9.21cqi,2.75rem)] w-auto px-2.5 py-0 @min-[36rem]:h-auto @min-[36rem]:w-auto @min-[36rem]:px-3.5 @min-[36rem]:py-2 border border-white/40 text-ink @min-[36rem]:shadow-pill`;
+const pillActive = `${pillShared} nav-pill-scene--active h-[clamp(1.75rem,9.21cqi,2.75rem)] w-auto px-2.5 py-0 @min-[36rem]:h-auto @min-[36rem]:w-auto @min-[36rem]:px-3.5 @min-[36rem]:py-2 text-ink`;
 
 type NavPillProps = {
   href: string;
@@ -86,21 +86,24 @@ export function NavPill({
     typeof children === "string" ? children : undefined;
 
   const content = (
-    <span className="nav-pill-scene__inner inline-flex items-center justify-center gap-0 text-ink leading-none @min-[36rem]:group-hover/pill:gap-1.5 @min-[36rem]:group-focus-visible/pill:gap-1.5 [.nav-pill-scene--active_&]:gap-1.5">
-      {icon ? (
-        <span
-          aria-hidden
-          className="nav-pill-scene__icon inline-flex size-icon-md shrink-0 items-center justify-center overflow-hidden transition-[width,opacity] duration-300 ease-out [&_svg]:size-full [&_svg]:shrink-0 @min-[36rem]:w-0 @min-[36rem]:opacity-0 @min-[36rem]:group-hover/pill:w-icon-md @min-[36rem]:group-hover/pill:opacity-100 @min-[36rem]:group-focus-visible/pill:w-icon-md @min-[36rem]:group-focus-visible/pill:opacity-100 [.nav-pill-scene--active_&]:w-icon-md [.nav-pill-scene--active_&]:opacity-100"
-        >
-          {icon}
-        </span>
-      ) : null}
-      <span className="nav-pill-scene__label-wrap inline-flex items-center">
-        <span className="nav-pill-scene__label inline-flex items-center leading-none">
-          {children}
+    <>
+      <span aria-hidden className="nav-pill-scene__glass" />
+      <span className="nav-pill-scene__inner inline-flex items-center justify-center gap-0 text-ink leading-none @min-[36rem]:group-hover/pill:gap-1.5 @min-[36rem]:group-focus-visible/pill:gap-1.5 [.nav-pill-scene--active_&]:gap-1.5">
+        {icon ? (
+          <span
+            aria-hidden
+            className="nav-pill-scene__icon inline-flex size-icon-md shrink-0 items-center justify-center overflow-hidden transition-[width,opacity] duration-300 ease-out [&_svg]:size-full [&_svg]:shrink-0 @min-[36rem]:w-0 @min-[36rem]:opacity-0 @min-[36rem]:group-hover/pill:w-icon-md @min-[36rem]:group-hover/pill:opacity-100 @min-[36rem]:group-focus-visible/pill:w-icon-md @min-[36rem]:group-focus-visible/pill:opacity-100 [.nav-pill-scene--active_&]:w-icon-md [.nav-pill-scene--active_&]:opacity-100"
+          >
+            {icon}
+          </span>
+        ) : null}
+        <span className="nav-pill-scene__label-wrap inline-flex items-center">
+          <span className="nav-pill-scene__label inline-flex items-center leading-none">
+            {children}
+          </span>
         </span>
       </span>
-    </span>
+    </>
   );
 
   const a11y = accessibleLabel ? { "aria-label": accessibleLabel } : {};
