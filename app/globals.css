@@ -1250,7 +1250,7 @@ body:has(dialog[open]) {
     radial-gradient(at 88% 38%, #d8a8f0 0px, transparent 42%);
 }
 
-/* ---------- CarePortal memories CTA: nav-matched square button with CarePortal hover mesh ---------- */
+/* ---------- CarePortal memories CTA: liquid-glass square button with CarePortal hover & selected mesh ---------- */
 
 .memories-cta-scene {
   --cta-x: 50;
@@ -1261,7 +1261,6 @@ body:has(dialog[open]) {
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
   touch-action: manipulation;
-  contain: paint;
 }
 
 .memories-cta-scene::before {
@@ -1320,15 +1319,26 @@ body:has(dialog[open]) {
   background-size: 120px 120px;
 }
 
+.memories-cta-scene--active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.memories-cta-scene--active::after {
+  opacity: 0.28;
+}
+
 @media (hover: hover) {
   .memories-cta-scene:hover::before,
-  .memories-cta-scene:focus-visible::before {
+  .memories-cta-scene:focus-visible::before,
+  .memories-cta-scene:active::before {
     opacity: 1;
     transform: scale(1);
   }
 
   .memories-cta-scene:hover::after,
-  .memories-cta-scene:focus-visible::after {
+  .memories-cta-scene:focus-visible::after,
+  .memories-cta-scene:active::after {
     opacity: 0.28;
   }
 }

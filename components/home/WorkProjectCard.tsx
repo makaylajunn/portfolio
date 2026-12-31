@@ -262,7 +262,12 @@ export function WorkProjectCard({
               onClick={openMemories}
               {...ctaPointer}
               aria-haspopup="dialog"
-              className="work-project-card__memories memories-cta-scene inline-flex h-10 w-fit cursor-pointer items-center justify-center rounded-lg border border-landing-bio bg-white/50 px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink transition-[border-color,box-shadow] duration-300 hover:border-white/50 hover:shadow-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11"
+              aria-expanded={memoriesOpen}
+              className={`work-project-card__memories memories-cta-scene inline-flex h-10 w-fit cursor-pointer items-center justify-center rounded-lg border px-3.5 py-2 font-secondary text-base font-medium leading-normal text-ink backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep touch:min-h-11 ${
+                memoriesOpen
+                  ? "memories-cta-scene--active border-white/40 bg-transparent shadow-pill"
+                  : "border-white/70 bg-white/40 shadow-glass hover:border-white/50 hover:shadow-pill active:border-white/40 active:shadow-pill focus-visible:border-white/50 focus-visible:shadow-pill"
+              }`}
             >
               <span className="relative z-1 inline-flex items-center justify-center gap-2 text-ink">
                 {project.memoriesIconSrc ? (
