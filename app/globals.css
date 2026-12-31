@@ -572,7 +572,24 @@ button:disabled,
 }
 
 .hero-marker__ink--reverse {
-  animation: hero-marker-undraw 1.301s cubic-bezier(0.22, 1, 0.32, 1) forwards;
+  animation: hero-marker-undraw 0.52s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Desktop hover marker: starts exiting immediately on mouseleave/blur and finishes in lockstep with .hero-emoji-pop--exit (0.52s). */
+.hero-marker__ink--hover {
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.52s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-marker__ink--hover-on {
+  transform: scaleX(1);
+  opacity: 1;
+  transition:
+    transform 1.301s cubic-bezier(0.22, 1, 0.32, 1),
+    opacity 0.15s ease-out;
 }
 
 
