@@ -508,7 +508,7 @@ function SideQuests() {
         </SectionLabel>
 
         <h2 className="reveal mt-10 mb-16 max-w-[720px] font-primary text-h2 text-balance">
-          Projects I’m <em>currently</em> working on
+          Projects I’m <em>currently working on</em>
         </h2>
 
         <div className="grid grid-cols-1 gap-6 md:auto-rows-[88px] md:grid-cols-12">
