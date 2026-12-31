@@ -262,7 +262,7 @@ export function CareerTimeline({
                   className={`mt-1 whitespace-nowrap font-mono text-xs leading-none transition-colors duration-200 ${
                     covered
                       ? "font-medium text-ink"
-                      : "text-ink-muted-soft group-hover:text-ink"
+                      : "text-ink-muted-soft md:text-ink group-hover:text-ink"
                   } ${tick.showOnMobile ? "block" : "hidden md:block"}`}
                 >
                   <span className="md:hidden">{tick.shortLabel}</span>
@@ -307,9 +307,7 @@ export function CareerTimeline({
               </span>
               <span
                 className={`mt-0.5 font-mono text-label uppercase ${
-                  isSelected
-                    ? "text-sand-deep"
-                    : "text-ink-muted-soft group-hover:text-ink-muted"
+                  isSelected ? "text-sand-deep" : "text-ink"
                 }`}
               >
                 {milestone.shortPeriod}
