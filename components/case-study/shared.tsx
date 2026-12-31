@@ -150,7 +150,7 @@ export function Media({
 }) {
   const box = (
     <div
-      className={`relative overflow-hidden rounded-image bg-[#e6e3de] ${ratioClass(image.ratio)} ${framed ? "" : className}`}
+      className={`relative overflow-hidden ${framed ? "rounded-image" : "rounded-card"} bg-[#e6e3de] ${ratioClass(image.ratio)} ${framed ? "" : className}`}
     >
       <ImageSlot image={image} tone={tone} sizes={sizes} priority={priority} />
     </div>
