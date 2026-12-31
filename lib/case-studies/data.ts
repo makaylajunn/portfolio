@@ -1390,6 +1390,7 @@ export const CASE_STUDY_CONTENT: CaseStudyContent[] = [
         alt: "Desktop CarePortal Impact Map showing live national activity pins, recent-activity sidebar, and network totals",
         label: "Hero · Desktop Impact Map (Activity & Network views)",
         ratio: "16/9",
+        fit: "contain",
       },
       description:
         "One of my first CarePortal projects, requested by the Founder as a public marketing and partner-acquisition asset. CarePortal leaders, church leaders, and Marketing needed a way to teach people about CarePortal, attract new partners, and visually share local impact with their teams.",

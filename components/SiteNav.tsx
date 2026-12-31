@@ -118,7 +118,7 @@ export function SiteNav() {
             />
           </a>
         ) : (
-          <a
+          <Link
             href="/"
             className={logoClass}
             aria-label="Makayla Jun, home"
@@ -135,7 +135,7 @@ export function SiteNav() {
               className="size-icon-section shrink-0 @min-[36rem]:size-icon-lg"
               playToken={logoSparklePlay}
             />
-          </a>
+          </Link>
         )}
 
         <div className="site-nav-pills flex shrink-0 items-center gap-1 @min-[36rem]:gap-2 [-webkit-tap-highlight-color:transparent] [tap-highlight-color:transparent]">

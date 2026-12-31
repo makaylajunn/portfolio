@@ -540,6 +540,7 @@ export default function Home() {
         id="top"
         className="home-landing page-enter"
         data-scene="intro"
+        suppressHydrationWarning
       >
         <div className="home-landing-snaps">
           <div className="home-hero-viewport flex flex-col">

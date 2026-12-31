@@ -20,9 +20,15 @@ export function LogoSparkle({ className = "", playToken = 0 }: Props) {
   useEffect(() => {
     if (playToken === 0) return;
     finished.current = 0;
-    setRun(false);
-    const id = requestAnimationFrame(() => setRun(true));
-    return () => cancelAnimationFrame(id);
+    let animId: number;
+    const frameId = requestAnimationFrame(() => {
+      setRun(false);
+      animId = requestAnimationFrame(() => setRun(true));
+    });
+    return () => {
+      cancelAnimationFrame(frameId);
+      cancelAnimationFrame(animId);
+    };
   }, [playToken]);
 
   const onAnimEnd = (e: AnimationEvent<SVGPathElement>) => {
