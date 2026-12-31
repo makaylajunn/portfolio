@@ -9,16 +9,51 @@ import {
   CONTACT_SCROLL_LOCK_CLASS,
   CONTACT_SECTION_ENTER,
 } from "@/lib/smoothScroll";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react";
 
 /** Static year avoids prerender/hydration warnings from `new Date()` in the footer. */
 const COPYRIGHT_YEAR = 2026;
 
-const footerIconBtn =
-  "grid size-11 place-items-center rounded-full border border-ink/15 bg-white/60 text-ink transition-[border-color,background-color,scale] duration-300 hover:scale-105 hover:border-slate-deep hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep";
+function setGlassPointer(el: HTMLElement, clientX: number, clientY: number) {
+  const r = el.getBoundingClientRect();
+  const x = ((clientX - r.left) / r.width) * 100;
+  const y = ((clientY - r.top) / r.height) * 100;
+  el.style.setProperty("--glass-x", String(x));
+  el.style.setProperty("--glass-y", String(y));
+}
+
+function glassCtaPointerHandlers() {
+  return {
+    onPointerEnter: (e: PointerEvent<HTMLElement>) => {
+      setGlassPointer(e.currentTarget, e.clientX, e.clientY);
+    },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => {
+      if (e.pointerType === "touch") return;
+      setGlassPointer(e.currentTarget, e.clientX, e.clientY);
+    },
+    onPointerLeave: (e: PointerEvent<HTMLElement>) => {
+      e.currentTarget.style.setProperty("--glass-x", "50");
+      e.currentTarget.style.setProperty("--glass-y", "50");
+    },
+  };
+}
+
+/** Frosted liquid-glass surface shared by SiteNav, CareerTimeline, and snapshot cards. */
+const contactGlassCtaBase =
+  "contact-cta--glass rounded-full border border-white/70 bg-white/40 text-ink shadow-glass backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow,scale] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep";
+
+const footerIconBtn = `${contactGlassCtaBase} grid size-11 place-items-center motion-safe:hover:scale-105`;
+
+const footerPillBtn = `${contactGlassCtaBase} inline-flex h-11 items-center gap-2 px-4 font-secondary text-sm font-medium motion-safe:hover:scale-102`;
 
 /** 18px glyphs, same ink as the copy button stroke icons. */
-const footerIconGlyph = "text-ink";
+const footerIconGlyph = "relative z-1 text-ink";
 
 function CopyIcon({ className = "" }: { className?: string }) {
   return (
@@ -94,6 +129,8 @@ function EmailWithCopy() {
     [],
   );
 
+  const glassPointer = glassCtaPointerHandlers();
+
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
       <p className="font-primary text-xl tracking-tight md:text-2xl">
@@ -102,8 +139,9 @@ function EmailWithCopy() {
       <button
         type="button"
         onClick={copy}
+        {...glassPointer}
         aria-label={copied ? "Email copied" : "Copy email address"}
-        className={`${footerIconBtn} ${copied ? "border-slate-deep bg-white" : ""}`}
+        className={`${footerIconBtn} ${copied ? "contact-cta--glass-active" : ""}`}
       >
         {copied ? (
           <CheckIcon className={`size-icon-md ${footerIconGlyph}`} />
@@ -249,6 +287,8 @@ function ContactFooterHeadline({ variant }: { variant: "home" | "about" }) {
 }
 
 export function ContactFooter({ variant = "home" }: ContactFooterProps) {
+  const glassPointer = glassCtaPointerHandlers();
+
   return (
     <footer id="contact" className="scroll-mt-20 p-4 md:scroll-mt-24 md:p-6">
       <div className="contact-footer-panel flex min-h-0 flex-col rounded-panel bg-sand pb-8 pt-14 max-md:h-[calc(100svh-6.5rem)] max-md:max-h-[calc(100svh-6.5rem)] md:min-h-[88svh] md:pb-14 md:pt-28">
@@ -263,25 +303,30 @@ export function ContactFooter({ variant = "home" }: ContactFooterProps) {
                 href={PROFILE.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-4 font-secondary text-sm font-medium text-ink transition-[border-color,background-color] duration-300 hover:border-slate-deep hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-deep"
+                {...glassPointer}
+                className={footerPillBtn}
               >
-                <DownloadIcon className="size-4" />
-                Download resume
+                <span className="relative z-1 inline-flex items-center gap-2">
+                  <DownloadIcon className="size-icon-sm" />
+                  Download resume
+                </span>
               </a>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"
+                {...glassPointer}
                 className={footerIconBtn}
               >
-                <LinkedInIcon className="size-icon-md text-base text-ink" />
+                <LinkedInIcon className="relative z-1 size-icon-md text-base text-ink" />
               </a>
               <a
                 href={PROFILE.substack}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Substack"
+                {...glassPointer}
                 className={footerIconBtn}
               >
                 <SubstackIcon className={footerIconGlyph} />
