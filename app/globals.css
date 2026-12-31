@@ -8,7 +8,7 @@
   /* Design tokens: oatmeal canvas, warm ink, deep slate accents */
   --background: #faf9f7; /* Oatmeal */
   --foreground: #403a3a;
-  /* Sculpted frosted glass bevel + rim shared by NavPill and memories CTA */
+  /* Sculpted frosted glass bevel + rim shared by NavPill, memories CTA, and snapshot cards */
   --nav-pill-bevel-shadow:
     inset 0 1.5px 0.5px rgb(255 255 255 / 0.96),
     inset 1px 0 0.5px rgb(255 255 255 / 0.72),
@@ -1419,7 +1419,11 @@ body:has(dialog[open]) {
   }
 }
 
-/* ---------- Snapshot cards: colorless liquid-glass hover sheen & sculpted bevel ---------- */
+/* ---------- Snapshot cards: memories-CTA glass bevel at rest + colorless liquid-glass hover ---------- */
+
+.work-case-card {
+  box-shadow: var(--nav-pill-bevel-shadow);
+}
 
 .work-case-card--glass {
   --glass-x: 50;
@@ -1466,12 +1470,8 @@ body:has(dialog[open]) {
   pointer-events: none;
   opacity: 0;
   box-shadow:
-    inset 0 1.5px 0.5px rgb(255 255 255 / 0.98),
-    inset 1.5px 0 0.5px rgb(255 255 255 / 0.85),
-    inset 0 -1.5px 1px rgb(255 255 255 / 0.88),
-    inset -1.5px 0 1px rgb(255 255 255 / 0.72),
-    inset 0 3px 8px rgb(64 58 58 / 0.045),
-    inset 0 -3px 10px rgb(64 58 58 / 0.055);
+    inset 0 3px 8px rgb(64 58 58 / 0.04),
+    inset 0 -3px 10px rgb(64 58 58 / 0.045);
   transition: opacity 0.35s ease-out;
 }
 
@@ -1481,9 +1481,14 @@ body:has(dialog[open]) {
     border-color: rgb(255 255 255 / 0.95);
     background-color: rgb(255 255 255 / 0.58);
     box-shadow:
-      0 0 0 1px rgb(64 58 58 / 0.08),
-      0 12px 36px -10px rgb(64 58 58 / 0.18),
-      0 2px 6px -2px rgb(64 58 58 / 0.06);
+      inset 0 1.5px 0.5px rgb(255 255 255 / 0.98),
+      inset 1.5px 0 0.5px rgb(255 255 255 / 0.85),
+      inset 0 -1.5px 1px rgb(255 255 255 / 0.88),
+      inset -1.5px 0 1px rgb(255 255 255 / 0.72),
+      inset 0 -3px 10px rgb(64 58 58 / 0.055),
+      0 0 0 1px rgb(64 58 58 / 0.09),
+      0 14px 36px -8px rgb(64 58 58 / 0.18),
+      0 3px 8px -2px rgb(64 58 58 / 0.07);
   }
 
   .work-case-card--glass:hover::before,
@@ -1499,9 +1504,14 @@ body:has(dialog[open]) {
     border-color: rgb(255 255 255 / 0.95);
     background-color: rgb(255 255 255 / 0.58);
     box-shadow:
-      0 0 0 1px rgb(64 58 58 / 0.08),
-      0 12px 36px -10px rgb(64 58 58 / 0.18),
-      0 2px 6px -2px rgb(64 58 58 / 0.06);
+      inset 0 1.5px 0.5px rgb(255 255 255 / 0.98),
+      inset 1.5px 0 0.5px rgb(255 255 255 / 0.85),
+      inset 0 -1.5px 1px rgb(255 255 255 / 0.88),
+      inset -1.5px 0 1px rgb(255 255 255 / 0.72),
+      inset 0 -3px 10px rgb(64 58 58 / 0.055),
+      0 0 0 1px rgb(64 58 58 / 0.09),
+      0 14px 36px -8px rgb(64 58 58 / 0.18),
+      0 3px 8px -2px rgb(64 58 58 / 0.07);
   }
 
   .work-case-card--glass:active::before,

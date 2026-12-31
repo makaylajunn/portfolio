@@ -62,7 +62,7 @@ function TopicChips({ topics }: { topics: readonly string[] }) {
     <ul className="flex flex-wrap items-center gap-2">
       {topics.map((topic) => (
         <li key={topic}>
-          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-divider px-2.5 py-1 font-secondary text-xs font-normal leading-normal text-ink">
+          <span className="work-project-card__scope-chip inline-flex items-center justify-center rounded-full bg-sand-deep px-2.5 py-1 font-secondary text-xs font-normal leading-normal text-ink">
             {topic}
           </span>
         </li>
@@ -97,10 +97,10 @@ function glassCardPointerHandlers() {
 
 /**
  * Case-study snapshot card — Figma 2691:916 (2x2 grid on md+, 300px media height).
- * Uses the exact frosted-glass surface shared by SiteNav and CareerTimeline
- * (`border-white/70 bg-white/40 shadow-glass backdrop-blur-xl backdrop-saturate-150`).
- * On hover/focus, published cards catch colorless liquid-glass specular rim
- * highlights and sheen with no color tint.
+ * Uses the sculpted frosted-glass bevel surface matching the `view my memories` CTA
+ * (`border-white/85 bg-white/40 backdrop-blur-xl backdrop-saturate-150` +
+ * `--nav-pill-bevel-shadow` via `.work-case-card`). On hover/focus, published cards
+ * catch colorless liquid-glass specular rim highlights and sheen with no color tint.
  */
 function CaseStudySnapshotCard({
   snapshot,
@@ -147,7 +147,7 @@ function CaseStudySnapshotCard({
   );
 
   const cardBase =
-    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-card border border-white/70 bg-white/40 p-4 text-left shadow-glass backdrop-blur-xl backdrop-saturate-150";
+    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-card border border-white/85 bg-white/40 p-4 text-left backdrop-blur-xl backdrop-saturate-150";
 
   if (snapshot.href) {
     return (
