@@ -337,54 +337,73 @@ export function WorkProjectCard({
         </div>
       </div>
 
-      {/* Featured In — Figma 2760:648 (clickable monochrome press logos) */}
-      {project.featuredIn && project.featuredIn.length > 0 ? (
-        <div className="mt-14 flex w-full flex-col items-center justify-center gap-7 md:mt-20 md:gap-9 lg:mt-[6.5rem]">
-          <p className="font-secondary text-lg font-normal leading-normal uppercase text-landing-bio">
-            featured in
-          </p>
-          <div className="flex w-full flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-16 lg:gap-x-[6.25rem]">
-            {project.featuredIn.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`CarePortal featured in ${item.name} (opens in a new tab)`}
-                className="group inline-flex min-h-11 items-center justify-center rounded-control p-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
-              >
-                <span className={`relative block shrink-0 ${item.displayClassName}`}>
-                  {item.mask ? (
-                    <span
-                      role="img"
-                      aria-label={item.name}
-                      className="block size-full bg-[#7f7e7c] transition-colors duration-200 group-hover:bg-ink group-focus-visible:bg-ink"
-                      style={{
-                        maskImage: `url("${item.src}")`,
-                        WebkitMaskImage: `url("${item.src}")`,
-                        maskSize: "contain",
-                        WebkitMaskSize: "contain",
-                        maskRepeat: "no-repeat",
-                        WebkitMaskRepeat: "no-repeat",
-                        maskPosition: "center",
-                        WebkitMaskPosition: "center",
-                      }}
-                    />
-                  ) : (
-                    <Image
-                      src={item.src}
-                      alt={item.name}
-                      fill
-                      sizes="220px"
-                      className="object-contain opacity-90 transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:brightness-50 group-focus-visible:opacity-100 group-focus-visible:brightness-50"
-                    />
-                  )}
-                </span>
-              </a>
-            ))}
+      {/* Featured In — Figma 2760:648 (clickable monochrome press logos; 2×2 on mobile, single row on md+) */}
+      {project.featuredIn && project.featuredIn.length > 0 ? (() => {
+        const renderFeaturedLogo = (
+          item: NonNullable<LandingWorkProject["featuredIn"]>[number],
+        ) => (
+          <a
+            key={item.id}
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`CarePortal featured in ${item.name} (opens in a new tab)`}
+            className="group inline-flex min-h-11 items-center justify-center rounded-control p-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep"
+          >
+            <span className={`relative block shrink-0 ${item.displayClassName}`}>
+              {item.mask ? (
+                <span
+                  role="img"
+                  aria-label={item.name}
+                  className="block size-full bg-[#7f7e7c] transition-colors duration-200 group-hover:bg-ink group-focus-visible:bg-ink"
+                  style={{
+                    maskImage: `url("${item.src}")`,
+                    WebkitMaskImage: `url("${item.src}")`,
+                    maskSize: "contain",
+                    WebkitMaskSize: "contain",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskRepeat: "no-repeat",
+                    maskPosition: "center",
+                    WebkitMaskPosition: "center",
+                  }}
+                />
+              ) : (
+                <Image
+                  src={item.src}
+                  alt={item.name}
+                  fill
+                  sizes="220px"
+                  className="object-contain opacity-90 transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:brightness-50 group-focus-visible:opacity-100 group-focus-visible:brightness-50"
+                />
+              )}
+            </span>
+          </a>
+        );
+
+        const isMobileTwoByTwo = project.featuredIn.length === 4;
+
+        return (
+          <div className="mt-14 flex w-full flex-col items-center justify-center gap-7 md:mt-20 md:gap-9 lg:mt-[6.5rem]">
+            <p className="font-secondary text-lg font-normal leading-normal uppercase text-landing-bio">
+              featured in
+            </p>
+            {isMobileTwoByTwo ? (
+              <div className="flex w-full flex-col items-center gap-y-6 md:flex-row md:flex-wrap md:justify-center md:gap-x-16 lg:gap-x-[6.25rem]">
+                <div className="flex items-center justify-center gap-x-8 sm:gap-x-10 md:contents">
+                  {project.featuredIn.slice(0, 2).map(renderFeaturedLogo)}
+                </div>
+                <div className="flex items-center justify-center gap-x-8 sm:gap-x-10 md:contents">
+                  {project.featuredIn.slice(2).map(renderFeaturedLogo)}
+                </div>
+              </div>
+            ) : (
+              <div className="flex w-full flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-16 lg:gap-x-[6.25rem]">
+                {project.featuredIn.map(renderFeaturedLogo)}
+              </div>
+            )}
           </div>
-        </div>
-      ) : null}
+        );
+      })() : null}
 
       {/* Case Study Snapshots — Figma 2691:916 (2x2 grid on md+) */}
       <div className="work-case-snapshots mt-14 grid grid-cols-1 gap-6 md:mt-20 md:grid-cols-2 lg:mt-[6.5rem]">
