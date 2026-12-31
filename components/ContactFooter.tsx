@@ -50,7 +50,7 @@ const contactGlassCtaBase =
 
 const footerIconBtn = `${contactGlassCtaBase} grid size-11 place-items-center motion-safe:hover:scale-105`;
 
-const footerPillBtn = `${contactGlassCtaBase} inline-flex h-11 items-center gap-2 px-4 font-secondary text-sm font-medium motion-safe:hover:-translate-y-0.5`;
+const footerPillBtn = `${contactGlassCtaBase} inline-flex h-11 items-center gap-2 px-4 font-secondary text-sm font-medium motion-safe:hover:scale-105`;
 
 /** 18px glyphs, same ink as the copy button stroke icons. */
 const footerIconGlyph = "relative z-1 text-ink";
