@@ -1267,7 +1267,7 @@ body:has(dialog[open]) {
     radial-gradient(at 88% 38%, #d8a8f0 0px, transparent 42%);
 }
 
-/* ---------- CarePortal memories CTA: liquid-glass square button with CarePortal hover & selected mesh ---------- */
+/* ---------- CarePortal memories CTA: liquid-glass pill button with CarePortal hover & selected mesh ---------- */
 
 .memories-cta-scene {
   --cta-x: 50;
@@ -1275,6 +1275,7 @@ body:has(dialog[open]) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  border-radius: 9999px;
   -webkit-tap-highlight-color: transparent;
   tap-highlight-color: transparent;
   touch-action: manipulation;
