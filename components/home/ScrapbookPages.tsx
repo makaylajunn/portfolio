@@ -725,7 +725,7 @@ function PageOneConference2024({ page }: { page: ScrapbookPageData }) {
       {/* Photo 2 with two hand-drawn arrow callouts anchored directly to CTA (top) and Founder & President (bottom) */}
       <div className="relative mx-auto flex w-full flex-col items-center pb-0.5">
         {ctaCallout ? (
-          <div className="relative z-20 mb-2.5 flex w-full items-end justify-start pl-1 md:mb-2.5 md:pl-14">
+          <div className="relative z-20 mb-3.5 flex w-full items-end justify-start pl-1 md:mb-2.5 md:pl-14">
             <span className="inline-block rounded-md border border-careportal-brand/35 bg-white px-2.5 py-0.5 font-primary text-xs leading-snug italic text-ink shadow-xs md:text-sm">
               {ctaCallout.label}
             </span>
@@ -740,13 +740,13 @@ function PageOneConference2024({ page }: { page: ScrapbookPageData }) {
           {ctaCallout ? (
             <CurvedAnnotationArrow
               direction="down-right"
-              className="pointer-events-none absolute -top-3.5 left-[64%] z-30 size-7 text-careportal-brand md:-top-5 md:size-9"
+              className="pointer-events-none absolute -top-4.5 left-[64%] z-30 size-7 text-careportal-brand md:-top-5.5 md:size-9"
             />
           ) : null}
           {founderCallout ? (
             <CurvedAnnotationArrow
               direction="up-left"
-              className="pointer-events-none absolute -bottom-3.5 left-[44%] z-30 size-7 text-ink md:-bottom-4 md:size-9"
+              className="pointer-events-none absolute -bottom-6 left-[47%] z-30 size-7 text-ink md:-bottom-7 md:size-9"
             />
           ) : null}
           <PolaroidPhoto
@@ -758,7 +758,7 @@ function PageOneConference2024({ page }: { page: ScrapbookPageData }) {
         </div>
 
         {founderCallout ? (
-          <div className="relative z-20 mt-2 flex w-full items-start justify-end pr-1 md:mt-2 md:pr-16">
+          <div className="relative z-20 mt-4 flex w-full items-start justify-end pr-1 md:mt-2 md:pr-16">
             <span className="inline-block rounded-md border border-ink/15 bg-white px-2.5 py-0.5 font-primary text-xs leading-snug italic text-ink shadow-xs md:text-sm">
               {founderCallout.label}
             </span>
@@ -857,7 +857,7 @@ function PageThreeConference2025({ page }: { page: ScrapbookPageData }) {
           {tomlinCallout ? (
             <CurvedAnnotationArrow
               direction="up-right"
-              className="pointer-events-none absolute -bottom-3.5 left-[62%] z-30 size-7 text-ink md:-bottom-4 md:size-9"
+              className="pointer-events-none absolute -bottom-6 left-[59%] z-30 size-7 text-ink md:-bottom-7.5 md:size-9"
             />
           ) : null}
           <PolaroidPhoto
