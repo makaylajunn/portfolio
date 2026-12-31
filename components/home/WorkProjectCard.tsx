@@ -71,24 +71,50 @@ function TopicChips({ topics }: { topics: readonly string[] }) {
   );
 }
 
+function setGlassPointer(el: HTMLElement, clientX: number, clientY: number) {
+  const r = el.getBoundingClientRect();
+  const x = ((clientX - r.left) / r.width) * 100;
+  const y = ((clientY - r.top) / r.height) * 100;
+  el.style.setProperty("--glass-x", String(x));
+  el.style.setProperty("--glass-y", String(y));
+}
+
+function glassCardPointerHandlers() {
+  return {
+    onPointerEnter: (e: PointerEvent<HTMLElement>) => {
+      setGlassPointer(e.currentTarget, e.clientX, e.clientY);
+    },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => {
+      if (e.pointerType === "touch") return;
+      setGlassPointer(e.currentTarget, e.clientX, e.clientY);
+    },
+    onPointerLeave: (e: PointerEvent<HTMLElement>) => {
+      e.currentTarget.style.setProperty("--glass-x", "50");
+      e.currentTarget.style.setProperty("--glass-y", "50");
+    },
+  };
+}
+
 /**
  * Case-study snapshot card — Figma 2691:916 (2x2 grid on md+, 300px media height).
- * Published snapshots wrap the card in a Next.js Link with a translucent white
- * resting surface and a light, soft warm hover tint (`bg-sand/40`) + airy
- * `shadow-card` elevation while keeping the landing-bio gray outline.
+ * Uses the exact frosted-glass surface shared by SiteNav and CareerTimeline
+ * (`border-white/70 bg-white/40 shadow-glass backdrop-blur-xl backdrop-saturate-150`).
+ * On hover/focus, published cards catch colorless liquid-glass specular rim
+ * highlights and sheen with no color tint.
  */
 function CaseStudySnapshotCard({
   snapshot,
 }: {
   snapshot: CaseStudySnapshot;
 }) {
+  const glassPointer = glassCardPointerHandlers();
   const paragraphs = Array.isArray(snapshot.subtext)
     ? snapshot.subtext
     : [snapshot.subtext];
 
   const inner = (
     <>
-      <div className="work-project-card__media relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder md:aspect-auto md:h-[18.75rem]">
+      <div className="work-project-card__media relative z-1 aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[0.625rem] bg-placeholder md:aspect-auto md:h-[18.75rem]">
         {snapshot.media.src ? (
           <Image
             src={snapshot.media.src}
@@ -106,7 +132,7 @@ function CaseStudySnapshotCard({
         )}
       </div>
 
-      <div className="work-project-card__outcome flex w-full min-w-0 flex-1 flex-col items-start gap-4">
+      <div className="work-project-card__outcome relative z-1 flex w-full min-w-0 flex-1 flex-col items-start gap-4">
         <h3 className="work-project-card__outcome-headline w-full font-primary text-lg font-medium leading-snug text-ink">
           {snapshot.title}
         </h3>
@@ -121,13 +147,14 @@ function CaseStudySnapshotCard({
   );
 
   const cardBase =
-    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-2xl border border-landing-bio bg-white/50 p-4 text-left";
+    "work-case-card flex h-full w-full min-w-0 flex-col gap-4 rounded-2xl border border-white/70 bg-white/40 p-4 text-left shadow-glass backdrop-blur-xl backdrop-saturate-150";
 
   if (snapshot.href) {
     return (
       <Link
         href={snapshot.href}
-        className={`${cardBase} group transition-[background-color,box-shadow,translate] duration-300 ease-out hover:bg-sand/40 hover:shadow-card focus-visible:bg-sand/40 focus-visible:shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep touch:active:bg-sand/40 motion-safe:hover:-translate-y-0.5`}
+        {...glassPointer}
+        className={`${cardBase} work-case-card--glass group transition-[background-color,border-color,box-shadow,translate] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-deep motion-safe:hover:-translate-y-0.5`}
       >
         {inner}
       </Link>
