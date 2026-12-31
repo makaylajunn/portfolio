@@ -208,7 +208,7 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
           alt: "Hosts on stage meeting live needs at CarePortal Conference 2025 with the redesigned request page projected behind them",
           placeholderLabel: "Photo 3 · Live needs",
           caption:
-            "meeting live needs at the conference (ft. request page design)",
+            "meeting live needs at the conference\n(ft. request page design)",
         },
         {
           id: "p3-photo-4",
@@ -218,7 +218,7 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
           callouts: [
             {
               id: "chris-tomlin",
-              label: "Chris Tomlin & his wife (Lauren Bricken Tomlin)",
+              label: "Chris Tomlin & his wife\n(Lauren Bricken Tomlin)",
               position: "bottom-right",
             },
           ],
@@ -260,14 +260,14 @@ const CAREPORTAL_SCRAPBOOK: ScrapbookConfig = {
       year: "2025",
       layout: "uxdx-right",
       groupCaption:
-        "Getting design inspo from Mercer Labs interactive art museum",
+        "Getting design inspo from\nMercer Labs interactive art museum",
       photos: [
         {
           id: "p5-photo-1",
           src: "/images/landing/scrapbook/uxdx-2025-askable.webp",
           alt: "Trying Vegemite for the first time at Askable's booth during UXDX NY 2025",
           placeholderLabel: "Photo 1 · Askable’s booth",
-          caption: "Trying Vegemite for the first time at Askable's booth",
+          caption: "Trying Vegemite for the first time\nat Askable's booth",
         },
         {
           id: "p5-photo-2",

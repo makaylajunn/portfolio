@@ -2285,8 +2285,15 @@ body:has(dialog[open]) {
    ========================================================================== */
 
 .scrapbook-stage {
-  perspective: 2200px;
+  perspective: 2400px;
   pointer-events: none;
+  --scrapbook-h: min(
+    800px,
+    calc(100dvh - 3rem),
+    calc((100vw - 5rem) * 2 / 3)
+  );
+  height: var(--scrapbook-h);
+  width: calc(var(--scrapbook-h) * 1.5);
 }
 
 .scrapbook-book {
@@ -2298,15 +2305,15 @@ body:has(dialog[open]) {
 }
 
 .scrapbook-book[data-position="cover"] {
-  transform: translateX(-25%) translateZ(10px);
+  transform: translateX(-25%);
 }
 
 .scrapbook-book[data-position="open"] {
-  transform: translateX(0%) translateZ(10px);
+  transform: translateX(0%);
 }
 
 .scrapbook-book[data-position="back"] {
-  transform: translateX(25%) translateZ(10px);
+  transform: translateX(25%);
 }
 
 .scrapbook-sheet {
@@ -2319,30 +2326,44 @@ body:has(dialog[open]) {
   transform-style: preserve-3d;
   transition: transform 680ms cubic-bezier(0.4, 0.04, 0.2, 1);
   transition-delay: var(--flip-delay, 0ms);
-  will-change: transform;
   pointer-events: none;
 }
 
+.scrapbook-sheet[data-turning="true"] {
+  will-change: transform;
+}
+
 .scrapbook-sheet[data-flipped="false"] {
-  transform: rotateY(0deg) translateZ(var(--sheet-z, 0px));
+  transform: rotateY(0deg);
 }
 
 .scrapbook-sheet[data-flipped="true"] {
+  transform: rotateY(-180deg);
+}
+
+/* Apply physical Z-depth separation only while sheets are actively turning so resting pages stay on Z=0 for native Retina sharpness */
+.scrapbook-book[data-turning="true"] .scrapbook-sheet[data-flipped="false"] {
+  transform: rotateY(0deg) translateZ(var(--sheet-z, 0px));
+}
+
+.scrapbook-book[data-turning="true"] .scrapbook-sheet[data-flipped="true"] {
   transform: rotateY(-180deg) translateZ(var(--sheet-z, 0px));
 }
 
 /* Crisp hover page-peek matching AboutStorybook (desktop pointer only, never mid-flip) */
 @media (hover: hover) {
   .scrapbook-sheet[data-peek="right"][data-flipped="false"][data-turning="false"]:hover {
+    will-change: transform;
     transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: 0ms;
-    transform: rotateY(-7deg) translateZ(var(--sheet-z, 0px));
+    transform: rotateY(-7deg);
   }
 
   .scrapbook-sheet[data-peek="left"][data-flipped="true"][data-turning="false"]:hover {
+    will-change: transform;
     transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: 0ms;
-    transform: rotateY(-173deg) translateZ(var(--sheet-z, 0px));
+    transform: rotateY(-173deg);
   }
 }
 
@@ -2360,12 +2381,11 @@ body:has(dialog[open]) {
 }
 
 .scrapbook-face--front {
-  transform: translateZ(0.2px);
   border-radius: 4px 18px 18px 4px;
 }
 
 .scrapbook-face--back {
-  transform: rotateY(180deg) translateZ(0.2px);
+  transform: rotateY(180deg);
   border-radius: 18px 4px 4px 18px;
 }
 
