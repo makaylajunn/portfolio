@@ -429,6 +429,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         width: 1536,
         height: 864,
         displayClassName: "h-10 w-[4.45rem] md:h-[3.1875rem] md:w-[5.5625rem]",
+        mask: true,
       },
       {
         id: "white-house",
@@ -438,6 +439,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
         width: 1536,
         height: 1024,
         displayClassName: "h-10 w-[4.65rem] md:h-[3.125rem] md:w-[5.8125rem]",
+        mask: true,
       },
       {
         id: "fox-news",
@@ -452,7 +454,7 @@ export const LANDING_WORK_PROJECTS: LandingWorkProject[] = [
       {
         id: "beast-philanthropy",
         name: "Beast Philanthropy",
-        href: "https://system.careportal.org/request-engagement/requests/253524",
+        href: "https://www.beastphilanthropy.org/our-partners",
         src: "/images/landing/featured/beast-philanthropy.svg",
         width: 210,
         height: 50,
