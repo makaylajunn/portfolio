@@ -362,11 +362,23 @@ function PsychologyPhraseHover({
     <ReadChunk index={index} reading={reading}>
       <span
         tabIndex={0}
+        role="button"
+        aria-label="Psychology-driven design: view emotional resonance animations"
         className="hero-marker group/psychology relative mx-0.5 inline-block cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-slate-deep/40"
         onMouseEnter={activate}
         onMouseLeave={deactivate}
         onFocus={activate}
         onBlur={deactivate}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (phase === "idle") {
+              activate();
+            } else {
+              deactivate();
+            }
+          }
+        }}
       >
         <span
           aria-hidden
@@ -610,11 +622,19 @@ function ComplexCarePhraseHover({
           <ReadChunk index={index} reading={reading}>
             <strong
               tabIndex={0}
+              role="button"
+              aria-label="Complex, regulated systems: view interactive jump animation"
               className={strongClass}
               onMouseEnter={engage}
               onMouseLeave={recede}
               onFocus={engage}
               onBlur={recede}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  engage();
+                }
+              }}
             >
               {shine}
               <ComplexCareJumpLetters text={DESKTOP_COMPLEX_LINE_A} indexOffset={0} />
@@ -648,11 +668,19 @@ function ComplexCarePhraseHover({
           <ReadChunk index={index} reading={reading}>
             <strong
               tabIndex={0}
+              role="button"
+              aria-label="Complex, regulated systems: view interactive jump animation"
               className={strongClass}
               onMouseEnter={engage}
               onMouseLeave={recede}
               onFocus={engage}
               onBlur={recede}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  engage();
+                }
+              }}
             >
               {shine}
               <ComplexCareJumpLetters text={COMPLEX_CARE_LINE_A} indexOffset={0} />
@@ -682,11 +710,19 @@ function ComplexCarePhraseHover({
     <ReadChunk index={index} reading={reading}>
       <strong
         tabIndex={0}
+        role="button"
+        aria-label="Complex, regulated systems: view interactive jump animation"
         className={strongClass}
         onMouseEnter={engage}
         onMouseLeave={recede}
         onFocus={engage}
         onBlur={recede}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            engage();
+          }
+        }}
       >
         {shine}
         <ComplexCareJumpLetters text={COMPLEX_CARE_TEXT} indexOffset={0} />
