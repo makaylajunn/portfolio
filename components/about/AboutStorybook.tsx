@@ -1083,9 +1083,16 @@ export function AboutStorybook() {
                   .filter(Boolean)
                   .join(" ");
 
+                const sheetZ = isTurning
+                  ? `${(SHEET_COUNT + 2 + activeIdx) * 2}px`
+                  : isFlipped
+                    ? `${(sheetIndex + 1) * 0.4}px`
+                    : `${(SHEET_COUNT - sheetIndex) * 0.4}px`;
+
                 const sheetStyle = {
                   zIndex,
                   "--flip-delay": `${flipDelays[sheetIndex] ?? 0}ms`,
+                  "--sheet-z": sheetZ,
                 } as CSSProperties;
 
                 return (
